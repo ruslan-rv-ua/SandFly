@@ -58,6 +58,7 @@ class LazyScriptHost(
         manager?.setScreenOn(screenOn)
         update()
         if (screenOn && store.all().isNotEmpty()) ScriptUpdater.checkIfDue(service)
+        if (screenOn) ThemeUpdater.checkIfDue(service)
       }
     }
 
@@ -77,6 +78,7 @@ class LazyScriptHost(
     )
     update()
     if (store.all().isNotEmpty()) ScriptUpdater.checkIfDue(service)
+    ThemeUpdater.checkIfDue(service)
   }
 
   override fun onScriptsChanged() = update()
@@ -185,6 +187,8 @@ class LazyScriptHost(
   override fun rule(node: AccessibilityNodeInfoCompat, aspect: RuleAspect): NodeRule? =
     manager?.rule(node, aspect)
 
+  override fun ordersNodes(): Boolean = manager?.ordersNodes() == true
+
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean =
     manager?.isHidden(node) == true
 
@@ -192,6 +196,8 @@ class LazyScriptHost(
     manager?.isSilenced(node) == true
 
   override fun currentActivity(): String? = manager?.currentActivity()
+
+  override fun activityOf(packageName: String): String? = activation.activityOf(packageName)
 
   override fun currentWindowTitle(): String? = manager?.currentWindowTitle()
 

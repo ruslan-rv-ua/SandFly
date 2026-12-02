@@ -17,12 +17,12 @@ The **Items** group sets what SandFly says about each item:
 - **Speak Actions available**: says "Actions available" after an item with actions of its app, such as Reply on a chat message. Works with **Speak usage hints** on or off; with usage hints on, the hint then gives only the gesture that shows the actions, such as "Use tap with 2 fingers to view actions". Off by default. For the items it applies to and the **Actions available** sound, see [](#sound-actions-available).
 - **Speak list information**: says list positions and list details. On by default.
 - **Speak grid and table information**: says rows and columns in grids, tables, and pagers laid out in rows and columns, such as a folder on a home screen. On by default. The **Tables** settings apply only while it's on. See [](#verbosity-tables).
-- **Order of item details**: the order of the name, type and state of an item. See [](#verbosity-item-order).
+- **Order of item details**: the order of the name, description, type and state of an item. See [](#verbosity-item-order).
 - **Speak element IDs**: says the ID of buttons that have no label. Off by default.
 
 #### Change the order of item details {#verbosity-item-order}
 
-**Verbosity** > **Order of item details** lists **State**, **Name** and **Type** in the order SandFly says them. The default is **State, name, type**.
+**Verbosity** > **Order of item details** lists **State**, **Name**, **Description** and **Type** in the order SandFly says them. The default is **State, name, description, type**.
 
 To move a detail, do one of the following:
 
@@ -33,13 +33,15 @@ SandFly announces the position of the detail as you pick it up, move it, and dro
 
 The order also applies to rows whose check box or switch has no text of its own, which SandFly reads as one control with the text of the row as its name, and to buttons and tabs whose label is a separate item inside them.
 
+**Description** is the text of such a row, button or tab after its first text, such as the summary below the title of a settings row; the first text is the name. For example, with **Name, state, description, type**, a settings switch is read as its title, its state, its summary and then "switch". Other items, and items on web pages, are read with the description as part of the name.
+
 ### Text and symbols {#verbosity-text}
 
 The **Text and symbols** group sets how text, punctuation, capital letters and emoji are spoken:
 
 - **Speak punctuation and symbols**: **All** says every punctuation mark and symbol. **Most** says most symbols, such as & and @, but leaves common punctuation, such as commas and apostrophes, to the speech engine. **Some**, the default, leaves punctuation and symbols to the speech engine. **None** leaves punctuation and symbols out of speech, except a character read on its own, such as when moving by character. Apostrophes and hyphens inside words, separators inside numbers, and punctuation that ends a word are left to the speech engine. **Learn more**, in the list, opens a web page about punctuation levels.
 - **Say symbols that change meaning**, shown while **Speak punctuation and symbols** is **None**: leaves these to the speech engine: a plus or minus sign directly before a number, degree, percent, per mille and currency signs, and + − × ÷ = < > between numbers. Off by default.
-- **Capital letters**: what SandFly does for a capital letter: **Do nothing**, **Say “capital”**, the default, **Change pitch**, or **Play sound**. With any other choice than **Say “capital”**, SandFly sends a capital letter on its own to the speech engine in lower case.
+- **Capital letters**: what SandFly does for a capital letter: **Do nothing**, **Say “capital”**, the default, **Change pitch**, or **Play sound**. With any other choice than **Say “capital”**, SandFly sends a capital letter on its own to the speech engine in lower case. **Spell last spoken phrase** gives the pitch or sound to each capital letter it spells, and not to the other letters.
 - **Emoji**, **Count repeated emoji** and **After emoji names**: see [](#verbosity-emoji).
 - **Count repeated symbols**: says how many times a symbol repeats when it repeats 4 or more times. On by default.
 - **Speak text formatting** and **Text formatting options**: see [](#verbosity-text-formatting).
@@ -94,6 +96,8 @@ The **Announcements** group sets what SandFly says when something changes:
 - **Battery level**: says the battery level, charging or not, each time it reaches a multiple of 5% or 10%, or every 15 minutes, 30 minutes or hour. Nothing is said while the screen is off: a level reached or an interval ended while it was off is said when the screen turns on. Off by default.
 - **Battery level voice**: the voice for **Battery level**: **Notification voice**, **SandFly's voice**, the default, or a voice profile. See [](#notifications-voice).
 - **Announce caller**: how often SandFly says the caller when a phone call or an app's call, such as a WhatsApp call, starts ringing. **Once**, the default, says it when the call notification arrives. **Twice**, **Three times**, **Four times** and **Five times** say it that number of times in all, the call notification included. **Repeat while ringing** says it again while the call rings. Repeats are 5 seconds apart, after any speech in progress, and stop when the call is answered, declined or ends. For the calls of apps, repeats need notification access for SandFly. See [](#notifications-access). **Off** leaves the call notification unread, and the **Say caller** command says the caller on request. See [](#commands-calls).
+- **Caller voice**: the voice that says the caller: **SandFly's voice**, the default, or a voice profile. It applies to the announcement when the call notification arrives, to the repeats while the call rings and to the **Say caller** command. Speech that is off or muted, the speech filter, the dictionary and the speech history apply. With **SandFly's voice**, while the profile is reading a notification, and when it is the profile that SandFly speaks with, **Say caller** is said in the voice set in **Speech** > **Voice for command feedback and text editing**, and the announcement and the repeats in SandFly's voice. **Caller volume** applies in every voice. See [](#speech-voice-profiles) and [](#speech-command-feedback).
+- **Caller volume**: the volume the caller is said at, in SandFly's voice and in a voice profile: **Same as the speech volume**, the default, or the accessibility, media or ring volume. With the ring volume you hear the caller as loudly as the ringtone, even with speech set low; Android may silence it while the phone is on silent or vibrate. It also applies when SandFly's voice says the caller in place of the profile, as when the profile is reading a notification or doesn't start in time. During a call, including **Say caller** and a call notification that arrives during a call, the caller is said at the speech volume.
 - **Announce call length**: when a phone call ends, says how long it lasted, from when the call was answered or dialed. Calls that weren't answered aren't announced. Off by default.
 - **Announce keyboard shown or hidden**: on by default.
 - **Screen on and off**: what SandFly says when the screen turns off or on and when the phone is unlocked. See [](#verbosity-screen-on-off).
@@ -123,7 +127,7 @@ The **Announcements** group sets what SandFly says when something changes:
 
 #### Status readout {#verbosity-status-readout}
 
-**Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Day of the week**, **Date**, **Week number**, **Battery**, **Wi-Fi**, **Mobile network**, **Ringer and Do Not Disturb**, **Airplane mode** and **Hidden screen**. **Day of the week**, **Date** and **Week number** are off by default; the others are on. **Week number** follows the week rules of the device language and region, such as ISO weeks in most of Europe. Items in their usual state, such as the ringer when it rings, are left out.
+**Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Day of the week**, **Date**, **Week number**, **Battery**, **Wi-Fi**, **Mobile network**, **Data network**, **Ringer and Do Not Disturb**, **Airplane mode** and **Hidden screen**. **Day of the week**, **Date**, **Week number** and **Data network** are off by default; the others are on. **Week number** follows the week rules of the device language and region, such as ISO weeks in most of Europe. **Data network** names the network that Android sends data over, such as "Data over mobile data" while Wi-Fi is also connected; through a VPN, the network under it. Items in their usual state, such as the ringer when it rings, are left out.
 
 - To turn an item off or on, choose it.
 - To change the order, use the **Move up** and **Move down** actions of an item.

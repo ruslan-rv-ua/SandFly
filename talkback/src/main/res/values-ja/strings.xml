@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">遅延の設定をすべてリセット</string>
   <string name="title_pref_single_tap">シングルタップで有効化</string>
   <string name="summary_pref_single_tap">フォーカスのあるアイテムを 1 回タップすると有効にできます。ダブルタップよりもすばやく操作できます。</string>
+  <string name="summary_pref_single_tap_command">フォーカスのあるアイテムまたはその近くをタップすると、ダブルタップのコマンドを実行します</string>
+  <string name="title_pref_single_tap_distance">シングルタップの距離</string>
+  <string name="value_single_tap_distance_on_item">アイテム上</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">タップする間隔内のみシングルタップ</string>
+  <string name="message_focus_delay_single_tap">%1$s の場合、「シングルタップで有効化」がオンになります。フォーカスのあるアイテムまたはその近くをタップするとダブルタップのコマンドを実行し、ダブルタップは何もしません。</string>
   <string name="pref_verbosity_title">読み上げの詳細設定</string>
   <string name="pref_punctuation_title">句読点と記号を読み上げる</string>
   <string name="title_pref_category_manage_focus_indicator">フォーカスインジケーター</string>
@@ -1670,6 +1679,10 @@
     <string name="title_pref_low_latency_audio">低遅延オーディオ</string>
     <string name="summary_pref_low_latency_audio">SandFly のサウンドと音声をスマートフォンの最速のオーディオ経路で再生し、早く聞こえるようにします。音声やサウンドが途切れたり、正しく聞こえなかったりする場合はオフにしてください。</string>
     <string name="value_focus_delay_150ms_default">0.15秒(デフォルト)</string>
+    <string name="value_focus_delay_10ms_no_delay">遅延なし (0.01 秒)</string>
+    <string name="value_focus_delay_25ms">0.025 秒</string>
+    <string name="value_focus_delay_50ms">0.05 秒</string>
+    <string name="value_focus_delay_100ms_default">0.1秒(デフォルト)</string>
     <string name="value_focus_delay_300ms">0.3秒</string>
     <string name="title_pref_lift_to_activate">指を離して有効化</string>
     <string name="summary_support_change_lift_to_activate">指を離すと項目が有効になる場所を変更</string>
@@ -2255,6 +2268,7 @@
     <string name="two_finger_angle_gestures_title">2 本の指の直角ジェスチャー</string>
     <string name="value_keyboard_phone_keymap">キーボード付きスマートフォンのキーマップ</string>
     <string name="value_keyboard_phone_single_key_keymap">キーボード付きスマートフォンの単一キー キーマップ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">キーボード付きスマートフォンの片手操作キーマップ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">キーボード ショートカットの設定を開く</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">右 Alt</string>
@@ -2343,6 +2357,7 @@
     </plurals>
     <string name="title_continuous_copy">連続コピー</string>
     <string name="continuous_copy_save">保存</string>
+    <string name="continuous_copy_select_more">さらに選択</string>
     <string name="continuous_copy_no_focus">フォーカスされている項目がありません</string>
     <string name="clipboard_history_select">選択</string>
     <string name="title_repeat_last_spoken_phrase_slower">最後に読み上げたフレーズをゆっくり繰り返す</string>
@@ -3005,4 +3020,29 @@
     <string name="title_pref_speech_equalizer_output_separate">この出力に個別のエフェクトを使用</string>
     <string name="document_edge_edit_no_cursor">このフィールドにはカーソルがありません</string>
     <string name="keycombo_record_dialog_keys">Enter、Backspace、Esc を記録</string>
+  <string name="confirm_delete">削除</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> 件のアイテムをすべて削除しますか？</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> 件のアイテムを削除しますか？</item>
+    </plurals>
+  <string name="continuous_copy_check_item">このアイテム</string>
+  <string name="continuous_copy_check_item_and_below">このアイテムとその下のすべて</string>
+  <string name="continuous_copy_check_same_type">この種類のすべてのアイテム</string>
+  <string name="continuous_copy_check_scope">チェックボックスの変更対象</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">保存（<xliff:g id="count" example="1,234">%1$s</xliff:g> 文字）</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> 件中 <xliff:g id="selected" example="15">%1$d</xliff:g> 件を選択</string>
+  <string name="continuous_copy_started">コピー中です。停止するには画面に触れてください。</string>
+  <string name="continuous_copy_stopped_selected">コピーを停止しました。<xliff:g id="total" example="17">%2$d</xliff:g> 件中 <xliff:g id="selected" example="15">%1$d</xliff:g> 件を選択</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">学習したすべての単語を削除しますか？</string>
+  <string name="shortcut_toggle_speech_dictionary">読み上げ辞書の ON / OFF を切り替える</string>
+  <string name="speech_dictionary_now_off">読み上げ辞書: オフ</string>
+  <string name="speech_dictionary_now_on">読み上げ辞書: オン</string>
+  <string name="title_pref_selector_per_app">アプリごとに読み上げコントロールを記憶</string>
+  <string name="title_pref_speech_dictionary_on">読み上げ辞書を使用</string>
+  <string name="shortcut_zoom_in">拡大</string>
+  <string name="shortcut_zoom_out">縮小</string>
 </resources>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Ресетуј сва подешавања кашњења</string>
   <string name="title_pref_single_tap">Активирање једним додиром</string>
   <string name="summary_pref_single_tap">Додирните једном фокусирану ставку да бисте је активирали. Брже кретање него са двоструким додиром.</string>
+  <string name="summary_pref_single_tap_command">Додир на фокусирану ставку или поред ње покреће команду двоструког додира</string>
+  <string name="title_pref_single_tap_distance">Удаљеност једног додира</string>
+  <string name="value_single_tap_distance_on_item">На ставци</string>
+  <string name="value_single_tap_distance_5mm">0,5 цм</string>
+  <string name="value_single_tap_distance_10mm">1 цм</string>
+  <string name="value_single_tap_distance_15mm">1,5 цм</string>
+  <string name="value_single_tap_distance_20mm">2 цм</string>
+  <string name="title_pref_single_tap_within_tap_time">Један додир само у оквиру времена између додира</string>
+  <string name="message_focus_delay_single_tap">Уз кашњење %1$s укључује се Активирање једним додиром: додир на фокусирану ставку или поред ње покреће команду двоструког додира, а двоструки додир не ради ништа.</string>
   <string name="pref_verbosity_title">Обим говора</string>
   <string name="pref_punctuation_title">Изговарај интерпункцију и симболе</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор фокуса</string>
@@ -1677,6 +1686,10 @@
     <string name="title_pref_low_latency_audio">Звук са малим кашњењем</string>
     <string name="summary_pref_low_latency_audio">Пушта звукове и говор SandFly-а најбржом аудио путањом телефона да бисте их чули раније. Искључите ако се говор или звуци прекидају или звуче погрешно.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунди (подразумевано)</string>
+    <string name="value_focus_delay_10ms_no_delay">Без кашњења (0,01 секунди)</string>
+    <string name="value_focus_delay_25ms">0,025 секунди</string>
+    <string name="value_focus_delay_50ms">0,05 секунди</string>
+    <string name="value_focus_delay_100ms_default">0,1 секунди (подразумевано)</string>
     <string name="value_focus_delay_300ms">0,3 секунде</string>
     <string name="title_pref_lift_to_activate">Активирање подизањем прста</string>
     <string name="summary_support_change_lift_to_activate">Промени где подизање прста активира ставку</string>
@@ -2265,6 +2278,7 @@
     <string name="two_finger_angle_gestures_title">Под углом са 2 прста</string>
     <string name="value_keyboard_phone_keymap">Распоред тастера за телефон с тастатуром</string>
     <string name="value_keyboard_phone_single_key_keymap">Телефон с тастатуром, појединачни тастери</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Телефон с тастатуром, једна рука</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Отвори подешавања тастерских пречица</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Десни Alt</string>
@@ -2359,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрекидно копирање</string>
     <string name="continuous_copy_save">Сачувај</string>
+    <string name="continuous_copy_select_more">Изабери још</string>
     <string name="continuous_copy_no_focus">Ниједна ставка није у фокусу</string>
     <string name="clipboard_history_select">Изабери</string>
     <string name="title_repeat_last_spoken_phrase_slower">Понови последњу изговорену фразу спорије</string>
@@ -3027,4 +3042,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Засебни ефекти за овај излаз</string>
     <string name="document_edge_edit_no_cursor">Нема курсора у овом пољу</string>
     <string name="keycombo_record_dialog_keys">Сними Enter, Backspace и Esc</string>
+  <string name="confirm_delete">Избриши</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Избрисати <xliff:g id="count" example="1">%d</xliff:g> ставку?</item>
+        <item quantity="few">Избрисати све <xliff:g id="count" example="12">%d</xliff:g> ставке?</item>
+        <item quantity="other">Избрисати свих <xliff:g id="count" example="12">%d</xliff:g> ставки?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Избрисати <xliff:g id="count" example="1">%d</xliff:g> ставку?</item>
+        <item quantity="few">Избрисати <xliff:g id="count" example="3">%d</xliff:g> ставке?</item>
+        <item quantity="other">Избрисати <xliff:g id="count" example="3">%d</xliff:g> ставки?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ова ставка</string>
+  <string name="continuous_copy_check_item_and_below">Ова ставка и све испод</string>
+  <string name="continuous_copy_check_same_type">Све ставке овог типа</string>
+  <string name="continuous_copy_check_scope">Поље за потврду мења</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Сачувај, <xliff:g id="count" example="1">%1$s</xliff:g> знак</item>
+        <item quantity="few">Сачувај, <xliff:g id="count" example="1,234">%1$s</xliff:g> знака</item>
+        <item quantity="other">Сачувај, <xliff:g id="count" example="1,234">%1$s</xliff:g> знакова</item>
+    </plurals>
+  <string name="continuous_copy_selected">Изабрано: <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Копирање. Додирните екран да бисте зауставили.</string>
+  <string name="continuous_copy_stopped_selected">Копирање заустављено, изабрано: <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Избрисати све научене речи?</string>
+  <string name="shortcut_toggle_speech_dictionary">Укључи или искључи речник говора</string>
+  <string name="speech_dictionary_now_off">Речник говора искључен</string>
+  <string name="speech_dictionary_now_on">Речник говора укључен</string>
+  <string name="title_pref_selector_per_app">Памти контролу читања у свакој апликацији</string>
+  <string name="title_pref_speech_dictionary_on">Користи речник говора</string>
+  <string name="shortcut_zoom_in">Увећај</string>
+  <string name="shortcut_zoom_out">Умањи</string>
 </resources>

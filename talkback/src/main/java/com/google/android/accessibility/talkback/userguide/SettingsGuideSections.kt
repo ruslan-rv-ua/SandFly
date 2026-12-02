@@ -39,6 +39,9 @@ object SettingsGuideSections : SettingsHelp.Provider {
   /** The SandFly Pro settings screen, whose class is in the SandFly AI module. */
   const val PRO_SETTINGS = "pro-settings"
 
+  /** The Settings sync screen, whose class is in the SandFly AI module. */
+  const val PRO_SYNC = "pro-sync"
+
   /** The app keyboard shortcuts screen, which is the app gestures screen opened from Keyboard shortcuts. */
   const val APP_KEYBOARD_SHORTCUTS = "keyboards-app-shortcuts"
 
@@ -72,6 +75,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       // Sound and vibration, Audio output.
       "$TALKBACK.preference.base.SoundAndVibrationFragment" to "sound",
       "$TALKBACK.soundthemes.SoundThemesFragment" to "sound-themes",
+      "$TALKBACK.soundthemes.SoundThemeFragment" to "sound-themes-manage",
       "$TALKBACK.soundthemes.ThemeSoundsFragment" to "sound-themes-replace",
       "$TALKBACK.scripting.SoundThemeSourcesFragment" to "sound-themes-install",
       "$TALKBACK.scripting.SoundThemeSourceFragment" to "sound-themes-install",
@@ -123,6 +127,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.preference.base.TypingMethodPrefFragment" to "typing-method",
       "$TALKBACK.preference.base.TypingFocusDelayPrefFragment" to "typing-focus-delay",
       "$TALKBACK.keyboard.DoublePressCharactersFragment" to "keyboards-double-press",
+      "$TALKBACK.keyboard.AbbreviationsFragment" to "keyboards-abbreviations",
       "$TALKBACK.dictation.DictationFragment" to "typing-dictation",
       // Braille.
       "$TALKBACK.preference.base.BrailleFragment" to "braille",
@@ -221,7 +226,11 @@ object SettingsGuideSections : SettingsHelp.Provider {
       return APP_KEYBOARD_SHORTCUTS
     }
     SECTIONS[className]?.let { return it }
-    return if (className == SandflyAi.features?.settingsFragment) PRO_SETTINGS else null
+    return when (className) {
+      SandflyAi.features?.settingsFragment -> PRO_SETTINGS
+      SandflyAi.features?.syncFragment -> PRO_SYNC
+      else -> SandflyAi.features?.guideSection(className)
+    }
   }
 
   override fun helpIntent(activity: Activity, screen: Fragment?): Intent? {

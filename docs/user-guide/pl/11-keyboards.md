@@ -337,7 +337,7 @@ Poniższe zasady dotyczą wszystkich trzech map.
 - Skróty z Sym, Fn lub Ctrl działają także w polach tekstowych.
 - Klawisz SandFly + L blokuje lub odblokowuje dotyk w mapie telefonu z klawiaturą i mapie BlackBerry, a Shift + Z w mapie pojedynczych klawiszy telefonu. Zobacz [](#touch).
 - Klawisz SandFly + V przytrzymuje dotyk na elemencie z fokusem, np. na przycisku wiadomości głosowej w komunikatorze. Zobacz [](#keyboards-touch-hold).
-- Klawisz SandFly + Y literuje edytowane pole hasła. Zobacz [](#keyboards-passwords).
+- Klawisz SandFly + Y literuje edytowane pole hasła, a klawisz SandFly + C włącza lub wyłącza tryb edycji. Jeśli klawiszem SandFly jest Alt, te skróty to klawisz SandFly + Shift + spacja i klawisz SandFly + Shift + Enter. Zobacz [](#keyboards-passwords) i [](#keyboards-editing-mode).
 
 Pełna lista skrótów jest w [](#appendix-keyboard-shortcuts).
 
@@ -360,8 +360,10 @@ Menu **Pisanie** > **Klawiatura fizyczna** pojawia się po podłączeniu klawiat
 - **Enter wysyła wiadomości** naciska przycisk wysyłania, gdy w polu wiadomości jest tekst. Działa m.in. w aplikacjach Wiadomości, WhatsApp, Telegram, Signal i Slack. Shift + Enter i Alt + Enter trafiają do aplikacji, aby wstawić nowy wiersz. Opcja działa z każdą klawiaturą fizyczną. Domyślnie jest wyłączona.
 - **Klawiatura SandFly** otwiera ustawienia klawiatur Androida, w których ją włączysz. Zobacz [](#keyboards-sandfly-keyboard).
 - **Wpisywanie po przytrzymaniu klawisza** określa, jaki znak klawiatura SandFly wpisuje po przytrzymaniu klawisza.
-- **Znaki podwójnego naciśnięcia** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
+- **Znaki wpisywane dwukrotnym naciśnięciem** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
 - **Podwójna spacja wstawia kropkę** sprawia, że dwukrotna spacja po słowie wpisuje kropkę i spację. Działa z klawiaturą SandFly i domyślnie jest wyłączona.
+- **Braille input**, **Braille key presses** i **Braille keys** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie klawiaturą SandFly. **Braille input** jest domyślnie wyłączone. Zobacz [](#keyboards-braille-input).
+- **UEB contractions** i **Abbreviations** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **UEB contractions** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
 - **Autokorekta**, **Podpowiedzi słów**, **Wypowiadaj podpowiedź**, **Enter wpisuje wypowiedzianą podpowiedź**, **Język listy słów** i **Usuń zapamiętane słowa** dotyczą poprawek i podpowiedzi dla słowa wpisywanego klawiaturą SandFly. **Autokorekta** i **Podpowiedzi słów** są domyślnie wyłączone. Zobacz [](#keyboards-word-suggestions).
 - **Odczytuj znaki hasła** sprawia, że SandFly w polach haseł z klawiaturą SandFly odczytuje każdy wpisany, usunięty lub mijany znak zamiast „punktor”. Domyślnie opcja jest wyłączona. Zobacz [](#keyboards-passwords).
 - **Ustawienia klawiatury fizycznej Androida** otwierają systemowe ustawienia klawiatury, np. wybór układu.
@@ -374,6 +376,8 @@ Klawiatura SandFly to metoda wprowadzania tekstu dla klawiatur fizycznych. Nie w
 - Wpisywanie znaku Alt lub wielkiej litery po przytrzymaniu klawisza.
 - Wpisywanie znaku z Shift po naciśnięciu i zwolnieniu Shift przed tym znakiem, jak na klawiaturze BlackBerry. Ponowne naciśnięcie i zwolnienie Shift przed znakiem anuluje zmianę.
 - Wpisywanie dodatkowych znaków po dwóch naciśnięciach, np. ğ po dwóch G i kropki po dwóch spacjach.
+- Skróty, w tym skróty brajla Unified English Braille, np. td dla today.
+- Wpisywanie brajlem sześcioma klawiszami klawiatury.
 - Wyszukiwanie emoji i listę symboli.
 - Tryb edycji, w którym pojedyncze klawisze przesuwają kursor, zaznaczają, kopiują, wycinają i wklejają.
 
@@ -400,13 +404,49 @@ Z początku klawisz wpisuje zwykły znak. Gdy Android zaczyna go powtarzać, kla
 
 #### Dwa naciśnięcia klawisza {#keyboards-double-press}
 
-Ekran **Pisanie** > **Klawiatura fizyczna** > **Znaki podwójnego naciśnięcia** pokazuje klawisze i wynik podwójnego naciśnięcia, np. ğ dla G, ö dla O lub ä dla E. Wybierz **Dodaj klawisz**. W polu **Klawisz** wpisz znak klawisza, a w polu **Dwukrotne naciśnięcie wpisuje** wpisz od jednego do 16 znaków. Wybierz zapisany klawisz, aby użyć **Edytuj** lub **Usuń**. Domyślnie lista jest pusta.
+Ekran **Pisanie** > **Klawiatura fizyczna** > **Znaki wpisywane dwukrotnym naciśnięciem** pokazuje klawisze i wynik podwójnego naciśnięcia, np. ğ dla G, ö dla O lub ä dla E. Wybierz **Dodaj klawisz**. W polu **Klawisz** wpisz znak klawisza, a w polu **Dwukrotne naciśnięcie wpisuje** wpisz od jednego do 16 znaków. Wybierz zapisany klawisz, aby użyć **Edytuj** lub **Usuń**. Domyślnie lista jest pusta.
 
 Pierwsze naciśnięcie wpisuje zwykły znak klawisza. Jeśli naciśniesz ten sam klawisz ponownie w ciągu 350 milisekund, pozostanie przypisany tekst zamiast pierwszego znaku, o ile w międzyczasie nie naciśniesz innego klawisza ani nie przesuniesz kursora. Gdy pierwszy znak jest wielką literą, np. po użyciu Shift, wynik też jest wielką literą, np. Ğ. Klawisze spoza listy działają jak zwykle.
 
 Po włączeniu **Podwójna spacja wstawia kropkę** dwa naciśnięcia spacji po literze lub cyfrze zastępują pierwszą spację kropką i spacją.
 
 Ta funkcja jest pomijana w polach haseł.
+
+#### Wpisywanie brajlem {#keyboards-braille-input}
+
+Gdy **Pisanie** > **Klawiatura fizyczna** > **Braille input** jest włączone, sześć klawiszy klawiatury fizycznej to klawisze brajlowskie, a klawiatura SandFly wpisuje nimi brajl. Komórki przechodzą przez tablicę brajlowską i stopień brajla klawiatury brajlowskiej, więc brajl skrótowy działa jak na ekranie. Zobacz [](#braille-keyboard-languages). Domyślnie wpisywanie brajlem jest wyłączone.
+
+**Braille keys** określa, które klawisze są punktami:
+
+- **Perkins layout: F D S J K L**, domyślnie: F, D i S to punkty 1, 2 i 3, a J, K i L to punkty 4, 5 i 6, jak na maszynie brajlowskiej Perkins. A i średnik to punkty 7 i 8. Z ustawieniem **One key at a time** tymi klawiszami można pisać także jedną ręką.
+- **Left hand: Q W E A S D**: Q, W i E to punkty 1, 2 i 3, a A, S i D to punkty 4, 5 i 6.
+- **Right hand: Y U I H J K**: Y, U i I to punkty 1, 2 i 3, a H, J i K to punkty 4, 5 i 6.
+
+To klawisze klawiatury amerykańskiej, niezależnie od układu, który wpisuje klawiatura.
+
+**Braille key presses** określa sposób wpisywania komórki:
+
+- **Keys together**, domyślnie: naciśnij klawisze komórki jednocześnie. Komórka jest wpisywana po zwolnieniu ostatniego z nich.
+- **One key at a time**: każdy klawisz brajlowski dodaje swój punkt do komórki, a SandFly wypowiada punkty, np. „dots 1 4”. Ponowne naciśnięcie klawisza usuwa jego punkt. Spacja wpisuje komórkę; spacja bez punktów wpisuje spację. Backspace czyści komórkę, a SandFly mówi „No dots”. Klawiatury, które nie rejestrują kilku klawiszy naraz, jak w niektórych telefonach z klawiaturą, wpisują brajl w ten sposób.
+
+Spacja wpisuje spację, a Backspace i Delete usuwają. Enter i inne klawisze kończą słowo wpisane brajlem, a potem działają jak zwykle, więc Enter nadal wysyła wiadomość lub zaczyna nowy wiersz. Klawisze liter, które nie są klawiszami brajlowskimi, wpisują swoje litery. Klawisze z Shift, Alt, Ctrl lub innym modyfikatorem trafiają do aplikacji i SandFly jak bez wpisywania brajlem.
+
+Polecenie **Turn braille input on or off** w kategorii **Edytowanie tekstu** włącza lub wyłącza to ustawienie, a SandFly mówi „Braille input on” lub „Braille input off”. Nie ma domyślnego skrótu; przypisz go w **Skróty klawiszowe**.
+
+Komórki i słowa są wypowiadane zgodnie z ustawieniem **Echo klawiatury brajlowskiej**. Zobacz [](#typing-keyboard-echo). Wpisywanie brajlem działa w polach tekstowych, ale nie w polach liczb, telefonów i dat.
+
+#### Skróty {#keyboards-abbreviations}
+
+Z klawiaturą SandFly spacja lub Enter po skrócie zastępuje go tekstem, który oznacza, a SandFly wypowiada ten tekst. Między nimi może być znak interpunkcyjny: td. i spacja wpisują „today. ”.
+
+- **Pisanie** > **Klawiatura fizyczna** > **UEB contractions**, domyślnie wyłączone: skróty brajla Unified English Braille, wpisywane literami ich komórek. Są to alfabetyczne skróty wyrazowe, np. b dla but, c dla can i x dla it; ch dla child, sh dla shall, th dla this, wh dla which, ou dla out, st dla still i en dla enough; oraz skróty typu shortform, np. td dla today, abv dla above i brl dla braille. Komórkę skrótu wewnątrz shortformu wpisuje się jej literami: sch dla such, shd dla should, themvs dla themselves. Skrótów z komórkami, które nie są literami, np. punkty 5-6 + n dla -ation, nie da się wpisać. Pominięto shortformy bet, ben i alt, bo są osobnymi słowami.
+- **Pisanie** > **Klawiatura fizyczna** > **Abbreviations** pokazuje dodane przez Ciebie skróty. Wybierz **Add an abbreviation**. W polu **Abbreviation** wpisz od 1 do 32 liter, a w polu **Text** do 500 znaków w jednym wierszu. Wybierz zapisany skrót, aby użyć **Edytuj** lub **Usuń**. Twoje skróty mają pierwszeństwo przed UEB contractions. Aby skrót UEB nie był rozwijany, dodaj go z nim samym jako tekstem, np. st dla st.
+
+Skrót wpisany małymi literami jest rozwijany bez zmian. Skrót wpisany wielką pierwszą literą jest rozwijany tylko na początku zdania, z wielką literą: B dla But. Skróty wpisane wielkimi literami, np. TD, zostają bez zmian. Skrót jest rozwijany tylko po spacji, otwierającym cudzysłowie lub nawiasie albo na początku tekstu, więc e.g. i 4th zostają bez zmian. Skróty wyrazowe i shortformy przyjmują 's, 'd, 'll, 're i 've: y'll dla you'll, x's dla it's.
+
+Aby cofnąć rozwinięcie, naciśnij Backspace zaraz po nim. Skrót wraca w wpisanej postaci, ze spacją, a SandFly mówi „td, expansion undone”.
+
+Gdy **Wypowiadaj podpowiedź** jest włączone, klawiatura wypowiada tekst skrótu podczas jego wpisywania. **Autokorekta** zostawia skróty bez zmian. Skróty nie działają w polach haseł, adresów e-mail, adresów internetowych i liczb ani w polach oznaczonych jako bez podpowiedzi.
 
 #### Wyszukuj emotikony i wybieraj symbole {#keyboards-emoji}
 
@@ -417,9 +457,9 @@ Polecenia **Wyszukaj emoji** i **Wybierz symbol** otwierają listę w edytowanym
 3. Przechodź po wynikach strzałkami albo klawiszami Tab i Shift + Tab. SandFly podaje wynik i pozycję, np. „1 z 5”.
 4. Naciśnij Enter, aby wpisać znak.
 
-Backspace usuwa ostatnią literę zapytania. Przy pustym zapytaniu zamyka listę. Wstecz lub Escape również zamyka listę. Jeśli w polu tekstowym nie działa klawiatura SandFly, usłyszysz „Wymaga klawiatury SandFly w polu tekstowym”.
+Alt + spacja przełącza między wyszukiwaniem emoji a listą symboli. Backspace usuwa ostatnią literę zapytania. Przy pustym zapytaniu zamyka listę. Wstecz lub Escape również zamyka listę. Jeśli w polu tekstowym nie działa klawiatura SandFly, usłyszysz „Wymaga klawiatury SandFly w polu tekstowym”.
 
-W mapach telefonu z klawiaturą skrót **Wyszukaj emoji** to klawisz SandFly + O, a skrót **Wybierz symbol** to Alt + spacja podczas edycji. W Zinwa Q25 Alt + spacja też otwiera listę symboli. W innych mapach przypiszesz je na ekranie **Skróty klawiszowe** w grupie **Edytowanie tekstu**.
+W mapach telefonu z klawiaturą skrót **Wyszukaj emoji** to klawisz SandFly + O, a skrót **Wybierz symbol** to Alt + spacja podczas edycji. W Zinwa Q25 Alt + spacja też otwiera listę symboli. Jeśli klawiszem SandFly jest Alt, klawisz SandFly + O wpisuje znak w polu tekstowym; naciśnij Alt + spacja, a potem jeszcze raz Alt + spacja, aby wyszukać emoji. W innych mapach przypiszesz je na ekranie **Skróty klawiszowe** w grupie **Edytowanie tekstu**.
 
 #### Tryb edycji {#keyboards-editing-mode}
 
@@ -438,13 +478,13 @@ Polecenie **Włącz lub wyłącz tryb edycji** włącza tryb edycji w bieżącym
 - Klawisze usuwania kasują tekst.
 - Enter, Escape lub Wstecz wyłącza tryb edycji.
 
-Pozostałe klawisze wpisujące znaki są w tym trybie nieaktywne. W polu hasła R odczytuje „Nie jest odczytywane w polach haseł”, a C kopiuje bez odczytywania tekstu. Tryb wymaga klawiatury SandFly. W mapach telefonu z klawiaturą jego skrót to klawisz SandFly + C.
+Pozostałe klawisze wpisujące znaki są w tym trybie nieaktywne. W polu hasła R odczytuje „Nie jest odczytywane w polach haseł”, a C kopiuje bez odczytywania tekstu. Tryb wymaga klawiatury SandFly. W mapach telefonu z klawiaturą jego skrót to klawisz SandFly + C, a jeśli klawiszem SandFly jest Alt, klawisz SandFly + Shift + Enter.
 
 #### Autokorekta i podpowiedzi słów {#keyboards-word-suggestions}
 
 Klawiatura SandFly może poprawiać wpisywane słowo i podpowiadać słowa. Obie funkcje są domyślnie wyłączone. Znajdziesz je w **Pisanie** > **Klawiatura fizyczna**.
 
-- **Autokorekta**: gdy po błędnie napisanym słowie wpiszesz spację, znak interpunkcyjny lub Enter, poprawka zastępuje słowo, a SandFly ją odczytuje, np. „receive, poprawiono”. Słowa zaczynające się wielką literą w środku zdania, słowa z wielkimi literami po pierwszej literze i słowa pisane wielkimi literami pozostają bez zmian. Angielskie i, im i dont zmieniają się w I, I'm i don't.
+- **Autokorekta**: gdy po błędnie napisanym słowie wpiszesz spację, znak interpunkcyjny lub Enter, poprawka zastępuje słowo, a SandFly ją odczytuje, np. „receive, poprawiono”. Słowa zaczynające się wielką literą w środku zdania, słowa z wielkimi literami po pierwszej literze i słowa pisane wielkimi literami pozostają bez zmian. Słowa napisane poprawnie, takie jak gestures i swipes, pozostają bez zmian. Angielskie i, im i dont zmieniają się w I, I'm i don't.
 - **Podpowiedzi słów**: podczas wpisywania słowa strzałki w górę i w dół przechodzą przez poprawki i dłuższe słowa zaczynające się od wpisanego tekstu, np. „keyboard, 1 z 8” dla „keyb”. W Zinwa Q25 te klawisze wysyła gładzik. Enter lub kliknięcie gładzika wpisuje podpowiedź ze spacją. Spacja lub znak interpunkcyjny wpisuje ją razem z tym znakiem. Wstecz lub Escape zamyka listę i zostawia słowo we wpisanej postaci. Każdy inny klawisz zamyka listę i działa jak zwykle, więc Backspace usuwa literę, a litera ją wpisuje. Gdy żadne słowo nie jest wpisywane, czyli po spacji, znaku interpunkcyjnym lub przesunięciu kursora, strzałki w górę i w dół poruszają się w tekście jak wcześniej.
 
 **Wypowiadaj podpowiedź**: podczas wpisywania słowa klawiatura odczytuje niższym głosem poprawkę, którą wpisałaby spacja, np. „receive, korekta”, a w przeciwnym razie pierwszą podpowiedź, np. „keyboard” dla „keyboa”. Pisz dalej, aby zachować słowo, naciśnij strzałkę w dół, aby usłyszeć inne podpowiedzi, lub spację, aby przyjąć poprawkę. Następny klawisz przerywa odczyt. Wybierz, kiedy podpowiedź jest odczytywana.
@@ -465,6 +505,8 @@ Słowa, które wpisujesz i wybierasz, zajmują wyższe miejsca w podpowiedziach.
 
 **Język listy słów** ustawia język słów: **Język systemu** (domyślnie) albo angielski (USA), angielski (Wielka Brytania), niemiecki, hiszpański, francuski, portugalski (Brazylia), portugalski (Portugalia), węgierski, turecki, rosyjski, ukraiński lub arabski. Każdy język jest na liście pod własną nazwą, np. Deutsch. Bez listy słów dla języka systemu nic nie jest poprawiane ani podpowiadane, dopóki nie wybierzesz języka. Poprawki uwzględniają klawisze układu klawiatury: litera wpisana zamiast sąsiedniego klawisza jest poprawiana w pierwszej kolejności. Poprawiana jest też litera wpisana bez znaku diakrytycznego, np. fur zamiast für.
 
+**Pisanie** > **Pisownia** zawiera ustawienia sprawdzania pisowni, które dotyczą klawiatury SandFly, korekty, klawiatury brajlowskiej i klawiatury pisma odręcznego, z klawiaturą fizyczną lub bez niej. **Sprawdzanie pisowni** ustawia, co decyduje, czy słowo jest napisane poprawnie: **Sprawdzanie pisowni w Androidzie** (domyślnie), czyli sprawdzanie pisowni wybrane w ustawieniach Androida, np. Gboard; **Pobrany słownik**, słownik Hunspell (od 0,5 do 9 MB) pobierany w SandFly; albo **Wyłączone**, gdy decyduje tylko lista słów. Większość sprawdzań pisowni Androida akceptuje każde słowo wpisane inną klawiaturą: Gboard sprawdza pisownię tylko wtedy, gdy jest bieżącą klawiaturą, a Samsung akceptuje każde słowo. SandFly sprawdza to zmyślonym słowem i nie używa takiego sprawdzania; wtedy decyduje lista słów. **Język sprawdzania pisowni** ustawia sprawdzany język: **Taki sam jak język listy słów** (domyślnie) albo jeden z języków list słów, np. English (UK) na telefonie ustawionym na English (US). Przy **Pobrany słownik** wybierz **Pobierz słownik**, które przed pobraniem podaje język i rozmiar; do tego czasu pisownia nie jest sprawdzana. Razem ze słownikiem pobierany jest model kontekstu języka (od 1 do 2 MB), który ustala kolejność poprawek według poprzedniego słowa, niezależnie od wybranego sprawdzania pisowni. **Usuń słownik** usuwa oba. Przy **Pobrany słownik** słownik znajduje też błędnie napisane słowa dla elementu sterowania czytaniem **Proofread**, podpowiedzi o literówkach i menu sugestii, także w klawiaturze brajlowskiej, a klawiatura pisma odręcznego stawia na pierwszym miejscu słowo napisane poprawnie; w przeciwnym razie używają sprawdzania pisowni Androida albo żadnego, jak dotąd. Poza tym nic nie jest pobierane.
+
 Autokorekta i podpowiedzi słów nie działają w polach haseł, adresów e-mail, adresów stron i liczb ani w polach oznaczonych jako bez podpowiedzi.
 
 Bez strzałek użyj poleceń **Następna podpowiedź słowa**, **Poprzednia podpowiedź słowa** i **Wpisz proponowane słowo** z grupy **Edytowanie tekstu**. Nie mają domyślnych skrótów. Przypisz je na ekranie **Skróty klawiszowe**, gdzie **Tylko podczas edycji** zostawia klawisze do pisania poza polem, albo przypisz je do gestów. **Wpisz proponowane słowo** wpisuje ostatnio odczytaną podpowiedź lub pierwszą podpowiedź dla wpisanego słowa. Przy obsłudze dotykiem dodaj opcję **Podpowiedzi słów** z grupy **Czynności dla bieżącego elementu** na ekranie **Sterowanie czytaniem**. Podczas wpisywania słowa przesuń palcem w górę lub w dół, aby przejść przez podpowiedzi, i stuknij dwukrotnie, aby wpisać odczytaną podpowiedź. Opcja jest domyślnie wyłączona i wymaga Androida 11 lub nowszego.
@@ -482,7 +524,7 @@ Android przekazuje czytnikom ekranu zamiast tekstu pola hasła tylko punktory, w
 
 Wklejony lub wypełniony tekst, wyczyszczone pole, zaznaczenie i przejścia o więcej niż jeden znak są odczytywane jak wcześniej, jako punktory.
 
-Polecenie **Przeliteruj zawartość pola hasła** z grupy **Edytowanie tekstu** literuje cały tekst edytowanego pola hasła, każdy znak z jego pozycją, np. „1 wielka litera P, 2 a, 3 małpa, 4 1”. Wielkie litery są zawsze odczytywane jako „wielka litera”. Polecenie działa niezależnie od ustawienia **Odczytuj znaki hasła**. W polu tekstowym, które nie jest polem hasła, SandFly odczytuje „To nie jest pole hasła”, a bez klawiatury SandFly w polu tekstowym „Wymaga klawiatury SandFly w polu tekstowym”. W mapach telefonu z klawiaturą skrót polecenia to klawisz SandFly + Y. W innych mapach przypisz go na ekranie **Skróty klawiszowe**. Możesz też przypisać polecenie do gestu lub dodać je do menu SandFly.
+Polecenie **Przeliteruj zawartość pola hasła** z grupy **Edytowanie tekstu** literuje cały tekst edytowanego pola hasła, każdy znak z jego pozycją, np. „1 wielka litera P, 2 a, 3 małpa, 4 1”. Wielkie litery są zawsze odczytywane jako „wielka litera”. Polecenie działa niezależnie od ustawienia **Odczytuj znaki hasła**. W polu tekstowym, które nie jest polem hasła, SandFly odczytuje „To nie jest pole hasła”, a bez klawiatury SandFly w polu tekstowym „Wymaga klawiatury SandFly w polu tekstowym”. W mapach telefonu z klawiaturą skrót polecenia to klawisz SandFly + Y, a jeśli klawiszem SandFly jest Alt, klawisz SandFly + Shift + spacja. W innych mapach przypisz go na ekranie **Skróty klawiszowe**. Możesz też przypisać polecenie do gestu lub dodać je do menu SandFly.
 
 Znaki hasła są odczytywane tylko na te dwa sposoby. Nie są zachowywane dla poleceń **Powtórz ostatnią wypowiedź**, **Przeliteruj ostatnią wypowiedź**, **Skopiuj ostatnią wypowiedź** ani **Historia mowy**, a SandFly zapisuje w dzienniku tylko liczbę znaków w polu.
 

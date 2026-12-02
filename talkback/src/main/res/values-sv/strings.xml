@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Återställ alla inställningar för fördröjning</string>
   <string name="title_pref_single_tap">Aktivera genom att trycka en gång</string>
   <string name="summary_pref_single_tap">Tryck en gång på ett objekt i fokus för att aktivera det. Med detta kan du navigera snabbare än med dubbeltryck.</string>
+  <string name="summary_pref_single_tap_command">Ett tryck på eller nära objektet i fokus kör kommandot för dubbeltryck</string>
+  <string name="title_pref_single_tap_distance">Avstånd för enkeltryck</string>
+  <string name="value_single_tap_distance_on_item">På objektet</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Enkeltryck endast inom tiden mellan tryck</string>
+  <string name="message_focus_delay_single_tap">Med fördröjningen %1$s slås ”Aktivera genom att trycka en gång” på: ett tryck på eller nära objektet i fokus kör kommandot för dubbeltryck, och dubbeltryck gör ingenting.</string>
   <string name="pref_verbosity_title">Detaljnivå</string>
   <string name="pref_punctuation_title">Läs upp skiljetecken och symboler</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusindikator</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Ljud med låg latens</string>
     <string name="summary_pref_low_latency_audio">Spelar upp ljud och tal från SandFly via telefonens snabbaste ljudväg, så att du hör dem tidigare. Stäng av det om tal eller ljud hackar eller låter fel.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekunder (standard)</string>
+    <string name="value_focus_delay_10ms_no_delay">Ingen fördröjning (0,01 sekunder)</string>
+    <string name="value_focus_delay_25ms">0,025 sekunder</string>
+    <string name="value_focus_delay_50ms">0,05 sekunder</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekunder (standard)</string>
     <string name="value_focus_delay_300ms">0,3 sekunder</string>
     <string name="title_pref_lift_to_activate">Lyft för att aktivera</string>
     <string name="summary_support_change_lift_to_activate">Ändra var lyft finger aktiverar ett objekt</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 fingrar i vinkel</string>
     <string name="value_keyboard_phone_keymap">Layout för tangentbordstelefon</string>
     <string name="value_keyboard_phone_single_key_keymap">Layout för tangentbordstelefon, enkla tangenter</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Layout för tangentbordstelefon, en hand</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Öppna inställningarna för kortkommandon</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Höger Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kontinuerlig kopiering</string>
     <string name="continuous_copy_save">Spara</string>
+    <string name="continuous_copy_select_more">Markera fler</string>
     <string name="continuous_copy_no_focus">Inget objekt har fokus</string>
     <string name="clipboard_history_select">Markera</string>
     <string name="title_repeat_last_spoken_phrase_slower">Upprepa det senaste som lästes upp långsammare</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Separata effekter för den här utgången</string>
     <string name="document_edge_edit_no_cursor">Ingen markör i det här fältet</string>
     <string name="keycombo_record_dialog_keys">Spela in Retur, Backsteg och Esc</string>
+  <string name="confirm_delete">Ta bort</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Ta bort <xliff:g id="count" example="1">%d</xliff:g> objekt?</item>
+        <item quantity="other">Ta bort alla <xliff:g id="count" example="12">%d</xliff:g> objekt?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Ta bort <xliff:g id="count" example="1">%d</xliff:g> objekt?</item>
+        <item quantity="other">Ta bort <xliff:g id="count" example="3">%d</xliff:g> objekt?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Det här objektet</string>
+  <string name="continuous_copy_check_item_and_below">Det här objektet och alla nedanför</string>
+  <string name="continuous_copy_check_same_type">Alla objekt av den här typen</string>
+  <string name="continuous_copy_check_scope">Kryssrutan ändrar</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Spara, <xliff:g id="count" example="1">%1$s</xliff:g> tecken</item>
+        <item quantity="other">Spara, <xliff:g id="count" example="1,234">%1$s</xliff:g> tecken</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> av <xliff:g id="total" example="17">%2$d</xliff:g> markerade</string>
+  <string name="continuous_copy_started">Kopierar. Tryck på skärmen för att stoppa.</string>
+  <string name="continuous_copy_stopped_selected">Kopieringen stoppad, <xliff:g id="selected" example="15">%1$d</xliff:g> av <xliff:g id="total" example="17">%2$d</xliff:g> markerade</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ta bort alla inlärda ord?</string>
+  <string name="shortcut_toggle_speech_dictionary">Slå på eller av talordlistan</string>
+  <string name="speech_dictionary_now_off">Talordlista av</string>
+  <string name="speech_dictionary_now_on">Talordlista på</string>
+  <string name="title_pref_selector_per_app">Kom ihåg läskontrollen i varje app</string>
+  <string name="title_pref_speech_dictionary_on">Använd talordlista</string>
+  <string name="shortcut_zoom_in">Zooma in</string>
+  <string name="shortcut_zoom_out">Zooma ut</string>
 </resources>

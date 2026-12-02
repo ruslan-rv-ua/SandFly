@@ -146,6 +146,18 @@
     <string name="pref_system_tts_settings_key">pref_system_tts_settings</string>
     <string name="pref_tts_engine_key">pref_tts_engine</string>
     <string name="pref_speech_stream_key" translatable="false">pref_speech_stream</string>
+    <string-array name="pref_caller_stream_entries">
+        <item>@string/caller_stream_speech</item>
+        <item>@string/speech_stream_accessibility</item>
+        <item>@string/speech_stream_media</item>
+        <item>@string/speech_stream_ring</item>
+    </string-array>
+    <string-array name="pref_caller_stream_values" translatable="false">
+        <item>speech</item>
+        <item>accessibility</item>
+        <item>media</item>
+        <item>ring</item>
+    </string-array>
     <string-array name="pref_speech_stream_values" translatable="false">
         <item>accessibility</item>
         <item>media</item>
@@ -155,6 +167,7 @@
     <string name="pref_mute_speech_while_recording_key">pref_mute_speech_while_recording</string>
     <string name="pref_speak_in_phrases_key">pref_speak_in_phrases</string>
     <string name="pref_line_breaks_as_spaces_key" translatable="false">pref_line_breaks_as_spaces</string>
+    <string name="pref_speech_dictionary_on_key" translatable="false">pref_speech_dictionary_on</string>
     <string name="pref_switch_languages_key">pref_switch_languages</string>
     <string name="pref_switch_dialects_key">pref_switch_dialects</string>
     <string name="pref_voice_profiles_screen_key">pref_tts_voice_profiles</string>
@@ -237,6 +250,17 @@
     <string name="pref_sandfly_keyboard_double_press_key" translatable="false">pref_sandfly_keyboard_double_press_screen</string>
     <string name="pref_sandfly_keyboard_double_space_period_key" translatable="false">pref_sandfly_keyboard_double_space_period</string>
     <bool name="pref_sandfly_keyboard_double_space_period_default">false</bool>
+    <string name="pref_sandfly_keyboard_braille_input_key" translatable="false">pref_sandfly_keyboard_braille_input</string>
+    <bool name="pref_sandfly_keyboard_braille_input_default">false</bool>
+    <string name="pref_sandfly_keyboard_braille_presses_key" translatable="false">pref_sandfly_keyboard_braille_presses</string>
+    <!-- Must match BrailleTyping.PRESSES_TOGETHER. -->
+    <string name="pref_sandfly_keyboard_braille_presses_default" translatable="false">together</string>
+    <string name="pref_sandfly_keyboard_braille_keys_key" translatable="false">pref_sandfly_keyboard_braille_keys</string>
+    <!-- Must match BrailleKeys.Layout.PERKINS. -->
+    <string name="pref_sandfly_keyboard_braille_keys_default" translatable="false">both_hands</string>
+    <string name="pref_sandfly_keyboard_ueb_contractions_key" translatable="false">pref_sandfly_keyboard_ueb_contractions</string>
+    <bool name="pref_sandfly_keyboard_ueb_contractions_default">false</bool>
+    <string name="pref_sandfly_keyboard_abbreviations_key" translatable="false">pref_sandfly_keyboard_abbreviations_screen</string>
     <string name="pref_speak_password_characters_key" translatable="false">pref_speak_password_characters</string>
     <bool name="pref_speak_password_characters_default">false</bool>
     <string name="pref_sandfly_keyboard_autocorrect_key" translatable="false">pref_sandfly_keyboard_autocorrect</string>
@@ -273,6 +297,54 @@
     <string name="pref_sandfly_keyboard_enter_types_suggestion_key" translatable="false">pref_sandfly_keyboard_enter_types_suggestion</string>
     <bool name="pref_sandfly_keyboard_enter_types_suggestion_default">false</bool>
     <string name="pref_sandfly_keyboard_delete_learned_words_key" translatable="false">pref_sandfly_keyboard_delete_learned_words</string>
+    <!-- Must match SpellingSettings.Checker's values. -->
+    <string name="pref_sandfly_keyboard_spell_checker_key" translatable="false">pref_sandfly_keyboard_spell_checker</string>
+    <string name="pref_sandfly_keyboard_spell_checker_default" translatable="false">system</string>
+    <string-array name="pref_sandfly_keyboard_spell_checker_values" translatable="false">
+        <item>system</item>
+        <item>dictionary</item>
+        <item>off</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_spell_checker_entries" translatable="false">
+        <item>@string/value_spell_checker_android</item>
+        <item>@string/value_spell_checker_dictionary</item>
+        <item>@string/value_spell_checker_off</item>
+    </string-array>
+    <!-- "word_list" is the word list language; the others are WordLanguage's codes. -->
+    <string name="pref_sandfly_keyboard_spell_language_key" translatable="false">pref_sandfly_keyboard_spell_language</string>
+    <string name="pref_sandfly_keyboard_spell_language_default" translatable="false">word_list</string>
+    <string-array name="pref_sandfly_keyboard_spell_language_values" translatable="false">
+        <item>word_list</item>
+        <item>en_us</item>
+        <item>en_gb</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>pt_br</item>
+        <item>pt_pt</item>
+        <item>hu</item>
+        <item>tr</item>
+        <item>ru</item>
+        <item>uk</item>
+        <item>ar</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_spell_language_entries" translatable="false">
+        <item>@string/value_spell_language_word_list</item>
+        <item>@string/word_language_en_us</item>
+        <item>@string/word_language_en_gb</item>
+        <item>@string/word_language_de</item>
+        <item>@string/word_language_es</item>
+        <item>@string/word_language_fr</item>
+        <item>@string/word_language_pt_br</item>
+        <item>@string/word_language_pt_pt</item>
+        <item>@string/word_language_hu</item>
+        <item>@string/word_language_tr</item>
+        <item>@string/word_language_ru</item>
+        <item>@string/word_language_uk</item>
+        <item>@string/word_language_ar</item>
+    </string-array>
+    <string name="pref_sandfly_keyboard_download_dictionary_key" translatable="false">pref_sandfly_keyboard_download_dictionary</string>
+    <string name="pref_sandfly_keyboard_delete_dictionary_key" translatable="false">pref_sandfly_keyboard_delete_dictionary</string>
     <!-- Must match WordLanguage's codes; "system" is the system language. -->
     <string-array name="pref_sandfly_keyboard_word_language_values" translatable="false">
         <item>system</item>
@@ -317,6 +389,17 @@
         <item>@string/word_language_uk</item>
         <item>@string/word_language_ar</item>
     </string-array>
+    <!-- BrailleTyping.PRESSES_TOGETHER and PRESSES_ONE_AT_A_TIME. -->
+    <string-array name="pref_sandfly_keyboard_braille_presses_values" translatable="false">
+        <item>together</item>
+        <item>one_at_a_time</item>
+    </string-array>
+    <!-- BrailleKeys.Layout values. -->
+    <string-array name="pref_sandfly_keyboard_braille_keys_values" translatable="false">
+        <item>both_hands</item>
+        <item>left_hand</item>
+        <item>right_hand</item>
+    </string-array>
     <string-array name="pref_sandfly_keyboard_held_keys_values" translatable="false">
         <item>alt</item>
         <item>capital</item>
@@ -325,6 +408,7 @@
     <string name="pref_multi_tap_timeout_key" translatable="false">pref_multi_tap_timeout</string>
     <string name="pref_swipe_hold_time_key" translatable="false">pref_swipe_hold_time</string>
     <string name="pref_tap_hold_time_key" translatable="false">pref_tap_hold_time</string>
+    <string name="pref_one_finger_tap_time_key" translatable="false">pref_one_finger_tap_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
     <string name="pref_android_gesture_navigation_key" translatable="false">pref_android_gesture_navigation</string>
@@ -368,6 +452,8 @@
     <string name="pref_explore_by_touch_key">pref_explore_by_touch</string>
     <string name="pref_explore_by_touch_reflect_key">pref_explore_by_touch_reflect</string>
     <string name="pref_single_tap_key">pref_single_tap</string>
+    <string name="pref_single_tap_distance_key" translatable="false">pref_single_tap_distance</string>
+    <string name="pref_single_tap_within_tap_time_key" translatable="false">pref_single_tap_within_tap_time</string>
     <string name="pref_dim_when_talkback_enabled_key">pref_dim_when_talkback_enabled_key</string>
     <string name="pref_manage_labels_key">pref_manage_labels</string>
     <string name="pref_help_and_feedback_key">pref_help_and_feedback</string>
@@ -465,6 +551,7 @@
     <string name="pref_selector_wrap_around_key" translatable="false">pref_selector_wrap_around_key</string>
     <string name="pref_selector_links_controls_web_only_key" translatable="false">pref_selector_links_controls_web_only_key</string>
     <string name="pref_selector_auto_switch_key" translatable="false">pref_selector_auto_switch</string>
+    <string name="pref_selector_per_app_key" translatable="false">pref_selector_per_app</string>
     <string name="pref_touch_activation_key" translatable="false">pref_touch_activation</string>
     <string name="pref_navigation_settings_key" translatable="false">pref_navigation_settings</string>
     <string name="pref_category_apps_key" translatable="false">pref_category_apps</string>
@@ -513,6 +600,7 @@
     <string name="pref_volume_keys_speech_volume_while_speaking_key" translatable="false">pref_volume_keys_speech_volume_while_speaking</string>
     <string name="pref_volume_keys_take_all_key" translatable="false">pref_volume_keys_take_all</string>
     <string name="pref_volume_keys_hide_panel_key" translatable="false">pref_volume_keys_hide_panel</string>
+    <string name="pref_volume_keys_during_calls_key" translatable="false">pref_volume_keys_during_calls</string>
     <string name="pref_volume_up_press_key" translatable="false">pref_volume_up_press</string>
     <string name="pref_volume_down_press_key" translatable="false">pref_volume_down_press</string>
     <string name="pref_volume_up_double_press_key" translatable="false">pref_volume_up_double_press</string>
@@ -706,6 +794,8 @@
     <string name="pref_selector_equalizer_16k_key" translatable="false">pref_selector_equalizer_16k_key</string>
     <string name="pref_selector_auto_translation_key" translatable="false">pref_selector_auto_translation_key</string>
     <string name="pref_selector_vertical_navigation_key" translatable="false">pref_selector_vertical_navigation_key</string>
+    <string name="pref_selector_place_markers_key" translatable="false">pref_selector_place_markers_key</string>
+    <string name="pref_place_markers_key" translatable="false">pref_place_markers_screen</string>
     <string name="pref_selector_voice_profile_key" translatable="false">pref_selector_voice_profile_key</string>
     <string name="pref_selector_gesture_profile_key" translatable="false">pref_selector_gesture_profile_key</string>
     <string name="pref_selector_voice_profile_moved_key" translatable="false">pref_selector_voice_profile_moved</string>
@@ -1364,6 +1454,7 @@
   <string name="orca_keymap_entry_value">orca_keymap</string>
   <string name="keyboard_phone_keymap_entry_value">keyboard_phone_keymap</string>
   <string name="keyboard_phone_single_key_keymap_entry_value">keyboard_phone_single_key_keymap</string>
+  <string name="keyboard_phone_one_handed_keymap_entry_value">keyboard_phone_one_handed_keymap</string>
   <string name="blackberry_keymap_entry_value">blackberry_keymap</string>
 
   <string name="trigger_modifier_meta_entry_value">trigger_modifier_meta</string>
@@ -2093,6 +2184,7 @@
         <item>@string/value_orca_keymap</item>
         <item>@string/value_keyboard_phone_keymap</item>
         <item>@string/value_keyboard_phone_single_key_keymap</item>
+        <item>@string/value_keyboard_phone_one_handed_keymap</item>
         <item>@string/value_blackberry_keymap</item>
     </string-array>
 
@@ -2104,6 +2196,7 @@
         <item>@string/orca_keymap_entry_value</item>
         <item>@string/keyboard_phone_keymap_entry_value</item>
         <item>@string/keyboard_phone_single_key_keymap_entry_value</item>
+        <item>@string/keyboard_phone_one_handed_keymap_entry_value</item>
         <item>@string/blackberry_keymap_entry_value</item>
     </string-array>
 
@@ -2359,6 +2452,21 @@
 
     <string name="pref_multi_tap_timeout_default" translatable="false">250</string>
     <string name="pref_swipe_hold_time_default" translatable="false">250</string>
+
+  <!-- Longest one-finger tap: 0 is Android's tap timeout. -->
+    <string name="pref_one_finger_tap_time_default" translatable="false">0</string>
+    <string-array name="pref_one_finger_tap_time_entries">
+      <item>@string/value_corner_tap_time_system</item>
+      <item>@string/value_touch_explore_time_out_150ms</item>
+      <item>@string/value_handwriting_wait_200</item>
+      <item>@string/value_touch_explore_time_out_250ms</item>
+    </string-array>
+    <string-array name="pref_one_finger_tap_time_values">
+      <item>0</item>
+      <item>150</item>
+      <item>200</item>
+      <item>250</item>
+    </string-array>
 
   <!-- Tap and hold time: 0 is Android's touch and hold delay. -->
     <string name="pref_tap_hold_time_default" translatable="false">0</string>
@@ -2788,15 +2896,20 @@
   <string name="shortcut_value_scroll_to_top">SCROLL_TO_TOP</string>
   <string name="shortcut_value_scroll_to_bottom">SCROLL_TO_BOTTOM</string>
   <string name="shortcut_value_refresh" translatable="false">REFRESH</string>
+  <string name="shortcut_value_zoom_in" translatable="false">ZOOM_IN</string>
+  <string name="shortcut_value_zoom_out" translatable="false">ZOOM_OUT</string>
   <string name="shortcut_value_toggle_browse_mode" translatable="false">TOGGLE_BROWSE_MODE</string>
   <string name="shortcut_value_toggle_arrow_key_nav" translatable="false">TOGGLE_ARROW_KEY_NAV</string>
   <string name="shortcut_value_toggle_touch_lock" translatable="false">TOGGLE_TOUCH_LOCK</string>
+  <string name="shortcut_value_toggle_explore_by_touch" translatable="false">TOGGLE_EXPLORE_BY_TOUCH</string>
+  <string name="shortcut_value_toggle_keep_screen_on" translatable="false">TOGGLE_KEEP_SCREEN_ON</string>
   <string name="shortcut_value_toggle_blackberry_mode" translatable="false">TOGGLE_BLACKBERRY_MODE</string>
   <string name="shortcut_value_quick_tasks" translatable="false">QUICK_TASKS</string>
   <string name="shortcut_value_search_emoji" translatable="false">SEARCH_EMOJI</string>
   <string name="shortcut_value_choose_symbol" translatable="false">CHOOSE_SYMBOL</string>
   <string name="shortcut_value_toggle_editing_mode" translatable="false">TOGGLE_EDITING_MODE</string>
   <string name="shortcut_value_spell_password_field" translatable="false">SPELL_PASSWORD_FIELD</string>
+  <string name="shortcut_value_toggle_braille_input" translatable="false">TOGGLE_BRAILLE_INPUT</string>
   <string name="shortcut_value_next_word_suggestion" translatable="false">NEXT_WORD_SUGGESTION</string>
   <string name="shortcut_value_previous_word_suggestion" translatable="false">PREVIOUS_WORD_SUGGESTION</string>
   <string name="shortcut_value_type_word_suggestion" translatable="false">TYPE_WORD_SUGGESTION</string>
@@ -3018,6 +3131,7 @@
   <string name="shortcut_value_toggle_focus_indicator" translatable="false">TOGGLE_FOCUS_INDICATOR</string>
   <string name="shortcut_value_toggle_switch_languages" translatable="false">TOGGLE_SWITCH_LANGUAGES</string>
   <string name="shortcut_value_toggle_identify_languages_from_words" translatable="false">TOGGLE_IDENTIFY_LANGUAGES_FROM_WORDS</string>
+  <string name="shortcut_value_toggle_speech_dictionary" translatable="false">TOGGLE_SPEECH_DICTIONARY</string>
   <string name="shortcut_value_toggle_focus_text_inside_items" translatable="false">TOGGLE_FOCUS_TEXT_INSIDE_ITEMS</string>
   <string name="shortcut_value_speech_pitch_decrease" translatable="false">SPEECH_PITCH_DECREASE</string>
   <string name="shortcut_value_speech_pitch_increase" translatable="false">SPEECH_PITCH_INCREASE</string>
@@ -3347,6 +3461,7 @@
     <bool name="pref_mute_speech_while_recording_default">false</bool>
     <bool name="pref_speak_in_phrases_default">false</bool>
     <bool name="pref_line_breaks_as_spaces_default">false</bool>
+    <bool name="pref_speech_dictionary_on_default">true</bool>
     <bool name="pref_switch_languages_default">true</bool>
     <bool name="pref_switch_dialects_default">true</bool>
     <string name="pref_speech_volume_default">100</string>
@@ -3413,6 +3528,7 @@
     <bool name="pref_volume_keys_take_all_default">false</bool>
     <bool name="pref_mute_key_dictates_default">true</bool>
     <bool name="pref_volume_keys_hide_panel_default">false</bool>
+    <bool name="pref_volume_keys_during_calls_default">false</bool>
     <bool name="pref_speak_items_before_scroll_default">false</bool>
     <bool name="pref_scroll_ahead_default">true</bool>
     <bool name="pref_speak_while_scrolling_default">true</bool>
@@ -3443,6 +3559,23 @@
     <bool name="pref_allow_frequent_content_change_announcement_default">true</bool>
     <bool name="pref_explore_by_touch_default">true</bool>
     <bool name="pref_single_tap_default">false</bool>
+    <bool name="pref_single_tap_within_tap_time_default">false</bool>
+  <!-- Single-tap distance around the focused item, in millimetres. -->
+    <string name="pref_single_tap_distance_default" translatable="false">5</string>
+    <string-array name="pref_single_tap_distance_entries">
+      <item>@string/value_single_tap_distance_on_item</item>
+      <item>@string/value_single_tap_distance_5mm</item>
+      <item>@string/value_single_tap_distance_10mm</item>
+      <item>@string/value_single_tap_distance_15mm</item>
+      <item>@string/value_single_tap_distance_20mm</item>
+    </string-array>
+    <string-array name="pref_single_tap_distance_values" translatable="false">
+      <item>0</item>
+      <item>5</item>
+      <item>10</item>
+      <item>15</item>
+      <item>20</item>
+    </string-array>
     <bool name="pref_radial_menu_default">false</bool>
     <bool name="pref_dim_when_talkback_enabled_default">false</bool>
     <bool name="pref_shake_to_read_default">false</bool>
@@ -3483,6 +3616,7 @@
     <bool name="pref_selector_wrap_around_default">false</bool>
     <bool name="pref_selector_links_controls_web_only_default">false</bool>
     <bool name="pref_selector_auto_switch_default">true</bool>
+    <bool name="pref_selector_per_app_default">false</bool>
     <bool name="pref_selector_tablet_held_up_faces_away_default">false</bool>
     <bool name="pref_selector_live_recognition_default">true</bool>
     <bool name="pref_selector_ai_actions_default">true</bool>
@@ -3498,6 +3632,7 @@
     <bool name="pref_selector_equalizer_default">false</bool>
     <bool name="pref_selector_auto_translation_default">false</bool>
     <bool name="pref_selector_vertical_navigation_default">false</bool>
+    <bool name="pref_selector_place_markers_default">false</bool>
     <bool name="pref_selector_voice_profile_default">false</bool>
     <bool name="pref_selector_gesture_profile_default">true</bool>
     <bool name="pref_selector_touch_focus_latency_default">false</bool>
@@ -3572,6 +3707,7 @@
     <bool name="pref_show_context_menu_image_caption_default">true</bool>
     <bool name="pref_show_context_menu_recognize_screen_default">true</bool>
     <bool name="pref_show_context_menu_screen_recognition_app_default">true</bool>
+    <bool name="pref_show_context_menu_remote_control_default">true</bool>
     <bool name="pref_show_context_menu_summarize_view_default">true</bool>
     <bool name="pref_show_context_menu_typo_suggestions_default">true</bool>
     <bool name="pref_show_context_menu_braille_display_settings_default">false</bool>
@@ -4196,6 +4332,7 @@
     <string name="pref_show_context_menu_image_caption_setting_key" translatable="false">pref_image_caption_menu_setting_key</string>
     <string name="pref_show_context_menu_recognize_screen_setting_key" translatable="false">pref_recognize_screen_menu_setting_key</string>
     <string name="pref_show_context_menu_screen_recognition_app_setting_key" translatable="false">pref_screen_recognition_app_menu_setting_key</string>
+    <string name="pref_show_context_menu_remote_control_setting_key" translatable="false">pref_remote_control_menu_setting_key</string>
     <string name="pref_show_context_menu_summarize_view_setting_key" translatable="false">pref_summarize_view_menu_setting_key</string>
     <string name="pref_show_context_menu_typo_suggestions_setting_key" translatable="false">pref_show_context_menu_typo_suggestions_setting_key</string>
     <string name="pref_show_context_menu_braille_display_settings_setting_key" translatable="false">pref_braille_dispaly_settings_menu_setting_key</string>
@@ -4280,6 +4417,7 @@
     <string name="selector_equalizer_16k" translatable="false">SELECTOR_EQUALIZER_16K</string>
     <string name="selector_auto_translation" translatable="false">SELECTOR_AUTO_TRANSLATION</string>
     <string name="selector_vertical_navigation" translatable="false">SELECTOR_VERTICAL_NAVIGATION</string>
+    <string name="selector_place_markers" translatable="false">SELECTOR_PLACE_MARKERS</string>
     <string name="selector_voice_profile" translatable="false">SELECTOR_VOICE_PROFILE</string>
     <string name="selector_gesture_profile" translatable="false">SELECTOR_GESTURE_PROFILE</string>
     <string name="selector_touch_focus_latency_change" translatable="false">SELECTOR_TOUCH_FOCUS_LATENCY_CHANGE</string>
@@ -4422,6 +4560,27 @@
     <item>@string/resume_screen_on</item>
     <item>@string/resume_screen_manual</item>
   </string-array>
+  <string name="pref_resume_volume_key_key" translatable="false">pref_resume_volume_key</string>
+  <string name="pref_resume_volume_key_default" translatable="false">VOLUME_DOWN_TRIPLE</string>
+  <!-- Values match ResumeKey. -->
+  <string-array name="pref_resume_volume_key_entries">
+    <item>@string/title_pref_volume_down_triple_press</item>
+    <item>@string/title_pref_volume_down_double_press</item>
+    <item>@string/title_pref_volume_down_long_press</item>
+    <item>@string/title_pref_volume_up_triple_press</item>
+    <item>@string/title_pref_volume_up_double_press</item>
+    <item>@string/title_pref_volume_up_long_press</item>
+    <item>@string/value_resume_volume_key_none</item>
+  </string-array>
+  <string-array name="pref_resume_volume_key_values">
+    <item>VOLUME_DOWN_TRIPLE</item>
+    <item>VOLUME_DOWN_DOUBLE</item>
+    <item>VOLUME_DOWN_LONG</item>
+    <item>VOLUME_UP_TRIPLE</item>
+    <item>VOLUME_UP_DOUBLE</item>
+    <item>VOLUME_UP_LONG</item>
+    <item>NONE</item>
+  </string-array>
   <item type="id" name="pause_backtalk" />
   <item type="id" name="notification_backtalk_paused" />
   <string name="pref_show_context_menu_inspect_item_setting_key" translatable="false">pref_inspect_item_menu_setting_key</string>
@@ -4438,6 +4597,7 @@
   <item type="id" name="command_submenu" />
   <item type="id" name="recognize_screen_menu" />
   <item type="id" name="screen_recognition_app_menu" />
+  <item type="id" name="remote_control_menu" />
 
   <!-- Voice profile menu and shortcuts. -->
   <string name="keycombo_shortcut_other_voice_profiles">keycombo_shortcut_other_voice_profiles</string>
@@ -4462,6 +4622,8 @@
   <item type="id" name="group_braille_command_profile" />
   <item type="id" name="gesture_profile_menu" />
   <string name="shortcut_value_app_gestures_for_app" translatable="false">APP_GESTURES_FOR_APP</string>
+  <string name="shortcut_value_list_gestures" translatable="false">LIST_GESTURES</string>
+  <string name="shortcut_value_list_app_gestures" translatable="false">LIST_APP_GESTURES</string>
   <string name="pref_show_context_menu_app_gestures_setting_key" translatable="false">pref_app_gestures_menu_setting_key</string>
   <bool name="pref_show_context_menu_app_gestures_default">true</bool>
   <item type="id" name="app_gestures_menu" />

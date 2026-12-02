@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">重設所有延遲時間設定</string>
   <string name="title_pref_single_tap">輕按一下即可啟用</string>
   <string name="summary_pref_single_tap">輕按一下焦點項目以啟用。相比輕按兩下，導覽更快速。</string>
+  <string name="summary_pref_single_tap_command">輕按焦點項目或附近位置即可執行輕按兩下的指令</string>
+  <string name="title_pref_single_tap_distance">輕按一下的距離</string>
+  <string name="value_single_tap_distance_on_item">在項目上</string>
+  <string name="value_single_tap_distance_5mm">0.5 厘米</string>
+  <string name="value_single_tap_distance_10mm">1 厘米</string>
+  <string name="value_single_tap_distance_15mm">1.5 厘米</string>
+  <string name="value_single_tap_distance_20mm">2 厘米</string>
+  <string name="title_pref_single_tap_within_tap_time">只在點擊之間的時間內輕按一下</string>
+  <string name="message_focus_delay_single_tap">選擇 %1$s 會開啟「輕按一下即可啟用」：輕按焦點項目或附近位置即可執行輕按兩下的指令，輕按兩下則不起作用。</string>
   <string name="pref_verbosity_title">詳細程度</string>
   <string name="pref_punctuation_title">讀出標點和符號</string>
   <string name="title_pref_category_manage_focus_indicator">焦點指示器</string>
@@ -1672,6 +1681,10 @@
     <string name="title_pref_low_latency_audio">低延遲音訊</string>
     <string name="summary_pref_low_latency_audio">透過手機最快的音訊路徑播放 SandFly 的音效和語音，讓您更早聽到。如果語音或音效斷斷續續或聽起來不正常，請關閉此設定。</string>
     <string name="value_focus_delay_150ms_default">0.15 秒（預設）</string>
+    <string name="value_focus_delay_10ms_no_delay">無延遲（0.01 秒）</string>
+    <string name="value_focus_delay_25ms">0.025 秒</string>
+    <string name="value_focus_delay_50ms">0.05 秒</string>
+    <string name="value_focus_delay_100ms_default">0.1 秒（預設）</string>
     <string name="value_focus_delay_300ms">0.3秒</string>
     <string name="title_pref_lift_to_activate">放開手指即啟用</string>
     <string name="summary_support_change_lift_to_activate">更改抬起手指以啟動項目的位置</string>
@@ -2256,6 +2269,7 @@
     <string name="two_finger_angle_gestures_title">雙指角度</string>
     <string name="value_keyboard_phone_keymap">鍵盤手機按鍵配置</string>
     <string name="value_keyboard_phone_single_key_keymap">鍵盤手機單鍵按鍵配置</string>
+    <string name="value_keyboard_phone_one_handed_keymap">鍵盤手機單手按鍵配置</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">開啟鍵盤快速鍵設定</string>
     <string name="keycombo_key_modifier_sym">Sym 鍵</string>
     <string name="keycombo_key_modifier_right_alt">右 Alt 鍵</string>
@@ -2344,6 +2358,7 @@
     </plurals>
     <string name="title_continuous_copy">連續複製</string>
     <string name="continuous_copy_save">儲存</string>
+    <string name="continuous_copy_select_more">選擇更多</string>
     <string name="continuous_copy_no_focus">沒有焦點項目</string>
     <string name="clipboard_history_select">選取</string>
     <string name="title_repeat_last_spoken_phrase_slower">以較慢速度重複系統最後讀出的詞組</string>
@@ -3006,4 +3021,29 @@
     <string name="title_pref_speech_equalizer_output_separate">為此輸出使用獨立效果</string>
     <string name="document_edge_edit_no_cursor">此欄位沒有游標</string>
     <string name="keycombo_record_dialog_keys">錄製 Enter 鍵、Backspace 鍵和 Esc 鍵</string>
+  <string name="confirm_delete">刪除</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">刪除全部 <xliff:g id="count" example="12">%d</xliff:g> 個項目？</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">刪除 <xliff:g id="count" example="3">%d</xliff:g> 個項目？</item>
+    </plurals>
+  <string name="continuous_copy_check_item">此項目</string>
+  <string name="continuous_copy_check_item_and_below">此項目及以下所有項目</string>
+  <string name="continuous_copy_check_same_type">此類型的所有項目</string>
+  <string name="continuous_copy_check_scope">剔選方塊變更範圍</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">儲存，<xliff:g id="count" example="1,234">%1$s</xliff:g> 個字元</item>
+    </plurals>
+  <string name="continuous_copy_selected">已選取 <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">正在複製。輕觸螢幕即可停止。</string>
+  <string name="continuous_copy_stopped_selected">已停止複製，已選取 <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">刪除所有已學習的字詞？</string>
+  <string name="shortcut_toggle_speech_dictionary">開啟或關閉朗讀字典</string>
+  <string name="speech_dictionary_now_off">朗讀字典已關閉</string>
+  <string name="speech_dictionary_now_on">朗讀字典已開啟</string>
+  <string name="title_pref_selector_per_app">在每個應用程式中記住朗讀控制項</string>
+  <string name="title_pref_speech_dictionary_on">使用朗讀字典</string>
+  <string name="shortcut_zoom_in">放大</string>
+  <string name="shortcut_zoom_out">縮小</string>
 </resources>

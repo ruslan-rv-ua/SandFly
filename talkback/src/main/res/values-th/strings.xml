@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">รีเซ็ตการตั้งค่าความล่าช้าทั้งหมด</string>
   <string name="title_pref_single_tap">แตะครั้งเดียวเพื่อเปิดใช้งาน</string>
   <string name="summary_pref_single_tap">แตะรายการที่โฟกัส 1 ครั้งเพื่อเปิดใช้งาน การไปยังส่วนต่างๆ ที่รวดเร็วกว่าการแตะสองครั้ง</string>
+  <string name="summary_pref_single_tap_command">การแตะบนหรือใกล้รายการที่โฟกัสจะเรียกใช้คำสั่งของการแตะสองครั้ง</string>
+  <string name="title_pref_single_tap_distance">ระยะของการแตะครั้งเดียว</string>
+  <string name="value_single_tap_distance_on_item">บนรายการ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ซม.</string>
+  <string name="value_single_tap_distance_10mm">1 ซม.</string>
+  <string name="value_single_tap_distance_15mm">1.5 ซม.</string>
+  <string name="value_single_tap_distance_20mm">2 ซม.</string>
+  <string name="title_pref_single_tap_within_tap_time">แตะครั้งเดียวเฉพาะภายในเวลาระหว่างการแตะ</string>
+  <string name="message_focus_delay_single_tap">เมื่อเลือก %1$s “แตะครั้งเดียวเพื่อเปิดใช้งาน” จะเปิดอยู่: การแตะบนหรือใกล้รายการที่โฟกัสจะเรียกใช้คำสั่งของการแตะสองครั้ง และการแตะสองครั้งจะไม่มีผล</string>
   <string name="pref_verbosity_title">การพูดรายละเอียด</string>
   <string name="pref_punctuation_title">พูดเครื่องหมายวรรคตอนและสัญลักษณ์</string>
   <string name="title_pref_category_manage_focus_indicator">สัญลักษณ์แสดงโฟกัส</string>
@@ -1674,6 +1683,10 @@
     <string name="title_pref_low_latency_audio">เสียงที่มีความหน่วงต่ำ</string>
     <string name="summary_pref_low_latency_audio">เล่นเสียงและเสียงพูดของ SandFly ผ่านเส้นทางเสียงที่เร็วที่สุดของโทรศัพท์ เพื่อให้คุณได้ยินเร็วขึ้น ปิดตัวเลือกนี้หากเสียงพูดหรือเสียงขาดๆ หายๆ หรือฟังผิดปกติ</string>
     <string name="value_focus_delay_150ms_default">0.15 วินาที (ค่าเริ่มต้น)</string>
+    <string name="value_focus_delay_10ms_no_delay">ไม่มีการหน่วงเวลา (0.01 วินาที)</string>
+    <string name="value_focus_delay_25ms">0.025 วินาที</string>
+    <string name="value_focus_delay_50ms">0.05 วินาที</string>
+    <string name="value_focus_delay_100ms_default">0.1 วินาที (ค่าเริ่มต้น)</string>
     <string name="value_focus_delay_300ms">0.3 วินาที</string>
     <string name="title_pref_lift_to_activate">ยกเพื่อเปิดใช้งาน</string>
     <string name="summary_support_change_lift_to_activate">เปลี่ยนตำแหน่งที่การยกนิ้วจะเปิดใช้งานรายการ</string>
@@ -2258,6 +2271,7 @@
     <string name="two_finger_angle_gestures_title">ใช้ 2 นิ้วทำมุม</string>
     <string name="value_keyboard_phone_keymap">คีย์แมปโทรศัพท์ที่มีแป้นพิมพ์</string>
     <string name="value_keyboard_phone_single_key_keymap">คีย์แมปแป้นเดียวของโทรศัพท์ที่มีแป้นพิมพ์</string>
+    <string name="value_keyboard_phone_one_handed_keymap">คีย์แมปมือเดียวของโทรศัพท์ที่มีแป้นพิมพ์</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">เปิดการตั้งค่าแป้นพิมพ์ลัด</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt ขวา</string>
@@ -2346,6 +2360,7 @@
     </plurals>
     <string name="title_continuous_copy">คัดลอกต่อเนื่อง</string>
     <string name="continuous_copy_save">บันทึก</string>
+    <string name="continuous_copy_select_more">เลือกเพิ่ม</string>
     <string name="continuous_copy_no_focus">ไม่มีรายการที่มีโฟกัส</string>
     <string name="clipboard_history_select">เลือก</string>
     <string name="title_repeat_last_spoken_phrase_slower">พูดวลีที่พูดล่าสุดซ้ำให้ช้าลง</string>
@@ -3008,4 +3023,29 @@
     <string name="title_pref_speech_equalizer_output_separate">เอฟเฟกต์แยกสำหรับเอาต์พุตนี้</string>
     <string name="document_edge_edit_no_cursor">ไม่มีเคอร์เซอร์ในช่องนี้</string>
     <string name="keycombo_record_dialog_keys">บันทึก Enter, Backspace และ Esc</string>
+  <string name="confirm_delete">ลบ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">ลบทั้งหมด <xliff:g id="count" example="12">%d</xliff:g> รายการใช่ไหม</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">ลบ <xliff:g id="count" example="3">%d</xliff:g> รายการใช่ไหม</item>
+    </plurals>
+  <string name="continuous_copy_check_item">รายการนี้</string>
+  <string name="continuous_copy_check_item_and_below">รายการนี้และรายการทั้งหมดด้านล่าง</string>
+  <string name="continuous_copy_check_same_type">รายการทั้งหมดประเภทนี้</string>
+  <string name="continuous_copy_check_scope">ช่องทำเครื่องหมายเปลี่ยน</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">บันทึก, <xliff:g id="count" example="1,234">%1$s</xliff:g> อักขระ</item>
+    </plurals>
+  <string name="continuous_copy_selected">เลือกแล้ว <xliff:g id="selected" example="15">%1$d</xliff:g> จาก <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">กำลังคัดลอก แตะหน้าจอเพื่อหยุด</string>
+  <string name="continuous_copy_stopped_selected">หยุดคัดลอกแล้ว, เลือกแล้ว <xliff:g id="selected" example="15">%1$d</xliff:g> จาก <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ลบคำที่เรียนรู้ทั้งหมดใช่ไหม</string>
+  <string name="shortcut_toggle_speech_dictionary">เปิดหรือปิดพจนานุกรมการพูด</string>
+  <string name="speech_dictionary_now_off">ปิดพจนานุกรมการพูดแล้ว</string>
+  <string name="speech_dictionary_now_on">เปิดพจนานุกรมการพูดแล้ว</string>
+  <string name="title_pref_selector_per_app">จดจำการควบคุมการอ่านในแต่ละแอป</string>
+  <string name="title_pref_speech_dictionary_on">ใช้พจนานุกรมการพูด</string>
+  <string name="shortcut_zoom_in">ซูมเข้า</string>
+  <string name="shortcut_zoom_out">ซูมออก</string>
 </resources>

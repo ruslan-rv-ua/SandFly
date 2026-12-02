@@ -42,6 +42,7 @@ import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.Performance.EventIdAnd;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.WeakReferenceHandler;
+import com.google.android.accessibility.utils.output.OutputMute;
 import com.google.android.accessibility.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
@@ -224,6 +225,11 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
                   eventId, Feedback.synthesize(text, speechParams, statusNotifier).build());
           execute(feedback);
         }
+
+        @Override
+        public boolean isMute() {
+          return speechController.isMute();
+        }
       };
 
   public Compositor.Speaker getSpeaker() {
@@ -238,6 +244,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
   private final Interpreters interpreters;
   private final Mappers mappers;
   private final Actors actors;
+  private final SpeechController speechController;
   private final SpeechObserver speechObserver;
   private final UserInterface userInterface;
   private final DiagnosticOverlayControllerImpl diagnosticOverlayController;
@@ -248,9 +255,9 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
 
   /**
    * Counts cancellations of focus hints by feedback that speaks nothing, such as a key press or a
-   * click. Stopping speech posts the stopped utterance's completion, so the completion can run
-   * after the cancellation that should have dropped its hint. A completion that runs after such a
-   * cancellation doesn't schedule the hint.
+   * click, and by stopping or pausing all speech. Stopping speech posts the stopped utterance's
+   * completion, so the completion can run after the cancellation that should have dropped its
+   * hint. A completion that runs after such a cancellation doesn't schedule the hint.
    */
   private volatile int focusHintCancels = 0;
 
@@ -277,6 +284,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     this.interpreters = interpreters;
     this.mappers = mappers;
     this.actors = actors;
+    this.speechController = speechController;
     this.diagnosticOverlayController = diagnosticOverlayController;
     this.compositor = compositor;
     this.userInterface = userInterface;
@@ -373,6 +381,11 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     for (int p = 0; p < parts.size(); ++p) {
       Feedback.Part part = parts.get(p);
 
+      // Speech stopped or paused drops the hint that waits for it, before this part's own hint.
+      if (dropsWaitingHints(part)) {
+        dropWaitingHints(part.senderName());
+      }
+
       // Convert Feedback if this is speak hint
       if ((part.speech() != null)
           && (part.speech().hintSpeakOptions() != null)
@@ -457,6 +470,22 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
       }
     }
     return false;
+  }
+
+  /** Returns whether {@code part} stops or pauses all speech, dropping usage hints that wait. */
+  @VisibleForTesting
+  static boolean dropsWaitingHints(Feedback.Part part) {
+    return part.interruptAllFeedback()
+        || (part.speech() != null
+            && part.speech().action() == Feedback.Speech.Action.PAUSE_OR_RESUME);
+  }
+
+  /**
+   * Drops usage hints that wait for their delay or for the completion of speech that is stopped.
+   */
+  private void dropWaitingHints(@Nullable String senderName) {
+    focusHintCancels++;
+    cancelDelay(Feedback.HINT, /* level= */ 2, senderName);
   }
 
   private static boolean speakUsageHints(Context context) {
@@ -594,18 +623,27 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
         Compositor.EVENT_SPOKEN_FEEDBACK_DISABLED,
         Performance.EVENT_ID_UNTRACKED,
         disableTalkBackCompleteAction);
+    if (PauseController.isPaused() || speechController.isMute() || OutputMute.isSpeechMuted()) {
+      // The last speech is dropped while SandFly is paused, voice feedback is off or a script
+      // mutes speech, so nothing would complete it, and the service would wait for it until its
+      // time limit.
+      disableTalkBackCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
+    }
     // Mute and should not generate any speech after it.
     actors.onUnbind();
   }
 
   public void interruptAllFeedback(boolean stopTtsSpeechCompletely) {
     cancelAllDelays();
+    // The stopped utterance's completion is posted after the delays are cleared.
+    focusHintCancels++;
     actors.interruptAllFeedback(stopTtsSpeechCompletely);
   }
 
   /** Interrupts all feedback, holding low-latency speech mid-word for a pause that follows. */
   public void interruptAllFeedbackHoldingForPause() {
     cancelAllDelays();
+    focusHintCancels++;
     actors.interruptAllFeedbackHoldingForPause();
   }
 

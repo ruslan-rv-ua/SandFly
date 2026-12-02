@@ -70,6 +70,13 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      */
     @JvmField val focusAfterBack = ReportNotes(MAX_ENTRIES)
 
+    /**
+     * Each activation and long press of the focused item: the class and package of the item, how
+     * SandFly sent it, such as with the item's click action or Android's tap on the focus, and
+     * whether it was taken. Notes name no texts.
+     */
+    @JvmField val activation = ReportNotes(MAX_ENTRIES)
+
     /** How long the tests of macros' Show in Actions only when conditions took, per item. */
     @JvmField val macroConditions = ReportNotes(MAX_ENTRIES)
 
@@ -121,14 +128,17 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
 
     // Players start and stop with each utterance, so the audio notes need more lines.
     private const val MAX_AUDIO_ENTRIES = 100
-    /** Typing from the popup of alternative characters of Gboard 18.8 and later. */
+    /**
+     * Typing from Gboard's popup of alternative characters, and Gboard's announcements during
+     * touches.
+     */
     @JvmField val gboardPopup = ReportNotes(MAX_ENTRIES)
 
     /**
      * Each change of the touch exploration passthrough region SandFly gives Android, where touches
      * go to apps without touch exploration or gestures, and what Android reports about its
      * navigation when the Gestures screen opens on a phone whose gesture navigation SandFly doesn't
-     * recognize.
+     * recognize, and taps on navigation bar buttons that take touches directly that weren't said.
      */
     @JvmField val passthrough = ReportNotes(MAX_ENTRIES)
 
@@ -201,6 +211,13 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * the dialog and are missing.
      */
     @JvmField val shortcutDialog = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each try in the gesture trainer: the gesture, whether it was recognized, the findings and
+     * measures, and each finger's path, time down and largest contact, with touches that Android
+     * cancelled marked.
+     */
+    @JvmField val gestureTrainer = ReportNotes(MAX_ENTRIES)
 
     /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's

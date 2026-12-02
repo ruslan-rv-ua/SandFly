@@ -32,6 +32,8 @@ Touch the keyboard and slide your finger over the keys. SandFly reads each key u
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
 
+Keyboards built on Android's open-source keyboard, such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, SandFly doesn't type the key again on lift.
+
 On Android 13 and later, choosing **Hold finger to select any key, then lift**, **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.** or **Tap any key to type it, or hold finger to select any key, then lift** sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
 
 #### Touch and hold a key {#typing-touch-and-hold}
@@ -64,7 +66,7 @@ You can also change the delay while you type with the **Typing focus delay** rea
 
 #### Swipes and the keyboard {#typing-swipes-keyboard}
 
-Swipes from an app, the status bar or the navigation bar never move focus into the keyboard. With any typing method except **Hold finger to select any key, then double-tap**, a swipe while focus is on a key goes on in the app, from the text field that you are typing in. With the double-tap method, swipes move through the keys. With **Typing** > **Swipe from key to key with every typing method** on, swipes move through the keys with every typing method. It is off by default. Swipes from inside the keyboard can still leave it.
+Swipes from an app, the status bar or the navigation bar never move focus into the keyboard. With any typing method except **Hold finger to select any key, then double-tap**, a swipe while focus is on a key goes on in the app, from the text field that you are typing in. With the double-tap method, swipes move through the keys. With **Typing** > **Swipe from key to key with every typing method** on, swipes move through the keys with every typing method. It is off by default. Swipes from inside the keyboard can still leave it. A swipe from an item of a list in the keyboard, such as a word suggestion or an emoji, moves through the list with every typing method.
 
 ### Keyboard echo {#typing-keyboard-echo}
 
@@ -143,7 +145,7 @@ The **Text editing** group of **Commands** also has:
 - **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and SandFly says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, SandFly says "No cursor in this field". These four commands don't work in password fields, and at the start or end already SandFly says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
 - **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
-- **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos.
+- **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
 - **Switch keyboard**: changes to the next keyboard. Voice typing input methods, such as Google voice typing, are skipped. Available on Android 11 and later.
@@ -151,6 +153,10 @@ The **Text editing** group of **Commands** also has:
 - **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**: commands of the SandFly keyboard. See [](#keyboards).
 
 None of these commands has a gesture by default. To give one a gesture, see [](#commands).
+
+#### Commands with focus outside a text field {#typing-editing-no-field}
+
+When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Move cursor to beginning**, **Move cursor to end**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
 
 ### Clipboard history {#typing-clipboard-history}
 
@@ -161,9 +167,9 @@ To open the history, run **Clipboard history**, from the **Text editing** comman
 - The search field at the top lists only the texts that contain what is typed in it, ignoring case, and SandFly reads how many are found. Clear the field to list every text again. During a search, **Select** and **Export to file** use the texts found, and **Clear history** isn't shown.
 - Double-tap a text to paste it into the text field that the history was opened from. When the history was opened without a text field, double-tap opens the actions of the text.
 - Double-tap and hold a text to open its actions: **Paste**, **Copy** it again, **Add to clipboard**, **Edit** its text, **Export to file**, or **Remove** it. The actions are also in the **Actions** of each text.
-- **Select** shows the texts as check boxes. Double-tap texts to check them, then choose **Remove** or **Export to file** for the checked texts.
+- **Select** shows the texts as check boxes. Double-tap texts to check them, then choose **Remove** or **Export to file** for the checked texts. With more than one text checked, **Remove** asks you to confirm first.
 - **Export to file** saves the whole history as a text file. Several texts are separated by a line of three hyphens between blank lines.
-- **Clear history** removes all the texts.
+- **Clear history** removes all the texts, after you confirm when there is more than one.
 - **Settings** sets **Maximum texts**, from 1 to 5000, and **Days kept**. Texts copied more than that many days ago are deleted, even when the history holds fewer texts than the maximum. Copying a text again starts its days again. Leave **Days kept** empty to keep texts until they are removed. With Shizuku or root, **Settings** also has **Add copies from other apps**. **Save** applies the changes.
 
 To paste without opening the history, add the **Clipboard history** reading control, in the **Actions for current item** group of **Reading controls**. In a text field, swipe up or down to go through the texts in the history, and double-tap to paste the text that SandFly read last. The reading control is off by default. See [](#commands).
@@ -176,7 +182,7 @@ These commands are in the **Text editing** group of **Commands**:
 - **Add last spoken phrase to clipboard**: adds the last text that SandFly read to the end of the text on the clipboard, on a new line, as **Add to clipboard** does.
 - **Select last spoken phrase word by word**: opens a list of the words of the last phrase, to check the words to copy.
 - **Copy text from screen**: opens a list of the text on the screen, split into addresses and numbers, characters, words or paragraphs, to check the parts to copy. See [](#reading-copy-text).
-- **Continuous copy**: moves focus from the focused item through every item after it, without speech, scrolling lists and pages on the way, and collects the text of each item. Touch the screen, press a key or run another command to stop. At the end, the texts are shown with a check box each; check the ones to copy and choose **Save**. Continuous copy stops after 2,000 items or 10 minutes.
+- **Continuous copy**: moves focus from the focused item through every item after it, without speech, scrolling lists and pages on the way, and collects the text of each item. SandFly says "Copying" at the start and plays the scroll sound for each scroll. Touch the screen, press a key or run another command to stop; the window title then starts with "Copy stopped". At the end, the texts are shown with a check box each; check the ones to copy and choose **Save**. The title shows how many texts are checked, and **Save** the number of characters it copies. **Check box changes** sets what a check box changes: **This item**, **This item and all below**, or **All items of this type**, the items of the same control type and view ID in the app, such as the messages of a chat. **Select more** closes the window and goes on collecting from the item after the last text, as the command does; the window then shows the texts of both, the earlier ones checked as they were. Continuous copy stops after 2,000 items or 10 minutes.
 
 In these lists, the actions **Start selection** and **End selection** of an item check every item between two items. Double-tapping and holding an item does the same.
 
@@ -218,13 +224,14 @@ On phones with a mute key, such as the Zinwa Q25, hold the mute key in a text fi
 
 Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the following:
 
-- **Automatic**: the default. SandFly uses Google on-device speech recognition when it is installed and has the language of the phone; otherwise Rambler, when there is a Gemini API key and Rambler supports the language; otherwise Whisper, when a model is downloaded; otherwise Android speech recognition. The screen shows which one is in use, such as "Automatic: Rambler".
+- **Automatic**: the default. SandFly uses Google on-device speech recognition when it is installed and has the language of the phone; otherwise Rambler, when there is a Gemini API key and Rambler supports the language; otherwise GigaAM, for Russian when a GigaAM model is downloaded; otherwise Whisper, when a model is downloaded; otherwise Android speech recognition. The screen shows which one is in use, such as "Automatic: Rambler".
 - **Google on-device speech recognition**: the recognizer of the Speech Recognition & Synthesis app, with its offline language packs, in the language of the phone. On Android 13 and later, it adds punctuation and capital letters while **Automatic punctuation** is on. When the language of the phone has no language pack, the row **Download** (language) **for on-device recognition** opens the download screen of Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: the Gemini 3.5 Transcribe model, through the Gemini API key set in AI services. It removes filler words, resolves self-corrections, and formats punctuation, numbers and lists. See [](#descriptions) for the Gemini API key.
 - **Whisper**: recognition on the phone, with a downloaded Whisper model. See [](#typing-whisper-models).
+- **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
-A choice that can't be used falls back to the same order as **Automatic**. Google on-device and Android speech recognition start again after each pause until you stop dictation. If Rambler doesn't respond, the recording is transcribed with Whisper when a model is downloaded.
+A choice that can't be used falls back to the same order as **Automatic**. Google on-device and Android speech recognition start again after each pause until you stop dictation. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
 
 **Dictate** recognizes the language of the keyboard, such as the language chosen in Gboard, when it differs from the language of the phone. Google on-device speech recognition then needs a language pack for the language of the keyboard; without one, the next way of recognizing speech in the **Automatic** order is used. Voice commands and other voice input use the language of the phone.
 
@@ -250,9 +257,18 @@ The first model that you download is used. Whisper recognizes the language descr
 
 **Processor**, shown only on phones with an Adreno GPU and an OpenCL driver, chooses whether Whisper runs on the **CPU** or the **GPU**. If Whisper can't run on the GPU, it runs on the CPU.
 
+#### GigaAM models {#typing-gigaam-models}
+
+GigaAM v3 by Sber recognizes Russian on the phone, with punctuation, capital letters and numbers as digits, so the recording stays on the phone. **Typing** > **Dictation** > **GigaAM models (Russian)** lists the models to download:
+
+- **GigaAM v3 (8-bit)** (249 MB): the most accurate.
+- **GigaAM v3 (4-bit)** (154 MB): smaller, with an occasional missing capital letter.
+
+Download, change and delete models as with Whisper models. The first model that you download is used. GigaAM runs on the CPU and transcribes long recordings in parts of up to 20 seconds, split at pauses.
+
 #### Correct dictation with AI {#typing-dictation-correction}
 
-With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly sends the text from Google on-device, Whisper or Android speech recognition to an AI service before typing it, with up to 300 characters of the text before the cursor. The service removes filler words, stutters and false starts, resolves self-corrections ("two, no, three" becomes "three"), adds punctuation and capital letters, corrects misheard words, and formats numbers, dates and lists. It's on by default. Text from Rambler isn't sent again, and dictation into a password field isn't sent.
+With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly sends the text from Google on-device, GigaAM, Whisper or Android speech recognition to an AI service before typing it, with up to 300 characters of the text before the cursor. The service removes filler words, stutters and false starts, resolves self-corrections ("two, no, three" becomes "three"), adds punctuation and capital letters, corrects misheard words, and formats numbers, dates and lists. It's on by default. Text from Rambler isn't sent again, and dictation into a password field isn't sent.
 
 - **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
 - **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt.
@@ -267,7 +283,7 @@ In **Typing** > **Dictation**:
 - **Block offensive words**: Google speech recognition masks offensive words. On by default. Shown with **Automatic punctuation**.
 - **Auto stop after silence**: stops recording after 1, 2, 3, 5, 10, 15 or 30 seconds, or 1 minute, without speech. The default is **Off**.
 - **Speak dictated text**: reads the text after SandFly types it, except in password fields. On by default.
-- **Keep recognition models loaded**: how long a Whisper model and the On-device AI model stay in memory after use: **Unload after use** (the default), 5, 15 or 30 minutes, or **Until SandFly stops**. A loaded model starts sooner and uses memory.
+- **Keep recognition models loaded**: how long a Whisper or GigaAM model and the On-device AI model stay in memory after use: **Unload after use** (the default), 5, 15 or 30 minutes, or **Until SandFly stops**. A loaded model starts sooner and uses memory.
 - **Model download server**: where models are downloaded from, **Hugging Face** (the default) or **hf-mirror.com**.
 
 ### Handwriting keyboard {#typing-handwriting}
@@ -307,4 +323,6 @@ While the handwriting keyboard is shown, only commands that open no window run, 
 
 ### Physical keyboards {#typing-physical-keyboard}
 
-While a physical keyboard is connected, the **Physical keyboard** group of **Typing** has **Letter keys press keypad buttons**, **Enter sends messages**, **SandFly keyboard**, **Held keys type**, **Double-press characters**, **Double space types a period**, **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language**, **Delete learned words**, **Speak password characters** and **Android physical keyboard settings**. These settings are described in [](#keyboards).
+While a physical keyboard is connected, the **Physical keyboard** group of **Typing** has **Letter keys press keypad buttons**, **Enter sends messages**, **SandFly keyboard**, **Held keys type**, **Double-press characters**, **Double space types a period**, **Braille input**, **Braille key presses**, **Braille keys**, **UEB contractions**, **Abbreviations**, **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language**, **Delete learned words**, **Speak password characters** and **Android physical keyboard settings**. These settings are described in [](#keyboards).
+
+The **Spelling** group of **Typing** has **Spell checker**, **Spell checker language** and **Download dictionary**, for the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard, with or without a physical keyboard. They are described in [](#keyboards-word-suggestions).

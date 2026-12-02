@@ -19,6 +19,7 @@ package com.google.android.accessibility.brailleime;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.ADD_NEWLINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.BEGINNING_OF_PAGE;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.CHOOSE_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.COPY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.CUT;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM;
@@ -33,11 +34,13 @@ import static com.google.android.accessibility.braille.common.BrailleImeAction.M
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_BRAILLE_MODE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_BRAILLE_TABLE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_CHARACTER;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_GRANULARITY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_LINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_WORD;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PASTE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_CHARACTER;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_GRANULARITY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_LINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_WORD;
@@ -194,10 +197,41 @@ public final class BrailleImeGestureAction {
               DICTATE,
               new DotHoldSwipe(
                   new Swipe(Direction.RIGHT, /* touchCount= */ 1), new BrailleCharacter(4)))
+          .put(
+              PREVIOUS_FIELD_SUGGESTION,
+              new DotHoldSwipe(
+                  new Swipe(Direction.UP, /* touchCount= */ 1), new BrailleCharacter(5, 6)))
+          .put(
+              NEXT_FIELD_SUGGESTION,
+              new DotHoldSwipe(
+                  new Swipe(Direction.DOWN, /* touchCount= */ 1), new BrailleCharacter(5, 6)))
+          .put(
+              CHOOSE_FIELD_SUGGESTION,
+              new DotHoldSwipe(
+                  new Swipe(Direction.RIGHT, /* touchCount= */ 1), new BrailleCharacter(5, 6)))
           .buildOrThrow();
 
   private static final ImmutableMap<BrailleImeAction, ImmutableList<Gesture>>
       DEFAULT_ACTION_GESTURE_MIRRORED = createMapWithMirroredDots();
+
+  /** The actions that one-handed four-finger swipes take from gestures with held dots. */
+  private static final ImmutableMap<BrailleImeAction, Gesture> ONE_HANDED_FOUR_FINGER_SWIPES =
+      ImmutableMap.of(
+          NEXT_BRAILLE_TABLE, new Swipe(Direction.UP, /* touchCount= */ 4),
+          NEXT_BRAILLE_MODE, new Swipe(Direction.DOWN, /* touchCount= */ 4),
+          DICTATE, new Swipe(Direction.RIGHT, /* touchCount= */ 4),
+          EMOJI_SEARCH, new Swipe(Direction.LEFT, /* touchCount= */ 4));
+
+  /** The most fingers of a one-handed swipe. */
+  private static final int MAX_ONE_HANDED_SWIPE_TOUCH_POINT = 4;
+
+  /**
+   * The one-handed gestures, for the slate layouts and building cells one dot at a time, where only
+   * one hand is on the screen: the swipes of the default gestures, without the gestures that hold
+   * dots with one hand and swipe with the other. Four-finger swipes take some of those actions.
+   */
+  private static final ImmutableMap<BrailleImeAction, ImmutableList<Gesture>>
+      DEFAULT_ACTION_GESTURE_ONE_HANDED = createOneHandedMap();
 
   private static final ImmutableSet<BrailleCharacter> VALID_HOLD =
       ImmutableSet.of(
@@ -221,8 +255,12 @@ public final class BrailleImeGestureAction {
    * UnassignedGesture}.
    */
   public static List<Gesture> getDefaultGesture(BrailleImeAction action) {
-    for (Entry<BrailleImeAction, ImmutableList<Gesture>> entry :
-        DEFAULT_ACTION_GESTURE_MIRRORED.entrySet()) {
+    return getDefaultGesture(action, /* oneHanded= */ false);
+  }
+
+  /** Returns the default gesture of the given action, of the one-handed gestures with oneHanded. */
+  public static List<Gesture> getDefaultGesture(BrailleImeAction action, boolean oneHanded) {
+    for (Entry<BrailleImeAction, ImmutableList<Gesture>> entry : defaults(oneHanded).entrySet()) {
       if (entry.getKey().equals(action)) {
         return new ArrayList<>(entry.getValue());
       }
@@ -232,9 +270,13 @@ public final class BrailleImeGestureAction {
 
   /** Returns the list of default actions of the given gesture. */
   public static List<BrailleImeAction> getDefaultAction(Gesture gesture) {
+    return getDefaultAction(gesture, /* oneHanded= */ false);
+  }
+
+  /** Returns the default actions of the given gesture, of the one-handed gestures with oneHanded. */
+  public static List<BrailleImeAction> getDefaultAction(Gesture gesture, boolean oneHanded) {
     List<BrailleImeAction> brailleImeActionList = new ArrayList<>();
-    for (Entry<BrailleImeAction, ImmutableList<Gesture>> entry :
-        DEFAULT_ACTION_GESTURE_MIRRORED.entrySet()) {
+    for (Entry<BrailleImeAction, ImmutableList<Gesture>> entry : defaults(oneHanded).entrySet()) {
       if (entry.getValue().contains(gesture)) {
         brailleImeActionList.add(entry.getKey());
       }
@@ -262,7 +304,18 @@ public final class BrailleImeGestureAction {
    * Returns the gesture of the given action. If no match exists, return {@link UnassignedGesture}.
    */
   public static List<Gesture> getGesture(Context context, BrailleImeAction action) {
-    ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> map = getActionGestureMap(context);
+    return getGesture(
+        context, action, BrailleUserPreferences.readOneHandedGestures(context));
+  }
+
+  /**
+   * Returns the gesture of the given action among the gestures in use, or with oneHanded the
+   * one-handed gestures. If no match exists, return {@link UnassignedGesture}.
+   */
+  public static List<Gesture> getGesture(
+      Context context, BrailleImeAction action, boolean oneHanded) {
+    ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> map =
+        getActionGestureMap(context, oneHanded);
     if (map.containsKey(action)) {
       return new ArrayList<>(map.get(action));
     }
@@ -283,7 +336,14 @@ public final class BrailleImeGestureAction {
 
   /** Returns the gesture of the given action or null if no match exists. */
   public static List<BrailleImeAction> getAction(Context context, Gesture gesture) {
-    ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> map = getActionGestureMap(context);
+    return getAction(context, gesture, BrailleUserPreferences.readOneHandedGestures(context));
+  }
+
+  /** Returns the actions of the given gesture, among the one-handed gestures with oneHanded. */
+  public static List<BrailleImeAction> getAction(
+      Context context, Gesture gesture, boolean oneHanded) {
+    ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> map =
+        getActionGestureMap(context, oneHanded);
     List<BrailleImeAction> brailleImeActionList = new ArrayList<>();
     for (Entry<BrailleImeAction, ImmutableList<Gesture>> entry : map.entrySet()) {
       if (entry.getValue().contains(gesture)) {
@@ -295,6 +355,18 @@ public final class BrailleImeGestureAction {
 
   /** Returns true if the gesture is valid. */
   public static boolean isValid(Gesture gesture) {
+    return isValid(gesture, /* oneHanded= */ false);
+  }
+
+  /**
+   * Returns true if the gesture is valid; among the one-handed gestures, only swipes of up to four
+   * fingers are.
+   */
+  public static boolean isValid(Gesture gesture, boolean oneHanded) {
+    if (oneHanded) {
+      return gesture instanceof Swipe swipe
+          && swipe.getTouchCount() <= MAX_ONE_HANDED_SWIPE_TOUCH_POINT;
+    }
     if (gesture instanceof Swipe swipe && swipe.getTouchCount() <= MAX_SWIPE_TOUCH_POINT) {
       return true;
     }
@@ -305,14 +377,15 @@ public final class BrailleImeGestureAction {
 
   /** Returns the action gesture map. */
   private static ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> getActionGestureMap(
-      Context context) {
+      Context context, boolean oneHanded) {
+    ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> defaults = defaults(oneHanded);
     if (!FeatureFlagReader.useGestureCustomization(context)) {
-      return DEFAULT_ACTION_GESTURE_MIRRORED;
+      return defaults;
     }
     Map<BrailleImeAction, List<String>> customizedActioGesturenMap =
-        BrailleUserPreferences.readGestureActionMap(context);
+        BrailleUserPreferences.readGestureActionMap(context, oneHanded);
     Map<BrailleImeAction, ImmutableList<Gesture>> currentlyUsingActionGestureMap = new HashMap<>();
-    for (BrailleImeAction defaultAction : DEFAULT_ACTION_GESTURE_MIRRORED.keySet()) {
+    for (BrailleImeAction defaultAction : defaults.keySet()) {
       ImmutableList<Gesture> list;
       if (customizedActioGesturenMap.containsKey(defaultAction)) {
         list = getGesture(customizedActioGesturenMap, defaultAction);
@@ -321,7 +394,7 @@ public final class BrailleImeGestureAction {
       } else {
         list =
             withoutGesturesAssignedElsewhere(
-                DEFAULT_ACTION_GESTURE_MIRRORED.get(defaultAction),
+                defaults.get(defaultAction),
                 defaultAction,
                 customizedActioGesturenMap);
       }
@@ -388,6 +461,37 @@ public final class BrailleImeGestureAction {
       }
     }
     return gesture;
+  }
+
+  private static ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> defaults(
+      boolean oneHanded) {
+    return oneHanded ? DEFAULT_ACTION_GESTURE_ONE_HANDED : DEFAULT_ACTION_GESTURE_MIRRORED;
+  }
+
+  private static ImmutableMap<BrailleImeAction, ImmutableList<Gesture>> createOneHandedMap() {
+    ImmutableMap.Builder<BrailleImeAction, ImmutableList<Gesture>> builder = ImmutableMap.builder();
+    for (Entry<BrailleImeAction, ImmutableList<Gesture>> entry :
+        DEFAULT_ACTION_GESTURE_MIRRORED.entrySet()) {
+      BrailleImeAction action = entry.getKey();
+      Gesture fourFingers = ONE_HANDED_FOUR_FINGER_SWIPES.get(action.getRootAction());
+      ImmutableList<Gesture> gestures;
+      if (fourFingers != null) {
+        gestures = ImmutableList.of(fourFingers);
+      } else {
+        ImmutableList.Builder<Gesture> swipes = ImmutableList.builder();
+        for (Gesture gesture : entry.getValue()) {
+          if (gesture instanceof Swipe) {
+            swipes.add(gesture);
+          }
+        }
+        gestures = swipes.build();
+        if (gestures.isEmpty()) {
+          gestures = ImmutableList.of(new UnassignedGesture());
+        }
+      }
+      builder.put(action, gestures);
+    }
+    return builder.buildOrThrow();
   }
 
   private static ImmutableMap<BrailleImeAction, ImmutableList<Gesture>>

@@ -75,13 +75,91 @@ class WordSuggesterTest {
         "form", "from", "its", "it's", "were", "well", "hell", "the", "then", "than", "though",
         "through", "quiet", "quite", "lose", "loose", "affect", "effect", "trail", "trial",
         "angel", "angle", "dessert", "desert", "casual", "causal", "united", "keyboard", "lets", "wed",
-        "Zinwa", "sandfly", "talkback",
+        "Zinwa", "sandfly", "talkback", "cafe", "lol",
       )
     val changed =
       words.mapNotNull { word ->
         suggester.correction(word, sentenceStart = false)?.let { "$word -> $it" }
       }
     assertTrue(changed.joinToString("\n"), changed.isEmpty())
+  }
+
+  /** A spelling check that accepts [right] and rejects [wrong], and doesn't know other words. */
+  private class FakeSpellCheck(val right: Set<String>, val wrong: Set<String> = emptySet()) :
+    SpellCheck {
+    val typedChecks = ArrayList<String>()
+
+    override fun isCorrect(word: String, typed: Boolean): Boolean? {
+      if (typed) typedChecks += word
+      return when (word) {
+        in right -> true
+        in wrong -> false
+        else -> null
+      }
+    }
+  }
+
+  @Test
+  fun leavesWordsSpelledRightAsTyped() {
+    val words = listOf("swipes", "swiped", "swiping", "gestures", "corrected", "door's", "happily")
+    val withoutCheck = suggester()
+    // Without a spelling check, the list decides, and these are corrected.
+    assertTrue(words.any { withoutCheck.correction(it, sentenceStart = false) != null })
+    val check = FakeSpellCheck(words.toSet())
+    val suggester = suggester().apply { spellCheck = check }
+    val changed =
+      words.mapNotNull { word ->
+        suggester.correction(word, sentenceStart = false)?.let { "$word -> $it" }
+      }
+    assertTrue(changed.joinToString("\n"), changed.isEmpty())
+    assertTrue(check.typedChecks.toString(), "swipes" in check.typedChecks)
+  }
+
+  @Test
+  fun leavesOutWordsSpelledWrong() {
+    val check = FakeSpellCheck(right = setOf("receive"), wrong = setOf("recieve", "recieved"))
+    val suggester = suggester().apply { spellCheck = check }
+    assertEquals("receive", suggester.correction("recieve", sentenceStart = false))
+    val forReciev = suggester.suggestions("reciev")
+    assertFalse(forReciev.toString(), "recieve" in forReciev)
+    // A word spelled right gains an apostrophe where the word with it is far more common, and loses
+    // none.
+    val apostrophes = suggester().apply { spellCheck = FakeSpellCheck(setOf("cant", "door's")) }
+    assertEquals("can't", apostrophes.correction("cant", sentenceStart = false))
+    assertNull(apostrophes.correction("door's", sentenceStart = false))
+  }
+
+  /** A list of a few words, without a spelling check. */
+  private fun unmarkedSuggester(learned: LearnedWords, vararg counts: Pair<String, Long>) =
+    WordSuggester(
+      WordLanguage.EN_US,
+      WordList.empty().apply { counts.forEach { (word, count) -> put(word, count) } },
+      learned,
+    )
+
+  @Test
+  fun correctsListWordsForOneMistakeOnly() {
+    val suggester =
+      unmarkedSuggester(LearnedWords(), "gestures" to 1_332_261L, "features" to 160_961_088L)
+    // Two neighbouring keys are two mistakes.
+    assertNull(suggester.correction("gestures", sentenceStart = false))
+    val oneMistake =
+      unmarkedSuggester(LearnedWords(), "recieve" to 1_398_473L, "receive" to 88_000_000L)
+    assertEquals("receive", oneMistake.correction("recieve", sentenceStart = false))
+    assertEquals(2f, WordSuggester.mistakes("gestures", "features"))
+    assertEquals(1f, WordSuggester.mistakes("tommorow", "tomorrow"))
+    assertEquals(1f, WordSuggester.mistakes("recieve", "receive"))
+    assertEquals(0.5f, WordSuggester.mistakes("helllo", "hello"))
+  }
+
+  @Test
+  fun usesDontMakeCorrections() {
+    val learned = LearnedWords()
+    val suggester =
+      unmarkedSuggester(learned, "corrected" to 6_122_004L, "correct" to 44_467_948L)
+    assertNull(suggester.correction("corrected", sentenceStart = false))
+    repeat(20) { suggester.recordUse("correct") }
+    assertNull(suggester.correction("corrected", sentenceStart = false))
   }
 
   @Test

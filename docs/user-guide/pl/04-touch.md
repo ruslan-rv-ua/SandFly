@@ -6,15 +6,18 @@ Na ekranie **Dotyk** możesz zdecydować, kiedy SandFly ustawia fokus i aktywuje
 
 Domyślnie, gdy dotkniesz elementu, SandFly ustawia na nim fokus i go odczytuje. Stuknij potem dwa razy w dowolnym miejscu, żeby aktywować ten element. Możesz zmienić sposób aktywacji w ustawieniach **Dotyk**.
 
-#### Opóźnienie zaznaczenia {#touch-focus-delay}
+#### Opóźnienie fokusu {#touch-focus-delay}
 
-Wybierz **Dotyk** > **Opóźnienie zaznaczenia**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od 0,15 do 2 sekund. Domyślnie SandFly czeka 0,15 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Opcja wymaga Androida 13 lub nowszego.
+Wybierz **Dotyk** > **Opóźnienie fokusu**, aby ustawić, jak długo SandFly czeka po dotknięciu, zanim przeniesie fokus i odczyta element. Do wyboru masz od **Bez opóźnienia** (0,01 sekundy) do 2 sekund. Domyślnie SandFly czeka 0,1 sekundy. Krótszy czas oznacza szybszą reakcję na dotyk. Przesunięcie, które zacznie się w tym czasie, nadal jest przesunięciem; przy 0,05 sekundy lub mniej wystarczy, że palec przesunie się w tym czasie o 0,4 mm. Te krótkie opóźnienia nigdy nie są krótsze niż czas, w jakim ekran dotykowy zgłasza ruch palca podczas przesunięcia; SandFly uczy się go z rozpoznanych przesunięć, a na niektórych telefonach wynosi on około 0,05 sekundy. Wybranie czasu krótszego niż 0,1 sekundy włącza, po ostrzeżeniu, **Kliknij raz, aby uaktywnić**, bo pierwsze stuknięcie dwukrotnego stuknięcia przenosiłoby już fokus na element pod palcem. Opcja wymaga Androida 13 lub nowszego.
 
-Możesz dodać **Opóźnienie zaznaczenia** do [sterowania czytaniem](#commands). Domyślnie tej opcji nie ma na liście.
+Możesz dodać **Opóźnienie fokusu** do [sterowania czytaniem](#commands). Domyślnie tej opcji nie ma na liście.
 
 #### Aktywowanie jednym stuknięciem {#touch-single-tap}
 
-Włącz **Dotyk** > **Kliknij raz, aby uaktywnić**, żeby aktywować pojedynczym stuknięciem element, na którym jest już fokus. Opcja jest domyślnie wyłączona. Wymaga czytania dotykiem. Jest niedostępna na telewizorach.
+Gdy **Dotyk** > **Kliknij raz, aby uaktywnić** jest włączone, pojedyncze stuknięcie na elemencie z fokusem lub obok niego wykonuje polecenie dwukrotnego stuknięcia, a dwukrotne stuknięcie nic nie robi. Palec przytrzymany tam nieruchomo przez czas długiego naciśnięcia ustawiony w Androidzie wykonuje polecenie dwukrotnego stuknięcia i przytrzymania. Drugie stuknięcie w czasie ustawionym w opcji **Maksymalny odstęp między kliknięciami jednym palcem** od pierwszego nic nie robi, więc dwukrotne stuknięcie z przyzwyczajenia wykonuje polecenie raz. Stuknięcie w innym miejscu jest odczytywane, gdy palec się uniesie, bez czekania na drugie stuknięcie. Opcja jest domyślnie wyłączona. Wymaga czytania dotykiem. Jest niedostępna na telewizorach.
+
+- **Odległość pojedynczego stuknięcia**: jak daleko od elementu z fokusem stuknięcie nadal się liczy: **Na elemencie**, 0,5 cm, 1 cm, 1,5 cm lub 2 cm. Domyślnie 0,5 cm. Wokół elementu, który zajmuje ponad połowę ekranu, liczą się tylko stuknięcia na nim. Stuknięcie innego elementu w tej odległości albo kontrolki wewnątrz elementu z fokusem przenosi fokus na ten element. Liczy się tylko element, na który sam przeniesiesz fokus, a nie taki, na który przeniósł go SandFly lub aplikacja, na przykład pierwszy element nowego ekranu, i tylko dopóki nadal pokazuje ten sam element.
+- **Pojedyncze stuknięcie tylko w czasie między stuknięciami**: stuknięcie liczy się tylko w czasie ustawionym w opcji **Maksymalny odstęp między kliknięciami jednym palcem** od poprzedniego dotyku; późniejsze stuknięcie przenosi fokus na element pod palcem. Opcja jest domyślnie wyłączona.
 
 #### Aktywowanie po uniesieniu palca {#touch-lift-to-activate}
 
@@ -134,8 +137,8 @@ Wybierz **Dotyk** > **Zresetuj wszystkie ustawienia opóźnienia**. Potwierdź w
 
 SandFly przywróci wartości domyślne tych opcji.
 
-- Na ekranie **Dotyk** przywróci **Kliknij raz, aby uaktywnić** i **Opóźnienie zaznaczenia**.
+- Na ekranie **Dotyk** przywróci **Kliknij raz, aby uaktywnić** i **Opóźnienie fokusu**.
 - Na ekranie **Wyświetlanie** przywróci **Wyłącz animacje**.
-- Na ekranie **Pisanie** przywróci **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Opóźnienie zaznaczenia podczas pisania** oraz **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [ustawienia pisania](#typing).
+- Na ekranie **Pisanie** przywróci **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Opóźnienie fokusu podczas pisania** oraz **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [ustawienia pisania](#typing).
 - Na ekranie **Nawigacja** przywróci **Odczytuj elementy, zanim przewinięcie pokaże je na ekranie**.
-- Przywróci też domyślną widoczność opcji sterowania czytaniem **Opóźnienie zaznaczenia** i **Opóźnienie zaznaczenia podczas pisania**.
+- Przywróci też domyślną widoczność opcji sterowania czytaniem **Opóźnienie fokusu** i **Opóźnienie fokusu podczas pisania**.

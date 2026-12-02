@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Rivendos të gjitha cilësimet e vonesës</string>
   <string name="title_pref_single_tap">Trokit një herë për ta aktivizuar</string>
   <string name="summary_pref_single_tap">Trokit një herë në një artikull të fokusuar për ta aktivizuar. Navigim më i shpejtë se trokitja dy herë.</string>
+  <string name="summary_pref_single_tap_command">Një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë</string>
+  <string name="title_pref_single_tap_distance">Distanca e trokitjes një herë</string>
+  <string name="value_single_tap_distance_on_item">Në artikull</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Trokitja një herë vetëm brenda kohës midis prekjeve</string>
+  <string name="message_focus_delay_single_tap">Me vonesën %1$s aktivizohet “Trokit një herë për ta aktivizuar”: një trokitje në artikullin e fokusuar ose pranë tij ekzekuton komandën e trokitjes dy herë, dhe trokitja dy herë nuk bën asgjë.</string>
   <string name="pref_verbosity_title">Detajimi zanor</string>
   <string name="pref_punctuation_title">Lexo me zë pikësimin dhe simbolet</string>
   <string name="title_pref_category_manage_focus_indicator">Treguesi i fokusit</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Audio me vonesë të ulët</string>
     <string name="summary_pref_low_latency_audio">Luan tingujt dhe të folurin e SandFly përmes shtegut më të shpejtë audio të telefonit, që t\'i dëgjoni më shpejt. Çaktivizojeni nëse të folurit ose tingujt ndërpriten ose tingëllojnë gabim.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekonda (e parazgjedhur)</string>
+    <string name="value_focus_delay_10ms_no_delay">Pa vonesë (0,01 sekonda)</string>
+    <string name="value_focus_delay_25ms">0,025 sekonda</string>
+    <string name="value_focus_delay_50ms">0,05 sekonda</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekonda (e parazgjedhur)</string>
     <string name="value_focus_delay_300ms">0.3 sekonda</string>
     <string name="title_pref_lift_to_activate">Ngrini për ta aktivizuar</string>
     <string name="summary_support_change_lift_to_activate">Ndrysho vendin ku ngritja e gishtit aktivizon një artikull</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 gishta në kënd</string>
     <string name="value_keyboard_phone_keymap">Harta e tasteve për telefon me tastierë</string>
     <string name="value_keyboard_phone_single_key_keymap">Harta me taste të vetme për telefon me tastierë</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Harta për një dorë për telefon me tastierë</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Hap cilësimet e shkurtoreve të tastierës</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt djathtas</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kopjim i vazhdueshëm</string>
     <string name="continuous_copy_save">Ruaj</string>
+    <string name="continuous_copy_select_more">Zgjidh më shumë</string>
     <string name="continuous_copy_no_focus">Asnjë artikull nuk është në fokus</string>
     <string name="clipboard_history_select">Zgjidh</string>
     <string name="title_repeat_last_spoken_phrase_slower">Përsërit më ngadalë frazën e fundit të shqiptuar</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Efekte të veçanta për këtë dalje</string>
     <string name="document_edge_edit_no_cursor">Nuk ka kursor në këtë fushë</string>
     <string name="keycombo_record_dialog_keys">Regjistro Enter, Backspace dhe Esc</string>
+  <string name="confirm_delete">Fshi</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Të fshihet <xliff:g id="count" example="1">%d</xliff:g> artikull?</item>
+        <item quantity="other">Të fshihen të gjithë <xliff:g id="count" example="12">%d</xliff:g> artikujt?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Të fshihet <xliff:g id="count" example="1">%d</xliff:g> artikull?</item>
+        <item quantity="other">Të fshihen <xliff:g id="count" example="3">%d</xliff:g> artikuj?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ky artikull</string>
+  <string name="continuous_copy_check_item_and_below">Ky artikull dhe të gjithë më poshtë</string>
+  <string name="continuous_copy_check_same_type">Të gjithë artikujt e këtij lloji</string>
+  <string name="continuous_copy_check_scope">Kutia e zgjedhjes ndryshon</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Ruaj, <xliff:g id="count" example="1">%1$s</xliff:g> karakter</item>
+        <item quantity="other">Ruaj, <xliff:g id="count" example="1,234">%1$s</xliff:g> karaktere</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> nga <xliff:g id="total" example="17">%2$d</xliff:g> të zgjedhur</string>
+  <string name="continuous_copy_started">Po kopjohet. Prek ekranin për të ndaluar.</string>
+  <string name="continuous_copy_stopped_selected">Kopjimi u ndal, <xliff:g id="selected" example="15">%1$d</xliff:g> nga <xliff:g id="total" example="17">%2$d</xliff:g> të zgjedhur</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Të fshihen të gjitha fjalët e mësuara?</string>
+  <string name="shortcut_toggle_speech_dictionary">Aktivizo ose çaktivizo fjalorin e të folurit</string>
+  <string name="speech_dictionary_now_off">Fjalori i të folurit joaktiv</string>
+  <string name="speech_dictionary_now_on">Fjalori i të folurit aktiv</string>
+  <string name="title_pref_selector_per_app">Mbaj mend kontrollin e leximit në çdo aplikacion</string>
+  <string name="title_pref_speech_dictionary_on">Përdor fjalorin e të folurit</string>
+  <string name="shortcut_zoom_in">Zmadho</string>
+  <string name="shortcut_zoom_out">Zvogëlo</string>
 </resources>

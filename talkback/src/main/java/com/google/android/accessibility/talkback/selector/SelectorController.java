@@ -71,6 +71,7 @@ import android.text.TextUtils;
 import android.view.Menu;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.IdRes;
 import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
@@ -86,6 +87,8 @@ import com.google.android.accessibility.talkback.Feedback.TalkBackUI.Item;
 import com.google.android.accessibility.talkback.Interpretation;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerCommands;
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerNavigator;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
 import com.google.android.accessibility.talkback.gesture.GestureLayout;
@@ -123,6 +126,7 @@ import com.google.android.accessibility.talkback.selector.SelectorController.Set
 import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
 import com.google.android.accessibility.talkback.translation.TranslationSettings;
 import com.google.android.accessibility.talkback.utils.VerbosityPreferences;
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.ClipboardHistory;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
@@ -504,6 +508,10 @@ public class SelectorController implements UserInputEventListener {
         R.string.pref_selector_vertical_navigation_key,
         R.string.selector_vertical_navigation,
         R.bool.pref_selector_vertical_navigation_default),
+    PLACE_MARKERS(
+        R.string.pref_selector_place_markers_key,
+        R.string.selector_place_markers,
+        R.bool.pref_selector_place_markers_default),
     SPEECH_STREAM(
         R.string.pref_selector_speech_stream_key,
         R.string.selector_speech_stream,
@@ -782,6 +790,7 @@ public class SelectorController implements UserInputEventListener {
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
   private final Pipeline.FeedbackReturner pipeline;
   private final VerticalNavigator verticalNavigator;
+  private final @Nullable PlaceMarkerNavigator placeMarkers;
   private final @Nullable PageScroller pageScroller;
   private final ActorState actorState;
   private final NodeMenuRuleCreator nodeMenuCreator;
@@ -841,6 +850,7 @@ public class SelectorController implements UserInputEventListener {
           Setting.GRANULARITY_SEARCH,
           Setting.GRANULARITY_DEFAULT,
           Setting.VERTICAL_NAVIGATION,
+          Setting.PLACE_MARKERS,
           // TODO Supports special content.
           Setting.SPEECH_RATE,
           Setting.PUNCTUATION,
@@ -897,8 +907,8 @@ public class SelectorController implements UserInputEventListener {
   // Whether a command, not a gesture on the selected reading control, is changing a value.
   private boolean adjustingByCommand;
 
-  // Whether the swipe adjusting the selected reading control increases a value, or null when no
-  // swipe sets the direction. See SwipeValueDirection.
+  // Whether the swipe adjusting the selected reading control increases a value or scrolls forward,
+  // or null when no swipe sets the direction. See SwipeValueDirection.
   private @Nullable Boolean swipeIncreases;
 
   /** Lists all {@link Setting} that should be hidden for users. */
@@ -931,6 +941,8 @@ public class SelectorController implements UserInputEventListener {
   private boolean actionsSwitchedAutomatically;
 
   private @Nullable String scriptControlKey;
+  // The app whose window focus was last in, for Remember reading control in each app.
+  private @Nullable String readingControlApp;
   // Whether double-tap toggles the chosen live recognition mode or runs the chosen AI action.
   private boolean doubleTapArmed;
 
@@ -984,9 +996,15 @@ public class SelectorController implements UserInputEventListener {
     this.actorState = actorState;
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
     verticalNavigator = new VerticalNavigator(pipeline, accessibilityFocusMonitor, context.getPackageName());
+    AccessibilityService accessibilityService =
+        context instanceof AccessibilityService service ? service : null;
     pageScroller =
-        context instanceof AccessibilityService accessibilityService
+        accessibilityService != null
             ? new PageScroller(accessibilityService, pipeline, accessibilityFocusMonitor)
+            : null;
+    placeMarkers =
+        accessibilityService != null
+            ? new PlaceMarkerNavigator(accessibilityService, pipeline, accessibilityFocusMonitor)
             : null;
     this.nodeMenuCreator = nodeMenuCreator;
     this.analytics = analytics;
@@ -1013,6 +1031,8 @@ public class SelectorController implements UserInputEventListener {
       hiddenSettingsBuilder.add(Setting.SPEAK_USER_FOCUS);
       // Nor image and screen descriptions.
       hiddenSettingsBuilder.add(Setting.AI_SERVICE);
+      // Nor place markers: watches don't know which activity is shown.
+      hiddenSettingsBuilder.add(Setting.PLACE_MARKERS);
     } else if (!FeatureSupport.doesServiceHandleDoubleTap()) {
       hiddenSettingsBuilder.add(ACTIONS);
       hiddenSettingsBuilder.add(Setting.LIVE_RECOGNITION);
@@ -1317,6 +1337,10 @@ public class SelectorController implements UserInputEventListener {
       }
       case VERTICAL_NAVIGATION -> {
         actionDescription = context.getString(R.string.title_selector_vertical_navigation);
+        hint = getAdjustSelectedSettingGestures();
+      }
+      case PLACE_MARKERS -> {
+        actionDescription = context.getString(R.string.title_place_markers);
         hint = getAdjustSelectedSettingGestures();
       }
       case SWITCH_VOICE_PROFILE -> {
@@ -1705,6 +1729,7 @@ public class SelectorController implements UserInputEventListener {
     clipboardHistorySetting.reset();
     // Reset currentActionId to the default action.
     resetActionMenuToDefault();
+    applyRememberedSetting(nodeInfo);
 
     FocusActionInfo focusActionInfo = axFocused.focusActionInfo();
     if (focusActionInfo == null) {
@@ -1737,6 +1762,53 @@ public class SelectorController implements UserInputEventListener {
       handler.removeCallbacks(switchAfterTouch);
       switchCurrentSetting(nodeInfo);
     }
+  }
+
+  /**
+   * When focus moves into another app's window, remembers the reading control selected in the app
+   * focus left and selects the one last selected in the new app, if Remember reading control in
+   * each app is on. A reading control selected automatically, such as Actions, is remembered as the
+   * one it replaced. Focus in SandFly's own windows, the keyboard or the system's windows leaves
+   * the reading control as it is.
+   */
+  private void applyRememberedSetting(@Nullable AccessibilityNodeInfo nodeInfo) {
+    if (nodeInfo == null
+        || nodeInfo.getPackageName() == null
+        || !ReadingControlApps.isOn(context)) {
+      return;
+    }
+    String app = nodeInfo.getPackageName().toString();
+    if (app.equals(readingControlApp) || app.equals(context.getPackageName())) {
+      return;
+    }
+    if (AccessibilityNodeInfoUtils.getWindowType(AccessibilityNodeInfoCompat.wrap(nodeInfo))
+        != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      return;
+    }
+    @Nullable String previousApp = readingControlApp;
+    readingControlApp = app;
+    Setting current = getCurrentSetting(context, prefs);
+    if (previousApp != null) {
+      Setting chosen =
+          isContextualSetting(current) && settingToRestore != null ? settingToRestore : current;
+      if (!isContextualSetting(chosen) && chosen != GRANULARITY_SEARCH) {
+        ReadingControlApps.remember(context, previousApp, context.getString(chosen.prefValueResId));
+      }
+    }
+    @Nullable String remembered = ReadingControlApps.remembered(context, app);
+    @Nullable
+    Setting setting =
+        remembered == null ? null : Setting.getSettingFromPrefValue(context, remembered);
+    LogUtils.i(TAG, "Reading control remembered in %s: %s", app, setting);
+    if (setting == null || setting == current || !canRestore(setting)) {
+      return;
+    }
+    // A reading control waiting for an item in the app focus left doesn't apply here.
+    handler.removeCallbacks(switchAfterTouch);
+    lastFocusedNode = null;
+    settingToRestore = null;
+    setCurrentSetting(
+        EVENT_ID_UNTRACKED, setting, AnnounceType.SILENCE, /* showOverlay= */ false);
   }
 
   /**
@@ -1904,6 +1976,9 @@ public class SelectorController implements UserInputEventListener {
   public void shutdown() {
     handler.removeCallbacks(switchAfterTouch);
     cancelPageScroll();
+    if (placeMarkers != null) {
+      placeMarkers.shutdown();
+    }
     lastFocusedNode = null;
     chosenTextEntity = null;
     clipboardHistorySetting.reset();
@@ -2442,6 +2517,10 @@ public class SelectorController implements UserInputEventListener {
       case LIVE_RECOGNITION -> {
         return LiveRecognition.isSupported(context) && FeatureSupport.doesServiceHandleDoubleTap();
       }
+      case PLACE_MARKERS -> {
+        // Markers hold the text of items in apps, which isn't read while the device is locked.
+        return placeMarkers != null && !ScreenMonitor.isDeviceLocked(context);
+      }
       case AI_ACTIONS -> {
         return FeatureSupport.doesServiceHandleDoubleTap()
             && !AiActions.available(context).isEmpty();
@@ -2869,7 +2948,7 @@ public class SelectorController implements UserInputEventListener {
 
   /**
    * Whether adjusting a reading control with {@code isNext} increases a value, such as a slider's or
-   * Speech rate's.
+   * Speech rate's, or scrolls forward with the Scroll reading control.
    */
   private boolean increases(boolean isNext) {
     return SwipeValueDirection.commandIncreases(isNext, swipeIncreases);
@@ -3012,7 +3091,7 @@ public class SelectorController implements UserInputEventListener {
         return;
       }
       case SCROLLING_SEQUENTIAL -> {
-        scrollForwardBackward(eventId, isNext);
+        scrollForwardBackward(eventId, /* forward= */ increases(isNext));
         return;
       }
       case CHANGE_ACCESSIBILITY_VOLUME -> {
@@ -3091,6 +3170,12 @@ public class SelectorController implements UserInputEventListener {
       }
       case VERTICAL_NAVIGATION -> {
         moveVertically(eventId, isNext);
+        return;
+      }
+      case PLACE_MARKERS -> {
+        if (placeMarkers != null) {
+          placeMarkers.move(eventId, isNext);
+        }
         return;
       }
       case SWITCH_VOICE_PROFILE -> {
@@ -3471,9 +3556,35 @@ public class SelectorController implements UserInputEventListener {
     verticalNavigator.move(eventId, isNext);
   }
 
-  /** Lets a vertical move waiting for its list to scroll see the events that clear its nodes. */
+  /**
+   * Lets a vertical move waiting for its list to scroll see the events that clear its nodes, and a
+   * place marker search the scroll events of its list.
+   */
   public void onAccessibilityEvent(AccessibilityEvent event) {
     verticalNavigator.onAccessibilityEvent(event);
+    if (placeMarkers != null) {
+      placeMarkers.onAccessibilityEvent(event);
+    }
+  }
+
+  /**
+   * Runs the place marker command saved as {@code value}, which says what it did. Returns false
+   * when markers can't be used here.
+   */
+  public boolean runPlaceMarkerCommand(EventId eventId, String value) {
+    PlaceMarkerCommands.Command command = PlaceMarkerCommands.parse(value);
+    if (placeMarkers == null || command == null) {
+      return false;
+    }
+    placeMarkers.run(eventId, command);
+    return true;
+  }
+
+  /** Stops a place marker command still looking for its item, such as when the user takes over. */
+  public void cancelPlaceMarkers() {
+    if (placeMarkers != null) {
+      placeMarkers.cancelPending();
+    }
   }
 
   /** Changes the volume speech and sounds play at to the next or previous of the four. */
@@ -3929,15 +4040,15 @@ public class SelectorController implements UserInputEventListener {
   }
 
   /**
-   * Perform scrolling to previous/next page. Lists that don't move for their scroll action get a
-   * swipe instead.
+   * Scrolls a page forward or back. Lists that don't move for their scroll action get a swipe
+   * instead.
    */
-  private void scrollForwardBackward(EventId eventId, boolean isNext) {
+  private void scrollForwardBackward(EventId eventId, boolean forward) {
     if (pageScroller != null) {
-      pageScroller.scroll(eventId, /* forward= */ !isNext);
+      pageScroller.scroll(eventId, forward);
       return;
     }
-    pipeline.returnFeedback(eventId, Feedback.focusDirection(isNext ? PREVIOUS_PAGE : NEXT_PAGE));
+    pipeline.returnFeedback(eventId, Feedback.focusDirection(forward ? NEXT_PAGE : PREVIOUS_PAGE));
   }
 
   /** Stops a swipe that the Scroll reading control has waiting, such as when a key is pressed. */
@@ -4112,6 +4223,7 @@ public class SelectorController implements UserInputEventListener {
             context.getResources(),
             R.string.pref_touch_focus_time_out_key,
             R.string.pref_touch_focus_time_out_default);
+    FocusDelayPrefFragment.restoreSingleTap(context, prefs, timeout);
 
     for (FocusDelayPrefFragment.FocusDelayPref source :
         FocusDelayPrefFragment.FocusDelayPref.values()) {

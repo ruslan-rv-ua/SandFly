@@ -65,6 +65,82 @@
     <string name="title_selector_vertical_navigation">Vertical navigation</string>
     <!-- Summary of the Vertical navigation reading control in the reading controls settings. [CHAR LIMIT=NONE] -->
     <string name="summary_selector_vertical_navigation">Move to the item below or above, past the other items of the row</string>
+    <!-- Title of the place markers: the command category, the reading control that moves to the next or previous marker on the screen, and the settings screen that lists the markers of every screen. A marker marks an item on a screen that the user wants to come back to. [CHAR LIMIT=40] -->
+    <string name="title_place_markers">Place markers</string>
+    <!-- Summary of the Place markers reading control in the reading controls settings. [CHAR LIMIT=NONE] -->
+    <string name="summary_selector_place_markers">Move to the next or previous marker on the screen</string>
+    <!-- Name of the command that moves to the place marker with a number, 1 to 10, on the screen. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_go_to_place_marker">Go to marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <!-- Name of the command that sets the place marker with a number, 1 to 10, on the focused item. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_set_place_marker_number">Set marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <!-- Name of the command that moves to the next place marker on the screen. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_next_place_marker">Next marker</string>
+    <!-- Name of the command that moves to the previous place marker on the screen. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_previous_place_marker">Previous marker</string>
+    <!-- Name of the command that sets the first free place marker of the screen on the focused item, or else the marker used longest ago. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_set_place_marker">Set marker</string>
+    <!-- Name of the command that deletes the place marker of the focused item, and of the action that deletes a marker in the list of markers. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_delete_place_marker">Delete marker</string>
+    <!-- Name of the command that deletes every place marker of the screen, and of the action that deletes the markers of a screen in the list of markers. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_delete_screen_place_markers">Delete all markers on this screen</string>
+    <!-- Spoken when the focused item gets a place marker that no other item had. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_set">Marker <xliff:g id="number" example="3">%1$d</xliff:g> set</string>
+    <!-- Spoken when the focused item already has the place marker that was set, and the title of a marker in the list of the markers of a screen. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_number">Marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <!-- Spoken when the place marker of the focused item gets another number. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_renumbered">Marker <xliff:g id="old_number" example="2">%1$d</xliff:g> is now marker <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <!-- Spoken when a place marker moves to the focused item from another item, whose text follows. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_moved_here_from">Marker <xliff:g id="number" example="3">%1$d</xliff:g> moved here from <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <!-- Spoken when a place marker moves to the focused item from another item with no text. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_moved_here">Marker <xliff:g id="number" example="3">%1$d</xliff:g> moved here</string>
+    <!-- Spoken when the item of a place marker isn't found on the screen. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_not_found">Marker <xliff:g id="number" example="3">%1$d</xliff:g> not found</string>
+    <!-- Spoken when the screen has no place marker with the number asked for. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_none_numbered">No marker <xliff:g id="number" example="3">%1$d</xliff:g> on this screen</string>
+    <!-- Spoken when the screen has no place markers. [CHAR LIMIT=NONE] -->
+    <string name="place_markers_none">No markers on this screen</string>
+    <!-- Spoken when the screen has place markers, but none of their items is found. [CHAR LIMIT=NONE] -->
+    <string name="place_markers_not_found">No markers found on this screen</string>
+    <!-- Spoken when a place marker can't be set or deleted because SandFly doesn't know yet which screen of the app is shown. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_screen_unknown">Screen unknown</string>
+    <!-- Spoken when the place marker of the focused item is deleted. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_deleted">Marker <xliff:g id="number" example="3">%1$d</xliff:g> deleted</string>
+    <!-- Spoken when the focused item has no place marker to delete. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_none_here">No marker here</string>
+    <!-- Spoken when the place markers can't be used because the device is locked. [CHAR LIMIT=NONE] -->
+    <string name="place_markers_locked">Unlock the device to use markers</string>
+    <!-- Spoken when the place markers of a screen, or of every screen, are deleted, with their number. [CHAR LIMIT=NONE] -->
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> marker deleted</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> markers deleted</item>
+    </plurals>
+    <!-- Name of the command that opens the list of the place markers of every screen, to delete them. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_manage_place_markers">Manage place markers</string>
+    <!-- In the list of place markers, said in place of the name of the screen the list was opened from. [CHAR LIMIT=40] -->
+    <string name="place_markers_this_screen">This screen</string>
+    <!-- In the list of place markers, the summary of a screen under the name of its app: the name of the screen, such as Conversation, or "This screen", and its number of markers. [CHAR LIMIT=NONE] -->
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> marker</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> markers</item>
+    </plurals>
+    <!-- In the list of place markers, the name of a web page in a browser whose title isn't known. [CHAR LIMIT=40] -->
+    <string name="place_markers_page">Page</string>
+    <!-- In the list of the place markers of a screen, said of a marked item that has no text and no role. [CHAR LIMIT=40] -->
+    <string name="place_marker_no_text">No text</string>
+    <!-- The last row of the list of place markers, which deletes the markers of every screen. [CHAR LIMIT=NONE] -->
+    <string name="place_markers_delete_all">Delete all markers</string>
+    <!-- Title of the dialog that asks before deleting the place markers of every screen. [CHAR LIMIT=NONE] -->
+    <string name="place_markers_delete_all_title">Delete all markers on every screen?</string>
+    <!-- Button of the dialog that deletes the place markers of every screen. [CHAR LIMIT=20] -->
+    <string name="place_markers_delete">Delete</string>
+    <!-- Shown in the list of place markers when no screen has any. [CHAR LIMIT=NONE] -->
+    <string name="place_markers_empty">No markers</string>
+    <!-- Name of the command that moves back to the item that had focus before it jumped to a place marker. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_return_from_marker">Return from marker</string>
+    <!-- Spoken when focus hasn't jumped to a place marker on the screen, so there is no item to move back to. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_no_return_position">No position to return to on this screen</string>
+    <!-- Spoken when the item that had focus before it jumped to a place marker isn't found on the screen. [CHAR LIMIT=NONE] -->
+    <string name="place_marker_return_position_not_found">Position to return to not found</string>
     <!-- Title for the "switch TTS engine" reading control selector item. [CHAR LIMIT=NONE] -->
     <string name="title_selector_switch_tts_engine">Speech engine</string>
     <!-- Summary for the "switch TTS engine" reading control selector item. [CHAR LIMIT=NONE] -->
@@ -387,6 +463,14 @@
     <string name="title_pref_line_breaks_as_spaces">Read line breaks as spaces</string>
     <!-- Title of the settings screen of text that all speech says differently, such as a word as another word, or a symbol as a space. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_dictionary">Speech dictionary</string>
+    <!-- Setting: when off, the entries of the speech dictionary don't change speech. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
+    <!-- Command that turns the Use speech dictionary setting on or off. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
+    <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary on. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_now_on">Speech dictionary on</string>
+    <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary off. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_now_off">Speech dictionary off</string>
     <!-- First choice when choosing the app a speech dictionary entry is used in: it is used in every app. [CHAR LIMIT=40] -->
     <string name="speech_dictionary_all_apps">All apps</string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->
@@ -542,6 +626,12 @@
     <string name="title_pref_battery_level_voice">Battery level voice</string>
     <!-- List: how often SandFly says the caller of an incoming phone call or app call, such as a WhatsApp call: once, two to five times, repeatedly while the call rings, or not at all. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_caller">Announce caller</string>
+    <!-- List, in Verbosity, next to Announce caller: the voice the caller of an incoming call is said with, SandFly's voice or a voice profile. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_caller_voice">Caller voice</string>
+    <!-- List, in Verbosity, next to Caller voice: the volume the caller is said at. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_caller_stream">Caller volume</string>
+    <!-- Choice of Caller volume: the caller is said at the volume chosen for speech, in Speech > Speech volume. [CHAR LIMIT=60] -->
+    <string name="caller_stream_speech">Same as the speech volume</string>
     <!-- Choice in the Announce caller list: say the caller once when the call starts ringing. [CHAR LIMIT=40] -->
     <string name="announce_caller_once">Once</string>
     <!-- Choice in the Announce caller list: say the caller two times in all, a few seconds apart, unless the call is answered, declined or ends first. [CHAR LIMIT=40] -->
@@ -564,6 +654,8 @@
     <string name="title_pref_popup_over_speech">Read popups over SandFly\'s speech</string>
     <!-- Title of a switch, in Speech. On: a popup waits for the one before it to be said. Off: it replaces the one before it. -->
     <string name="title_pref_popup_queue">Queue popups</string>
+    <!-- Title of a switch, in Speech. On: the result of a command, such as the battery level or the date, waits for the one before it to be said. Off: it interrupts the one before it. -->
+    <string name="title_pref_command_feedback_queue">Queue command feedback</string>
     <!-- Title of the switch that says how long a phone call lasted when it ends. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_call_length">Announce call length</string>
     <!-- Spoken when a phone call ends, with Announce call length on. %1$s is how long it lasted, such as "3 minutes, 12 seconds". [CHAR LIMIT=NONE] -->
@@ -1054,6 +1146,24 @@
     <string name="title_pref_single_tap">Single-tap to activate</string>
     <!-- Summary sub-text for single-tap activation. When enabled, the user can place accessibility focus on an item and activate it using a single tap, rather than the default double-tap. [CHAR LIMIT=NONE]-->
     <string name="summary_pref_single_tap">Tap once on a focused item to activate. Faster navigation than double-tapping.</string>
+    <!-- Summary of Single-tap to activate. The double-tap command is whatever the user assigned to the one-finger double-tap gesture. -->
+    <string name="summary_pref_single_tap_command">A tap on or near the focused item runs the double-tap command</string>
+    <!-- Title of the setting for how far from the focused item a single tap still activates it. -->
+    <string name="title_pref_single_tap_distance">Single-tap distance</string>
+    <!-- Single-tap distance choice: only taps on the focused item itself count. -->
+    <string name="value_single_tap_distance_on_item">On the item</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_5mm">0.5 cm</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_10mm">1 cm</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_15mm">1.5 cm</string>
+    <!-- Single-tap distance choice, in centimetres. -->
+    <string name="value_single_tap_distance_20mm">2 cm</string>
+    <!-- Switch: a single tap runs the double-tap command only if it comes within the "Time between one-finger taps" setting after the touch before it. -->
+    <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
+    <!-- Shown when the user chooses a Focus delay shorter than 0.1 seconds. %1$s is the chosen delay, such as "0.05 seconds" or "No delay (0.01 seconds)". "Single-tap to activate" is the setting's title. -->
+    <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
     <!-- Label for the button to launch an activity for managing TalkBack's verbosity. [CHAR LIMIT=40] -->
     <string name="pref_verbosity_title">Verbosity</string>
     <!--
@@ -1512,6 +1622,8 @@
     <string name="value_keyboard_phone_keymap">Keyboard phone keymap</string>
     <!-- Keymap for keyboard phones whose shortcuts are mostly single keys, which work outside text fields. [CHAR LIMIT=40] -->
     <string name="value_keyboard_phone_single_key_keymap">Keyboard phone single-key keymap</string>
+    <!-- Keymap for keyboard phones used with one hand: every shortcut is one key, pressed, pressed twice or held down, never two keys together. [CHAR LIMIT=40] -->
+    <string name="value_keyboard_phone_one_handed_keymap">Keyboard phone one-handed keymap</string>
     <!-- Name of the keymap that keeps an older version's Default keymap, with the user's shortcuts. [CHAR LIMIT=40] -->
     <string name="keycombo_custom_keymap_default_name">Custom</string>
     <!-- Setting that makes a keymap of the user's own, as a copy of the keymap in use. [CHAR LIMIT=40] -->
@@ -2805,6 +2917,10 @@
     <string name="shortcut_scroll_to_bottom">Scroll to bottom</string>
     <!-- Gesture action and keyboard shortcut that scrolls a list to its top and pulls it down, which refreshes it in most apps. [CHAR LIMIT=40] -->
     <string name="shortcut_refresh">Refresh</string>
+    <!-- Command that spreads two fingers apart on the focused item, or the middle of the screen, as on maps and photos. [CHAR LIMIT=40] -->
+    <string name="shortcut_zoom_in">Zoom in</string>
+    <!-- Command that pinches two fingers together on the focused item, or the middle of the screen, as on maps and photos. [CHAR LIMIT=40] -->
+    <string name="shortcut_zoom_out">Zoom out</string>
     <!-- Label for the shortcut that tries to scroll current view up. [CHAR_LIMIT=40] -->
     <string name="shortcut_scroll_up">Scroll up</string>
     <!-- Label for the shortcut that tries to scroll current view down. [CHAR_LIMIT=40] -->
@@ -3175,8 +3291,29 @@
     <string name="title_continuous_copy">Continuous copy</string>
     <!-- Button in the Continuous copy window that puts the checked texts, one per line, on the clipboard and in the clipboard history. [CHAR LIMIT=20] -->
     <string name="continuous_copy_save">Save</string>
+    <!-- Button in the Continuous copy window that closes it, goes on collecting from the item after the last text collected, and shows the window again with the texts of both collections. [CHAR LIMIT=30] -->
+    <string name="continuous_copy_select_more">Select more</string>
     <!-- Spoken when the Continuous copy command runs while no item has accessibility focus. [CHAR LIMIT=NONE] -->
     <string name="continuous_copy_no_focus">No item has focus</string>
+    <!-- Spoken when the Continuous copy command starts collecting the texts of the items after the focused one; a touch on the screen ends the collection. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_started" tools:ignore="MissingTranslation">Copying. Touch the screen to stop.</string>
+    <!-- Title of the Continuous copy window, also spoken when a check box changed several items: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_selected" tools:ignore="MissingTranslation"><xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Title of the Continuous copy window when the user ended the collection with a touch, a key or a command before the last item: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_stopped_selected" tools:ignore="MissingTranslation">Copy stopped, <xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Save button of the Continuous copy window with the number of characters of the checked texts it saves, written with digit grouping. [CHAR LIMIT=NONE] -->
+    <plurals name="continuous_copy_save_characters" tools:ignore="MissingTranslation">
+        <item quantity="one">Save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">Save, <xliff:g id="count" example="1,234">%1$s</xliff:g> characters</item>
+    </plurals>
+    <!-- Title of the options in the Continuous copy window that choose which items checking or unchecking an item changes. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_scope" tools:ignore="MissingTranslation">Check box changes</string>
+    <!-- Option of Check box changes in the Continuous copy window: only the item. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item" tools:ignore="MissingTranslation">This item</string>
+    <!-- Option of Check box changes in the Continuous copy window: the item and every item after it in the list. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item_and_below" tools:ignore="MissingTranslation">This item and all below</string>
+    <!-- Option of Check box changes in the Continuous copy window: every item of the same kind of control in the app (same class and view ID), such as all messages of a chat. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_same_type" tools:ignore="MissingTranslation">All items of this type</string>
     <!-- Label for the command that adds the text of the focused item, or the selected text, to the end of the text on the clipboard. [CHAR_LIMIT=40] -->
     <string name="shortcut_add_to_clipboard">Add to clipboard</string>
     <!-- Title of the window, command, SandFly menu item and reading control listing the texts copied, newest first. [CHAR_LIMIT=40] -->
@@ -3191,6 +3328,18 @@
     <string name="clipboard_history_hint">Swipe up or down to choose, then double-tap to paste</string>
     <!-- Action at the end of the clipboard history that removes every text from it. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_clear">Clear history</string>
+    <!-- Question before an action that deletes every item of a list, such as Clear history in the clipboard history, speech history or notification history. [CHAR_LIMIT=NONE] -->
+    <plurals name="confirm_delete_all">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%d</xliff:g> items?</item>
+    </plurals>
+    <!-- Question before Remove deletes the texts checked in the clipboard history. [CHAR_LIMIT=NONE] -->
+    <plurals name="confirm_delete_checked">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete <xliff:g id="count" example="3">%d</xliff:g> items?</item>
+    </plurals>
+    <!-- Button of the questions before deleting every item of a list. [CHAR_LIMIT=20] -->
+    <string name="confirm_delete">Delete</string>
     <!-- Button in the clipboard history that shows the texts as check boxes, with Remove and Export to file for the checked texts. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_select">Select</string>
     <!-- Hint of the search field at the top of the clipboard history, which lists only the texts that contain what is typed in it. [CHAR_LIMIT=NONE] -->
@@ -4466,6 +4615,8 @@
     <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
     <!-- Title of the setting for how long the finger stays down on the last tap of a tap and hold gesture, such as a 2-finger double-tap and hold, before the gesture runs. [CHAR_LIMIT=60] -->
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
+    <!-- Title of the setting for how long the finger may stay down on each tap of a one-finger double tap or triple tap. [CHAR_LIMIT=60] -->
+    <string name="title_pref_one_finger_tap_time">Longest one-finger tap</string>
     <!-- Title of the setting for how long a one-finger swipe may take to move its first centimeter before the touch is treated as exploring the screen instead of a gesture. [CHAR_LIMIT=60] -->
     <string name="title_pref_swipe_start_time">Gesture start time</string>
     <!-- Title of the switch that runs a one-finger swipe once it has moved its first centimeter, before the finger lifts. [CHAR_LIMIT=60] -->
@@ -4616,6 +4767,11 @@
     <string name="value_touch_explore_time_out_300ms">0.3 seconds (default)</string>
     <!-- Label for the default focus delay, 0.15 seconds. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_150ms_default">0.15 seconds (default)</string>
+    <!-- Focus delay choice: touch exploration starts 0.01 seconds after the finger touches the screen. -->
+    <string name="value_focus_delay_10ms_no_delay">No delay (0.01 seconds)</string>
+    <string name="value_focus_delay_25ms">0.025 seconds</string>
+    <string name="value_focus_delay_50ms">0.05 seconds</string>
+    <string name="value_focus_delay_100ms_default">0.1 seconds (default)</string>
     <!-- Label for a focus delay of 0.3 seconds, which isn't the default. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_300ms">0.3 seconds</string>
     <!-- Label for a focus delay of 0.5 seconds. [CHAR LIMIT=NONE]-->
@@ -4690,6 +4846,8 @@
     <string name="title_pref_selector_links_controls_web_only">Links and Controls only in web content</string>
     <!-- Title of the switch that lets focus moving onto an item with actions, a slider, a table or a spelling mistake change the reading control to the one for that item, such as Actions or Adjust slider. [CHAR_LIMIT=60] -->
     <string name="title_pref_selector_auto_switch">Change reading control automatically</string>
+    <!-- Title of the switch that selects, when focus moves to another app, the reading control last selected in that app. [CHAR_LIMIT=60] -->
+    <string name="title_pref_selector_per_app">Remember reading control in each app</string>
     <!-- Title of the switch that makes touching the screen stop speech. When off, speech goes on until touch focuses an item. [CHAR LIMIT=NONE] -->
     <string name="title_pref_touch_stops_speech">Stop speech when touching the screen</string>
     <!-- Title of the switch that moves accessibility focus into a window when it opens or comes back, such as when an app opens or you go back. [CHAR LIMIT=NONE] -->
@@ -4750,6 +4908,8 @@
     <string name="title_pref_volume_keys_take_all">SandFly handles every volume key press</string>
     <!-- Title of the switch that makes the hardware volume keys change the volume without showing Android's volume panel (the on-screen volume slider). [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_keys_hide_panel">Hide volume panel</string>
+    <!-- Title of the switch that runs the double, triple and long press commands of the hardware volume keys during phone and app calls, where they otherwise run no command. Single presses keep changing the call volume. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_keys_during_calls">Volume key commands during calls</string>
     <!-- Title of the switch, shown only with Shizuku, that runs the volume key press commands while the display is off. Presses without a command change the volume. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_keys_screen_off">Volume key shortcuts with the screen off</string>
     <!-- Title of the setting, shown while SandFly handles every volume key press is on, that chooses the command run by pressing volume up once. Volume up is the hardware key. [CHAR LIMIT=NONE] -->
@@ -4815,6 +4975,33 @@
     <string name="title_pref_sandfly_keyboard_double_press">Double-press characters</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, Space pressed twice after a word types a period and a space. -->
     <string name="title_pref_sandfly_keyboard_double_space_period">Double space types a period</string>
+    <!-- Typing > Physical keyboard: with the SandFly keyboard, keys of the physical keyboard are the six braille keys and type braille cells, translated with the braille keyboard's braille table. -->
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille input</string>
+    <!-- Typing > Physical keyboard: whether braille input types a cell when the braille keys pressed together are released, or builds a cell from keys pressed one at a time, which Space types. -->
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braille key presses</string>
+    <!-- Choices of Braille key presses. -->
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Keys together</item>
+        <item>One key at a time</item>
+    </string-array>
+    <!-- Typing > Physical keyboard: which keys of the physical keyboard are the braille keys of braille input. -->
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braille keys</string>
+    <!-- Choices of Braille keys: the keys for dots 1 to 6, in that order. The letters are the keys of a US keyboard and aren't translated. -->
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Perkins layout: F D S J K L</item>
+        <item>Left hand: Q W E A S D</item>
+        <item>Right hand: Y U I H J K</item>
+    </string-array>
+    <!-- Spoken by Turn braille input on or off. -->
+    <string name="braille_input_on">Braille input on</string>
+    <!-- Spoken by Turn braille input on or off. -->
+    <string name="braille_input_off">Braille input off</string>
+    <!-- Braille input with one key at a time: spoken when the cell being built has no dots left, or Backspace clears it. -->
+    <string name="braille_input_no_dots">No dots</string>
+    <!-- Typing > Physical keyboard: with the SandFly keyboard, Space or Enter after the letters of a Unified English Braille (UEB) contraction, such as b or td, types the word it stands for, such as "but" or "today". -->
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB contractions</string>
+    <!-- Typing > Physical keyboard: screen listing abbreviations that the user adds, each with the text that Space or Enter after it types in its place with the SandFly keyboard. -->
+    <string name="title_pref_sandfly_keyboard_abbreviations">Abbreviations</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, in a password field, SandFly speaks each character typed, deleted or passed over by the cursor, instead of "bullet". -->
     <string name="title_pref_speak_password_characters">Speak password characters</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, a misspelled word is replaced with its correction when Space, punctuation or Enter is typed after it. -->
@@ -4837,8 +5024,38 @@
     <string name="value_word_language_system">System language</string>
     <!-- Typing > Physical keyboard: deletes the words that auto-correct and word suggestions learned from typing. -->
     <string name="title_pref_sandfly_keyboard_delete_learned_words">Delete learned words</string>
+    <!-- Question before Delete learned words deletes them. -->
+    <string name="sandfly_keyboard_delete_learned_words_confirm">Delete all learned words?</string>
     <!-- Shown after Delete learned words. -->
     <string name="sandfly_keyboard_learned_words_deleted">Learned words deleted</string>
+    <!-- Typing: the group of the spell checker settings, which apply to the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard. -->
+    <string name="title_pref_category_spelling">Spelling</string>
+    <!-- Typing > Spelling: what checks the spelling of words for auto-correct and word suggestions in the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard. -->
+    <string name="title_pref_sandfly_keyboard_spell_checker">Spell checker</string>
+    <!-- Spell checker: the spell checker set in Android's settings, such as Gboard's. -->
+    <string name="value_spell_checker_android">Android spell checker</string>
+    <!-- Spell checker: a spelling dictionary that the user downloads in SandFly. -->
+    <string name="value_spell_checker_dictionary">Downloaded dictionary</string>
+    <!-- Spell checker: no spelling check. -->
+    <string name="value_spell_checker_off">Off</string>
+    <!-- Typing > Spelling: the language whose spelling the spell checker checks. -->
+    <string name="title_pref_sandfly_keyboard_spell_language">Spell checker language</string>
+    <!-- Spell checker language: the same as the Word list language setting. -->
+    <string name="value_spell_language_word_list">Word list language</string>
+    <!-- Typing > Spelling: downloads the spelling dictionary of the spell checker language. Also the title of the dialog that confirms it. -->
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Download dictionary</string>
+    <!-- Typing > Spelling: shown in place of Download dictionary while the dictionary downloads. -->
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Downloading dictionary</string>
+    <!-- Typing > Spelling: deletes the downloaded spelling dictionary of the spell checker language. -->
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Delete dictionary</string>
+    <!-- Message of the Download dictionary dialog: the language and the download size, such as "English (UK), 555 kB". -->
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <!-- Shown when a spelling dictionary download ends. -->
+    <string name="sandfly_keyboard_dictionary_downloaded">Dictionary downloaded</string>
+    <!-- Shown when a spelling dictionary download fails. -->
+    <string name="sandfly_keyboard_dictionary_download_failed">Dictionary download failed</string>
+    <!-- Shown after Delete dictionary. -->
+    <string name="sandfly_keyboard_dictionary_deleted">Dictionary deleted</string>
     <!-- Summary of Speak password characters. -->
     <string name="summary_pref_speak_password_characters">With the SandFly keyboard, speaks the characters typed, deleted and passed over in password fields</string>
     <!-- Double-press characters: button that adds a key with the characters its double press types. -->
@@ -4853,6 +5070,20 @@
     <string name="double_press_enter_key">Enter one character</string>
     <!-- Double-press characters, Add a key dialog: error when the field for what the double press types is empty or longer than 16 characters. -->
     <string name="double_press_enter_characters">Enter 1 to 16 characters</string>
+    <!-- Abbreviations: button that adds an abbreviation with the text it stands for. -->
+    <string name="abbreviation_add">Add an abbreviation</string>
+    <!-- Abbreviations: an abbreviation and the text it stands for, such as "omw: on my way". -->
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <!-- Abbreviations, Add an abbreviation dialog: label of the field for the abbreviation. -->
+    <string name="abbreviation_abbreviation">Abbreviation</string>
+    <!-- Abbreviations, Add an abbreviation dialog: label of the field for the text the abbreviation stands for. -->
+    <string name="abbreviation_text">Text</string>
+    <!-- Abbreviations, Add an abbreviation dialog: error when the abbreviation field doesn't hold 1 to 32 letters. Apostrophes may follow the first letter. -->
+    <string name="abbreviation_enter_abbreviation">Enter 1 to 32 letters</string>
+    <!-- Abbreviations, Add an abbreviation dialog: error when the text field is empty, longer than 500 characters or has a line break. -->
+    <string name="abbreviation_enter_text">Enter 1 to 500 characters on one line</string>
+    <!-- Spoken when Backspace right after an abbreviation was expanded puts back the abbreviation as typed, such as "td, expansion undone". -->
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, expansion undone</string>
     <!-- Command: in a text field, opens a list of emoji found by typing words of their names. -->
     <string name="shortcut_search_emoji">Search emoji</string>
     <!-- Command: in a text field, opens a list of symbols to type, found by typing words of their names. -->
@@ -4873,6 +5104,8 @@
     <string name="shortcut_toggle_editing_mode">Turn editing mode on or off</string>
     <!-- Command: with the SandFly keyboard, spells the whole text of the password field being edited, one character at a time with its position. -->
     <string name="shortcut_spell_password_field">Spell the password field</string>
+    <!-- Command: turns Typing > Physical keyboard > Braille input on or off, where braille keys of the physical keyboard type braille with the SandFly keyboard. -->
+    <string name="shortcut_toggle_braille_input">Turn braille input on or off</string>
     <!-- Command: with the SandFly keyboard, while a word is typed, says the next suggestion for it, a correction or a longer word. -->
     <string name="shortcut_next_word_suggestion">Next word suggestion</string>
     <!-- Command: with the SandFly keyboard, while a word is typed, says the previous suggestion for it. -->
@@ -4968,6 +5201,8 @@
     <string name="item_detail_type">Type</string>
     <!-- Order of item details settings: the item's state, such as "checked". [CHAR LIMIT=30] -->
     <string name="item_detail_state">State</string>
+    <!-- Order of item details settings: text of an item after its name, such as the summary below the title of a settings row. [CHAR LIMIT=30] -->
+    <string name="item_detail_description">Description</string>
     <!-- Settings lists that can be reordered: accessibility action that moves an item earlier. [CHAR LIMIT=30] -->
     <string name="action_move_up">Move up</string>
     <!-- Settings lists that can be reordered: accessibility action that moves an item later. [CHAR LIMIT=30] -->
@@ -5043,6 +5278,18 @@
     <!-- Label for the "enable all" button in TalkbackDumpA11yEventActivity. Clicking on the button will toggle all the switches to "on" in DumpA11yEvent preference setting. -->
     <string name="button_enable_all_events">Enable all</string>
 
+    <!-- Command that turns touch exploration off, without a confirmation dialog, and on again. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_explore_by_touch">Turn explore by touch on or off</string>
+    <!-- Spoken when the Turn explore by touch on or off command turns touch exploration on. [CHAR LIMIT=NONE] -->
+    <string name="explore_by_touch_now_on">Explore by touch on</string>
+    <!-- Spoken when the Turn explore by touch on or off command turns touch exploration off. Touch gestures don't work then, so the command must run from a key, or SandFly must be turned off and on. [CHAR LIMIT=NONE] -->
+    <string name="explore_by_touch_now_off">Explore by touch off. To turn it on, run this command with a key, or turn SandFly off and on.</string>
+    <!-- Command that keeps the screen from turning off after the screen timeout, or ends that. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_keep_screen_on">Keep screen on or allow screen timeout</string>
+    <!-- Spoken when the Keep screen on or allow screen timeout command starts keeping the screen on. [CHAR LIMIT=NONE] -->
+    <string name="keep_screen_on_now_on">Screen kept on</string>
+    <!-- Spoken when the Keep screen on or allow screen timeout command stops keeping the screen on. [CHAR LIMIT=NONE] -->
+    <string name="keep_screen_on_now_off">Screen timeout allowed</string>
     <!-- Title for the dialog shown when a user attempts to disable Explore by Touch.  -->
     <string name="dialog_title_disable_exploration">Disable Explore by touch?</string>
     <!-- Message for the dialog shown when a user attempts to disable Explore by Touch. -->
@@ -6656,7 +6903,7 @@
   </string-array>
   <!-- Dictation setting: how speech is turned into text. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_recognition">Speech recognition</string>
-  <!-- Speech recognition choice: Rambler for languages it supports, then Whisper, then Android speech recognition. [CHAR_LIMIT=NONE] -->
+  <!-- Speech recognition choice: Google on-device speech recognition, then Rambler for languages it supports, then GigaAM for Russian, then Whisper, then Android speech recognition. [CHAR_LIMIT=NONE] -->
   <string name="dictation_recognition_automatic">Automatic</string>
   <!-- Speech recognition choice: Google's speech recognition that runs on the phone, from the Speech Recognition & Synthesis app. [CHAR_LIMIT=NONE] -->
   <string name="dictation_recognition_google">Google on-device speech recognition</string>
@@ -6672,6 +6919,12 @@
   <string name="dictation_rambler_needs_key">Rambler, needs a Gemini API key</string>
   <!-- Summary of Speech recognition when Whisper is chosen but no Whisper model is downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
   <string name="dictation_whisper_needs_model">Whisper, needs a downloaded model</string>
+  <!-- Speech recognition choice: GigaAM speech recognition on the phone, which recognizes only Russian. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_recognition_gigaam">GigaAM (Russian)</string>
+  <!-- Summary of Speech recognition when GigaAM is chosen but no GigaAM model is downloaded. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_gigaam_needs_model">GigaAM, needs a downloaded model</string>
+  <!-- Dictation settings category listing the GigaAM speech recognition models for Russian that can be downloaded. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_gigaam_models">GigaAM models (Russian)</string>
   <!-- Dictation settings category listing the Whisper speech recognition models that can be downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
   <!-- Setting: a Whisper model file in whisper.cpp's format that the user chooses on the phone, for dictation. -->
   <string name="title_pref_whisper_custom_model">Model file</string>
@@ -6690,6 +6943,14 @@
   <string name="title_pref_dictation_ai_service">AI service for dictation</string>
   <!-- AI service for dictation choice: the AI service chosen in the AI services settings. "AI services" is a setting name. [CHAR_LIMIT=NONE] -->
   <string name="dictation_ai_same">Same as AI services</string>
+  <!-- Image and screen descriptions setting: the AI service and model that describe images and screens and answer questions about them. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_ai_descriptions_service">AI service for descriptions</string>
+  <!-- Translation setting: the AI service and model that the AI service translation option uses. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_ai_translation_service">AI service for translation</string>
+  <!-- Summary of AI service for descriptions or translation: the chosen AI service and the model chosen for it. [CHAR_LIMIT=NONE] -->
+  <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+  <!-- Model choice of AI service for descriptions or translation: the model chosen in the settings of the AI service. [CHAR_LIMIT=NONE] -->
+  <string name="ai_use_settings_model">Model in <xliff:g id="service" example="Claude">%1$s</xliff:g> settings</string>
   <!-- Switch that keeps browse mode on or off in each app as the user last left it there. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_browse_mode_per_app">Remember browse mode in each app</string>
   <!-- Switch on the Navigation screen, under Apps: when on, the quote of the message a Telegram message replies to is read with that message instead of being an item of its own. [CHAR_LIMIT=NONE] -->
@@ -6891,4 +7152,22 @@
   <string name="title_pref_voice_phrases_not_understood">Save phrases not understood</string>
   <!-- Spoken after the message that a voice command isn't recognized, when it is the 3rd time and the phrase is now listed under Phrases not understood in the Voice commands settings. "Phrases not understood" is the heading of that list. [CHAR LIMIT=NONE] -->
   <string name="voice_phrases_not_understood_listed">Added to Phrases not understood.</string>
+  <!-- Check box on the Live recognition screen, enabled while the camera runs: turns the torch (flashlight) of the rear camera on or off. Also spoken with its state, as "Torch, on". [CHAR LIMIT=NONE] -->
+  <string name="live_recognition_torch">Torch</string>
+  <!-- Command that opens a list of the gestures that run commands, in the gesture profile in use, each with its command. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_list_gestures">List gestures</string>
+  <!-- Command that opens a list of the gestures that the app in front has of its own, in Gestures in apps, each with its command. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_list_app_gestures">List gestures in this app</string>
+  <!-- Title of the list of gestures while a gesture profile other than Default is in use. [CHAR LIMIT=NONE] -->
+  <string name="list_gestures_profile_title">Gestures: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+  <!-- Shown in the list of gestures when no gesture runs a command. [CHAR LIMIT=NONE] -->
+  <string name="list_gestures_none">No gestures</string>
+  <!-- Spoken by List gestures in this app when the app in front has no gestures of its own. [CHAR LIMIT=NONE] -->
+  <string name="list_app_gestures_none">No gestures in this app</string>
+  <!-- Gesture trainer: why a try was not recognized, when Android cancelled the touch, as it does for a palm. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_finding_touch_cancelled">Android cancelled the touch before it lifted, as it does for a touch it takes for a palm.</string>
+  <!-- Gesture trainer: advice for one-finger taps held too long for a double tap, with the setting's title. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_advice_one_finger_tap_time">The finger stays down too long on a tap. A longer <xliff:g id="setting">%1$s</xliff:g> allows longer taps.</string>
+  <!-- Gesture trainer: tip for a touch that Android cancelled. [CHAR LIMIT=NONE] -->
+  <string name="gesture_trainer_tip_touch_cancelled">Android cancels touches with a large or uneven contact area. Touch with a smaller area of contact.</string>
 </resources>

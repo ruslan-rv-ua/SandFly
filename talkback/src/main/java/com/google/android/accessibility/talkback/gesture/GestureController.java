@@ -93,12 +93,15 @@ import android.accessibilityservice.FingerprintGestureController;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Rect;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.KeyEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.recognition.PictureDescriptionActivity;
@@ -112,6 +115,7 @@ import com.google.android.accessibility.talkback.Feedback.TriggerIntent.Action;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.commands.AppGestureFragment;
+import com.google.android.accessibility.talkback.commands.GestureListFragment;
 import com.google.android.accessibility.talkback.commands.ButtonCommands;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -129,6 +133,9 @@ import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.EditCommandField;
+import com.google.android.accessibility.talkback.focusmanagement.FocusFeedbackMapper;
+import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
 import com.google.android.accessibility.talkback.blackberry.BlackBerryMode;
@@ -145,6 +152,7 @@ import com.google.android.accessibility.talkback.monitor.VolumeMonitor.VolumeCha
 import com.google.android.accessibility.talkback.notifications.NotificationReader;
 import com.google.android.accessibility.talkback.notifications.SpokenSchedules;
 import com.google.android.accessibility.talkback.quicksettings.TileCommands;
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerCommands;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
 import com.google.android.accessibility.talkback.scripting.ItemInspector;
 import com.google.android.accessibility.talkback.scripting.ScriptCommands;
@@ -157,6 +165,7 @@ import com.google.android.accessibility.talkback.dictation.AiDictation;
 import com.google.android.accessibility.talkback.directtouch.DirectTouchController;
 import com.google.android.accessibility.talkback.doubletaptaps.DoubleTapTapsApps;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary;
 import com.google.android.accessibility.talkback.speechhistory.SpeechHistoryFragment;
 import com.google.android.accessibility.talkback.granularediting.CharacterCount;
 import com.google.android.accessibility.talkback.granularediting.TextFieldContents;
@@ -166,6 +175,7 @@ import com.google.android.accessibility.talkback.applauncher.BrailleScreenInputH
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands;
 import com.google.android.accessibility.talkback.handwriting.HandwritingAppLauncher;
 import com.google.android.accessibility.talkback.handwriting.HandwritingCommand;
+import com.google.android.accessibility.talkback.sandflyai.ProHooks;
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.speech.LanguageSwitchCommands;
 import com.google.android.accessibility.talkback.selector.ReadingControlLists;
@@ -197,6 +207,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.monitor.RecentUserInput;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
 import com.google.android.accessibility.utils.output.OutputMute;
+import com.google.android.accessibility.utils.KeepScreenOn;
 import com.google.android.accessibility.utils.KeyboardUtils;
 import com.google.android.accessibility.utils.labeling.Label;
 import com.google.android.accessibility.utils.labeling.LabelManager;
@@ -341,6 +352,7 @@ public class GestureController {
     pullToRefresh.cancel();
     swipeUp.cancel();
     SidewaysSwipe.cancel();
+    PdfViewSwipe.cancel();
     handwritingCommand.shutdown();
     handwritingAppLauncher.shutdown();
     brailleScreenInput.shutdown();
@@ -360,6 +372,7 @@ public class GestureController {
     pullToRefresh.cancel();
     swipeUp.cancel();
     SidewaysSwipe.cancel();
+    PdfViewSwipe.cancel();
     selectorController.cancelPageScroll();
   }
 
@@ -404,6 +417,20 @@ public class GestureController {
   }
 
   public void performAction(String action, EventId eventId) {
+    performAction(action, eventId, /* automated= */ false);
+  }
+
+  /** Runs {@code action} for a script or macro, which SandFly Pro's module tells apart. */
+  public void performAutomatedAction(String action, EventId eventId) {
+    performAction(action, eventId, /* automated= */ true);
+  }
+
+  private void performAction(String action, EventId eventId, boolean automated) {
+    if (automated
+        ? ProHooks.interceptAutomatedCommand(action)
+        : ProHooks.interceptCommand(action)) {
+      return;
+    }
     if (isInputOverlayShown() && !runsOverInputOverlay(action) && !runsOverBrailleKeyboard(action)) {
       // A window would open over the braille keyboard, braille input or handwriting.
       LogUtils.d(LOG_TAG, "Not run over an input overlay: [%s]", action);
@@ -445,6 +472,7 @@ public class GestureController {
         || ReadingControlCommands.settingOf(action) != null
         || GestureProfiles.isAction(action)
         || VoiceProfileNames.isCommand(action)
+        || PlaceMarkerCommands.opensNoWindow(action)
         || BrailleCommands.isAction(action);
   }
 
@@ -493,6 +521,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_browse_mode,
     R.string.shortcut_value_toggle_arrow_key_nav,
     R.string.shortcut_value_toggle_touch_lock,
+    R.string.shortcut_value_toggle_keep_screen_on,
     R.string.shortcut_value_row_up,
     R.string.shortcut_value_row_down,
     R.string.shortcut_value_column_left,
@@ -599,6 +628,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_equalizer,
     R.string.shortcut_value_toggle_switch_languages,
     R.string.shortcut_value_toggle_identify_languages_from_words,
+    R.string.shortcut_value_toggle_speech_dictionary,
     R.string.shortcut_value_speech_pitch_decrease,
     R.string.shortcut_value_speech_pitch_increase,
     R.string.shortcut_value_speech_rate_decrease,
@@ -791,22 +821,34 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
       // At the top of a list, scrolling back pulls it down to refresh, as two fingers do.
       result =
-          pullToRefresh.pullIfAtTop(eventId)
-              || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE));
+          swipeForVerticalScroll(action)
+              || pullToRefresh.pullIfAtTop(eventId)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE))
+              || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE));
+      result =
+          swipeForVerticalScroll(action)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE))
+              || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
       // Scroll up moves the content up, toward the end of the list.
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
+      result =
+          swipeForVerticalScroll(action)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_down))) {
       // Scroll down moves the content down, toward the top, where it pulls the list to refresh.
       result =
-          pullToRefresh.pullIfAtTop(eventId)
+          swipeForVerticalScroll(action)
+              || pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_DOWN));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_left))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_LEFT));
+      result =
+          pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_LEFT))
+              || swipeSidewaysOnHomeScreen(action, /* left= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_right))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_RIGHT));
+      result =
+          pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_RIGHT))
+              || swipeSidewaysOnHomeScreen(action, /* left= */ false);
     } else if (action.equals(service.getString(R.string.shortcut_value_first_in_screen))) {
       result = pipeline.returnFeedback(eventId, Feedback.focusTop(INPUT_MODE_TOUCH));
     } else if (action.equals(service.getString(R.string.shortcut_value_last_in_screen))) {
@@ -865,6 +907,15 @@ public class GestureController {
       result = keyComboManager != null;
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_touch_lock))) {
       result = TouchLock.toggle();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_toggle_explore_by_touch))) {
+      Boolean on = service.toggleTouchExplorationByCommand();
+      result = on != null;
+      if (on != null) {
+        speak(
+            service.getString(
+                on ? R.string.explore_by_touch_now_on : R.string.explore_by_touch_now_off));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_search_emoji))
         || action.equals(service.getString(R.string.shortcut_value_choose_symbol))) {
       result =
@@ -880,6 +931,8 @@ public class GestureController {
       if (!result) {
         SandFlyKeyboardHost.speak(service.getString(R.string.sandfly_keyboard_needed));
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_braille_input))) {
+      result = SandFlyKeyboardHost.toggleBrailleInput(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_spell_password_field))) {
       // Only the SandFly keyboard has the text of a password field.
       result = SandFlyKeyboardHost.spellPasswordField();
@@ -962,9 +1015,9 @@ public class GestureController {
         && GestureLayout.isOtherScreenReader(SharedPreferencesUtils.getSharedPreferences(service))
         && SyntheticTouches.isAvailable()
         && swipeUp.isLockScreenShown()) {
-      // As on an iPhone or a BlackBerry 10 phone, Home on the lock screen unlocks it, or shows the PIN, pattern or
-      // password: Android's lock screen does that for a two-finger swipe up.
-      result = swipeUp.swipeUp(/* fingers= */ 2);
+      // As on an iPhone or a BlackBerry 10 phone, Home on the lock screen unlocks it, or shows the
+      // PIN, pattern or password: Android's lock screen does that for a one-finger swipe up.
+      result = swipeUp.swipeUp();
     } else if (action.equals(service.getString(R.string.shortcut_value_home))) {
       // Dismiss overlays such as TalkBack menu, Gemini bottom sheet dialog and screen search.
       menuManager.dismissAll();
@@ -1086,6 +1139,15 @@ public class GestureController {
       selectorController.changeReadingControlList(eventId, /* isNext= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_app_gestures_for_app))) {
       result = AppGestureFragment.open(service, AppGestures.appShown());
+    } else if (action.equals(service.getString(R.string.shortcut_value_list_gestures))) {
+      result = GestureListFragment.open(service, /* packageName= */ null);
+    } else if (action.equals(service.getString(R.string.shortcut_value_list_app_gestures))) {
+      String app = AppGestures.appShown();
+      if (GestureListFragment.hasAppGestures(service, app)) {
+        result = GestureListFragment.open(service, app);
+      } else {
+        speak(service.getString(R.string.list_app_gestures_none));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_settings_profiles))) {
       result = menuManager.showMenu(SETTINGS_PROFILE, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_previous_settings_profile))) {
@@ -1183,6 +1245,13 @@ public class GestureController {
       result = pipeline.returnFeedback(eventId, Feedback.focus(LONG_CLICK_CURRENT));
     } else if (action.equals(service.getString(R.string.shortcut_value_touch_click_action))) {
       result = pipeline.returnFeedback(eventId, Feedback.focus(TOUCH_CLICK_CURRENT));
+    } else if (action.equals(service.getString(R.string.shortcut_value_zoom_in))
+        || action.equals(service.getString(R.string.shortcut_value_zoom_out))) {
+      result =
+          Zoom.zoom(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              action.equals(service.getString(R.string.shortcut_value_zoom_in)));
     } else if (ButtonCommands.kindOf(service, action) != null) {
       ButtonCommands.Kind kind = ButtonCommands.kindOf(service, action);
       AccessibilityNodeInfoCompat button =
@@ -1232,6 +1301,14 @@ public class GestureController {
         result = pipeline.returnFeedback(eventId, Feedback.dimScreen(BRIGHTEN));
       } else {
         result = pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
+      }
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_keep_screen_on))) {
+      Boolean held = KeepScreenOn.toggleHeld();
+      result = held != null;
+      if (held != null) {
+        speak(
+            service.getString(
+                held ? R.string.keep_screen_on_now_on : R.string.keep_screen_on_now_off));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_focus_indicator))) {
       boolean shown =
@@ -1405,6 +1482,12 @@ public class GestureController {
           TextFieldContents.field(
               accessibilityFocusMonitor.getInputFocus(),
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
+      if (field == null) {
+        field =
+            EditCommandField.find(
+                /* inputFocus= */ null,
+                () -> AccessibilityServiceCompatUtils.getRootInActiveWindow(service));
+      }
       if (field == null) {
         speak(service.getString(R.string.not_editable));
       } else {
@@ -1644,7 +1727,14 @@ public class GestureController {
       result =
           callerAnnouncer != null
               && pipeline.returnFeedback(
-                  eventId, Feedback.requestedSpeech(callerAnnouncer.sayCallerText()));
+                  eventId,
+                  Feedback.speech(
+                      callerAnnouncer.sayCallerText(),
+                      SpeakOptions.create()
+                          .setFlags(
+                              FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
+                                  | FeedbackItem.FLAG_COMMAND_FEEDBACK
+                                  | FeedbackItem.FLAG_CALLER_FEEDBACK)));
     } else if (action.equals(service.getString(R.string.shortcut_value_announce_status))) {
       result =
           pipeline.returnFeedback(eventId, Feedback.requestedSpeech(statusReader.describe()));
@@ -1745,6 +1835,8 @@ public class GestureController {
           eventId, ReadingControlCommands.settingOf(action), ReadingControlCommands.isNext(action));
     } else if (LiveRecognition.isCommand(action)) {
       result = LiveRecognition.runCommand(service, action);
+    } else if (PlaceMarkerCommands.isCommand(action)) {
+      result = selectorController.runPlaceMarkerCommand(eventId, action);
     } else if (action.equals(service.getString(R.string.shortcut_value_text_entities))) {
       result = menuManager.showMenu(TEXT_ENTITIES, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_auto_translation))) {
@@ -1768,6 +1860,12 @@ public class GestureController {
               on
                   ? R.string.identify_languages_from_words_now_on
                   : R.string.identify_languages_from_words_now_off));
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_speech_dictionary))) {
+      boolean on =
+          SpeechDictionary.toggle(service, SharedPreferencesUtils.getSharedPreferences(service));
+      speak(
+          service.getString(
+              on ? R.string.speech_dictionary_now_on : R.string.speech_dictionary_now_off));
     } else if (SandflyAi.getFeatures() != null
         && action.equals(service.getString(R.string.shortcut_value_ai_agent))) {
       SandflyAi.getFeatures().startAgent(service);
@@ -1830,6 +1928,7 @@ public class GestureController {
     // Quick Tasks take a few gestures for the three seconds after the Quick Tasks command.
     String quickTask = QuickTasks.action(gestureShortcutMapping.getGestureKey(gestureId));
     if (quickTask != null) {
+      stopSpeechForGesture(quickTask, eventId);
       performGestureAction(quickTask, eventId, gestureId);
       return;
     }
@@ -1855,9 +1954,7 @@ public class GestureController {
         gestureId,
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
-    if (swipeUpForScrollUp(action)) {
-      return;
-    }
+    stopSpeechForGesture(action, eventId);
     GestureSpeechTiming.onGesture(action);
     if (TutorialHooks.onGesture(gestureId, action)) {
       return;
@@ -1877,29 +1974,123 @@ public class GestureController {
   }
 
   /**
-   * While SandFly takes two-finger swipes, the lock screen and the launcher never see one, so the
-   * gesture for Scroll up, Two-finger swipe up by default, sends SandFly's own swipe up there
-   * instead of scrolling: two fingers on the lock screen to unlock it or show the PIN, pattern or
-   * password, one finger on the launcher to open its apps list. A gesture with another command,
-   * Two-finger swipe up included, runs that command. Returns whether the swipe was sent.
+   * The direction of the swipe the scroll command [action], run by the gesture [gestureId], sends to
+   * the lock screen or the home screen: see {@link ScrollSwipeDirection#forCommand}. {@link
+   * ScrollSwipeDirection#NONE} for other commands.
    */
-  private boolean swipeUpForScrollUp(@Nullable String action) {
-    if (action == null
-        || !action.equals(service.getString(R.string.shortcut_value_scroll_up))
-        || !GestureLayout.handlesTwoFingerSwipes(
-            SharedPreferencesUtils.getSharedPreferences(service))) {
+  private int homeScreenSwipeDirection(@Nullable String action, int gestureId) {
+    if (action == null) {
+      return ScrollSwipeDirection.NONE;
+    }
+    int named;
+    if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
+      named = ScrollSwipeDirection.UP;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_down))) {
+      named = ScrollSwipeDirection.DOWN;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_left))) {
+      named = ScrollSwipeDirection.LEFT;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_right))) {
+      named = ScrollSwipeDirection.RIGHT;
+    } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))
+        || action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
+      named = ScrollSwipeDirection.NONE;
+    } else {
+      return ScrollSwipeDirection.NONE;
+    }
+    return ScrollSwipeDirection.forCommand(named, gestureId);
+  }
+
+  /**
+   * The lock screen and the launcher never see the gesture that runs a scroll command, so a gesture
+   * whose scroll goes up or down sends SandFly's own swipe there instead of scrolling, whatever its
+   * gesture: Scroll up, and Scroll forward or Scroll back on a swipe up, such as Two-finger swipe up
+   * or VoiceOver's Three-finger swipe up, send one finger up on the lock screen to unlock it or
+   * show the PIN, pattern or password, and on the launcher to open its apps list.
+   * Scroll down, and the two on a swipe down, send one finger down on the launcher, which opens the
+   * notification shade where the launcher does that. The launcher's lists, such as its apps list,
+   * and a lock screen list that can scroll up scroll as in other apps; see {@link
+   * SwipeUp#verticalScrollSwipe}. Runs only for the gesture being performed, after the tutorial and
+   * scripts had it, not for keys or other commands. Returns whether the swipe was sent.
+   */
+  private boolean swipeForVerticalScroll(String action) {
+    if (performingGestureId == NO_GESTURE) {
       return false;
     }
+    int direction = homeScreenSwipeDirection(action, performingGestureId);
+    if (direction != ScrollSwipeDirection.UP && direction != ScrollSwipeDirection.DOWN) {
+      return false;
+    }
+    boolean up = direction == ScrollSwipeDirection.UP;
+    int target = swipeUp.verticalScrollSwipe(up);
     boolean sent;
-    if (swipeUp.isLockScreenShown()) {
-      sent = swipeUp.swipeUp(/* fingers= */ 2);
+    if (target == SwipeUp.LOCK_SCREEN) {
+      sent = swipeUp.swipeUp();
+    } else if (target == SwipeUp.HOME_SCREEN) {
+      sent = up ? swipeUp.swipeUp() : swipeUp.swipeDown();
     } else {
-      sent = swipeUp.isHomeScreenShown() && swipeUp.swipeUp(/* fingers= */ 1);
+      sent = false;
     }
     if (sent) {
-      LogUtils.i(LOG_TAG, "Scroll up sent a swipe up to the lock screen or the launcher");
+      LogUtils.i(
+          LOG_TAG,
+          "%s sent a swipe %s to the lock screen or the launcher",
+          action,
+          up ? "up" : "down");
+    } else {
+      logNoHomeScreenSwipe(action);
     }
     return sent;
+  }
+
+  /**
+   * Scroll forward or Scroll back that scrolled nothing, run by a swipe left or right, sends a
+   * swipe across the home screen in the direction of that swipe; see {@link
+   * #swipeSidewaysOnHomeScreen}.
+   */
+  private boolean swipeSidewaysForPageScroll(String action) {
+    int direction = homeScreenSwipeDirection(action, performingGestureId);
+    return (direction == ScrollSwipeDirection.LEFT || direction == ScrollSwipeDirection.RIGHT)
+        && swipeSidewaysOnHomeScreen(action, direction == ScrollSwipeDirection.LEFT);
+  }
+
+  /**
+   * Scroll left or Scroll right on the home screen that scrolled nothing, as Scroll right does on
+   * the first page, sends a one-finger swipe across the screen, as a two-finger swipe passed to the
+   * launcher does, whatever gesture or key ran it: One UI Home shows Samsung Free or Google
+   * Discover to the left of the first page. Returns whether the swipe was sent.
+   */
+  private boolean swipeSidewaysOnHomeScreen(String action, boolean left) {
+    if (!swipeUp.isHomeScreenShown()) {
+      logNoHomeScreenSwipe(action);
+      return false;
+    }
+    DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+    Rect screen = new Rect(0, 0, metrics.widthPixels, metrics.heightPixels);
+    float[] line = SidewaysSwipe.swipeLine(screen, screen, left);
+    boolean sent = line != null && SidewaysSwipe.send(service, line);
+    if (sent) {
+      LogUtils.i(LOG_TAG, "%s sent a swipe %s to the launcher", action, left ? "left" : "right");
+    } else {
+      logNoHomeScreenSwipe(action);
+    }
+    return sent;
+  }
+
+  /** Logs why [action] sent no swipe to the lock screen or the launcher. */
+  private void logNoHomeScreenSwipe(String action) {
+    if (!LogUtils.shouldLog(Log.DEBUG)) {
+      return;
+    }
+    LogUtils.d(
+        LOG_TAG,
+        "%s sent no swipe: lock screen %b, active window of %s, app in front %s, home apps %s,"
+            + " touches can be sent %b",
+        action,
+        swipeUp.isLockScreenShown(),
+        swipeUp.activeWindowPackage(),
+        AppGestures.appShown(),
+        HomeScreenPages.launcherPackages(service),
+        SyntheticTouches.isAvailable());
   }
 
   /** Opens the Add label or Edit label dialog for the focused item. */
@@ -1918,6 +2109,25 @@ public class GestureController {
         ? LabelDialogManager.addLabel(
             service, node.getViewIdResourceName(), /* needToRestoreFocus= */ true, pipeline)
         : LabelDialogManager.editLabel(service, labelId, /* needToRestoreFocus= */ true, pipeline);
+  }
+
+  /**
+   * Stops speech, playing or queued, before the command {@code action} of a recognised gesture
+   * runs, with Stop speech when touching the screen off. With the setting on, the start of the
+   * touch has already stopped it. With it off, nothing else stops window names, notifications,
+   * announcements and other speech that new speech can't interrupt, and the gesture's speech
+   * would wait for them. Commands that adjust speech, such as volume or speech rate, leave it
+   * playing; see {@link SpeechAdjustingCommands}.
+   */
+  private void stopSpeechForGesture(@Nullable String action, EventId eventId) {
+    if (FocusFeedbackMapper.touchStopsSpeech()
+        || TextUtils.isEmpty(action)
+        || !actorState.getSpeechState().isSpeakingOrQueued()
+        || action.equals(service.getString(R.string.shortcut_value_unassigned))
+        || SpeechAdjustingCommands.keepsSpeech(service, action)) {
+      return;
+    }
+    pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
   }
 
   /** Performs [action] of the gesture [gestureId], noting the gesture. */
@@ -2214,11 +2424,12 @@ public class GestureController {
 
   /**
    * Returns the focused text field, or the text field that the keyboard in focus types into, or
-   * says that there is none and returns null.
+   * else the text field with input focus or the first one on screen, or says that there is none
+   * and returns null.
    */
   private @Nullable AccessibilityNodeInfoCompat getEditTextFocus() {
     @Nullable AccessibilityNodeInfoCompat node =
-        accessibilityFocusMonitor.getNodeForEditingActions(
+        accessibilityFocusMonitor.getTextFieldForEditingCommands(
             accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true));
     if (node != null) {
       return node;

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">איפוס כל הגדרות ההשהיה</string>
   <string name="title_pref_single_tap">הפעלה בלחיצה אחת</string>
   <string name="summary_pref_single_tap">כדי להפעיל את הפריט שבמיקוד לוחצים פעם אחת. ניווט מהיר יותר מלחיצה כפולה.</string>
+  <string name="summary_pref_single_tap_command">לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה</string>
+  <string name="title_pref_single_tap_distance">מרחק לחיצה אחת</string>
+  <string name="value_single_tap_distance_on_item">על הפריט</string>
+  <string name="value_single_tap_distance_5mm">0.5 ס״מ</string>
+  <string name="value_single_tap_distance_10mm">1 ס״מ</string>
+  <string name="value_single_tap_distance_15mm">1.5 ס״מ</string>
+  <string name="value_single_tap_distance_20mm">2 ס״מ</string>
+  <string name="title_pref_single_tap_within_tap_time">לחיצה אחת רק בתוך הזמן בין הקשות</string>
+  <string name="message_focus_delay_single_tap">כשנבחר %1$s, ההגדרה \"הפעלה בלחיצה אחת\" מופעלת: לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה, ולחיצה כפולה לא עושה דבר.</string>
   <string name="pref_verbosity_title">דרגת מלל</string>
   <string name="pref_punctuation_title">הקראת סימני הפיסוק והסמלים</string>
   <string name="title_pref_category_manage_focus_indicator">מחוון מיקוד</string>
@@ -1677,6 +1686,10 @@
     <string name="title_pref_low_latency_audio">אודיו עם אחזור נמוך</string>
     <string name="summary_pref_low_latency_audio">מפעיל את הצלילים והדיבור של SandFly דרך נתיב האודיו המהיר ביותר בטלפון, כך שהם נשמעים מוקדם יותר. כדאי לכבות את האפשרות אם הדיבור או הצלילים נקטעים או נשמעים לא תקין.</string>
     <string name="value_focus_delay_150ms_default">0.15 שניות (ברירת מחדל)</string>
+    <string name="value_focus_delay_10ms_no_delay">‫ללא השהיה (0.01 שניות)</string>
+    <string name="value_focus_delay_25ms">‫0.025 שניות</string>
+    <string name="value_focus_delay_50ms">‫0.05 שניות</string>
+    <string name="value_focus_delay_100ms_default">0.1 שניות (ברירת מחדל)</string>
     <string name="value_focus_delay_300ms">0.3 שניות</string>
     <string name="title_pref_lift_to_activate">הפעלה בהרמת האצבע</string>
     <string name="summary_support_change_lift_to_activate">שינוי המקום שבו הרמת האצבע מפעילה פריט</string>
@@ -2265,6 +2278,7 @@
     <string name="two_finger_angle_gestures_title">שתי אצבעות בזווית</string>
     <string name="value_keyboard_phone_keymap">מפת מקשים לטלפון עם מקלדת</string>
     <string name="value_keyboard_phone_single_key_keymap">מפת מקשים בודדים לטלפון עם מקלדת</string>
+    <string name="value_keyboard_phone_one_handed_keymap">מפת מקשים ליד אחת לטלפון עם מקלדת</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">פתיחת ההגדרות של מקשי הקיצור</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt ימני</string>
@@ -2359,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">העתקה רציפה</string>
     <string name="continuous_copy_save">שמירה</string>
+    <string name="continuous_copy_select_more">סימון עוד</string>
     <string name="continuous_copy_no_focus">אין פריט במיקוד</string>
     <string name="clipboard_history_select">בחירה</string>
     <string name="title_repeat_last_spoken_phrase_slower">חזרה איטית יותר על המשפט האחרון שהוקרא</string>
@@ -3027,4 +3042,35 @@
     <string name="title_pref_speech_equalizer_output_separate">אפקטים נפרדים לפלט הזה</string>
     <string name="document_edge_edit_no_cursor">אין סמן בשדה הזה</string>
     <string name="keycombo_record_dialog_keys">‏הקלטת Enter, ‏Backspace ו-Esc</string>
+  <string name="confirm_delete">מחיקה</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">למחוק <xliff:g id="count" example="1">%d</xliff:g> פריט?</item>
+        <item quantity="two">למחוק את כל <xliff:g id="count" example="12">%d</xliff:g> הפריטים?</item>
+        <item quantity="other">למחוק את כל <xliff:g id="count" example="12">%d</xliff:g> הפריטים?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">למחוק <xliff:g id="count" example="1">%d</xliff:g> פריט?</item>
+        <item quantity="two">למחוק <xliff:g id="count" example="3">%d</xliff:g> פריטים?</item>
+        <item quantity="other">למחוק <xliff:g id="count" example="3">%d</xliff:g> פריטים?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">הפריט הזה</string>
+  <string name="continuous_copy_check_item_and_below">הפריט הזה וכל הפריטים שמתחתיו</string>
+  <string name="continuous_copy_check_same_type">כל הפריטים מהסוג הזה</string>
+  <string name="continuous_copy_check_scope">תיבת הסימון משנה</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">שמירה, תו <xliff:g id="count" example="1">%1$s</xliff:g></item>
+        <item quantity="two">שמירה, <xliff:g id="count" example="1,234">%1$s</xliff:g> תווים</item>
+        <item quantity="other">שמירה, <xliff:g id="count" example="1,234">%1$s</xliff:g> תווים</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> מתוך <xliff:g id="total" example="17">%2$d</xliff:g> נבחרו</string>
+  <string name="continuous_copy_started">מתבצעת העתקה. כדי לעצור, יש לגעת במסך.</string>
+  <string name="continuous_copy_stopped_selected">ההעתקה נעצרה, <xliff:g id="selected" example="15">%1$d</xliff:g> מתוך <xliff:g id="total" example="17">%2$d</xliff:g> נבחרו</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">למחוק את כל המילים שנלמדו?</string>
+  <string name="shortcut_toggle_speech_dictionary">הפעלה או השבתה של מילון הדיבור</string>
+  <string name="speech_dictionary_now_off">מילון הדיבור מושבת</string>
+  <string name="speech_dictionary_now_on">מילון הדיבור מופעל</string>
+  <string name="title_pref_selector_per_app">זכירת כפתור ההקראה בכל אפליקציה</string>
+  <string name="title_pref_speech_dictionary_on">שימוש במילון הדיבור</string>
+  <string name="shortcut_zoom_in">הגדלת התצוגה</string>
+  <string name="shortcut_zoom_out">הקטנת התצוגה</string>
 </resources>

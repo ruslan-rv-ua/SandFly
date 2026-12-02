@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">සියලු ප්‍රමාද සැකසීම් යළි සකසන්න</string>
   <string name="title_pref_single_tap">සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න</string>
   <string name="summary_pref_single_tap">සක්‍රිය කිරීමට නාභිගත අයිතමයක් මත එක් වරක් තට්ටු කරන්න. දෙවරක් තට්ටු කිරීමට වඩා වේගවත් සංචාලනය.</string>
+  <string name="summary_pref_single_tap_command">නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි</string>
+  <string name="title_pref_single_tap_distance">එක් වරක් තට්ටු කිරීමේ දුර</string>
+  <string name="value_single_tap_distance_on_item">අයිතමය මත</string>
+  <string name="value_single_tap_distance_5mm">සෙ.මී. 0.5</string>
+  <string name="value_single_tap_distance_10mm">සෙ.මී. 1</string>
+  <string name="value_single_tap_distance_15mm">සෙ.මී. 1.5</string>
+  <string name="value_single_tap_distance_20mm">සෙ.මී. 2</string>
+  <string name="title_pref_single_tap_within_tap_time">තට්ටු කිරීම් අතර කාලය තුළ පමණක් එක් වරක් තට්ටු කිරීම</string>
+  <string name="message_focus_delay_single_tap">%1$s සමඟ “සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න” ක්‍රියාත්මක වේ: නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි, සහ දෙවරක් තට්ටු කිරීම කිසිවක් නොකරයි.</string>
   <string name="pref_verbosity_title">වාචිකතාව</string>
   <string name="pref_punctuation_title">විරාම ලකුණු සහ සංකේත කියන්න</string>
   <string name="title_pref_category_manage_focus_indicator">නාභිගත දර්ශකය</string>
@@ -1563,7 +1572,7 @@
     <string name="dialog_message_screen_overview_promotion">තිරය විස්තර කිරීම සඳහා එහි තිර රුවක් Google හි Gemini API වෙත යවනු ලබන අතර, එයට තත්පර කිහිපයක් ගත වේ. උපාංගයේ AI ක්‍රියාත්මක විට, ඒ වෙනුවට එය මෙම දුරකථනයේම විස්තර කරන අතර එය නොයවයි.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, තම නිෂ්පාදන වැඩිදියුණු කිරීමට එය භාවිත කිරීමට සහ මිනිසුන් ලවා එය සමාලෝචනය කරවීමට හැකිය. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරයි. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> අදාළ වේ.</string>
     <string name="shortcut_title_open_app">යෙදුම විවෘත කරන්න</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> විවෘත කරන්න</string>
-    <string name="shortcut_scroll_to_top">ඉහළට අනුචලනය කරන්න</string>
+    <string name="shortcut_scroll_to_top">ඉහළටම අනුචලනය කරන්න</string>
     <string name="shortcut_write_reading_control">කියවීම් පාලනයක අකුර ලියන්න</string>
     <string name="title_pref_reading_control_letters">අතින් ලියන ලද හෝඩියේ අකුරු</string>
     <string name="reading_control_letter_none">කිසිවක් නැත</string>
@@ -1611,7 +1620,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="count" example="5">%3$d</xliff:g> න් <xliff:g id="index" example="2">%2$d</xliff:g></string>
     <string name="handwriting_empty">හිස් පෙළ</string>
     <string name="handwriting_not_available">මෙම උපාංගයේ අත් අකුරු හඳුනාගැනීම ලබා ගත නොහැක</string>
-    <string name="shortcut_scroll_to_bottom">පහළට අනුචලනය කරන්න</string>
+    <string name="shortcut_scroll_to_bottom">පහළටම අනුචලනය කරන්න</string>
     <string name="shortcut_refresh">නැවුම් කරන්න</string>
     <string name="shortcut_system_notifications">පද්ධති දැනුම්දීම් පැනලය</string>
     <string name="shortcut_system_quick_settings">පද්ධති ඉක්මන් සැකසුම්</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">අඩු ප්‍රමාද ශ්‍රව්‍ය</string>
     <string name="summary_pref_low_latency_audio">SandFly හි ශබ්ද සහ කථනය දුරකථනයේ වේගවත්ම ශ්‍රව්‍ය මාර්ගය හරහා වාදනය කරයි, එවිට ඔබට ඒවා ඉක්මනින් ඇසේ. කථනය හෝ ශබ්ද කැඩෙන්නේ නම් හෝ වැරදි ලෙස ඇසෙන්නේ නම් එය ක්‍රියාවිරහිත කරන්න.</string>
     <string name="value_focus_delay_150ms_default">තත්පර 0.15 (පෙරනිමිය)</string>
+    <string name="value_focus_delay_10ms_no_delay">ප්‍රමාදයක් නැත (තත්පර 0.01)</string>
+    <string name="value_focus_delay_25ms">තත්පර 0.025</string>
+    <string name="value_focus_delay_50ms">තත්පර 0.05</string>
+    <string name="value_focus_delay_100ms_default">තත්පර 0.1 (පෙරනිමිය)</string>
     <string name="value_focus_delay_300ms">තත්පර 0.3</string>
     <string name="title_pref_lift_to_activate">සක්‍රිය කිරීමට ඔසවන්න</string>
     <string name="summary_support_change_lift_to_activate">ඇඟිල්ල එසවීමෙන් අයිතමයක් සක්‍රිය වන ස්ථානය වෙනස් කරන්න</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">ඇඟිලි 2ක් ඇදට</string>
     <string name="value_keyboard_phone_keymap">යතුරු පුවරු දුරකථන යතුරු සිතියම</string>
     <string name="value_keyboard_phone_single_key_keymap">යතුරු පුවරු දුරකථන තනි-යතුරු සිතියම</string>
+    <string name="value_keyboard_phone_one_handed_keymap">යතුරු පුවරු දුරකථන එක් අත යතුරු සිතියම</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">යතුරු පුවරු කෙටිමං සැකසීම් විවෘත කරන්න</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">දකුණු Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">අඛණ්ඩ පිටපත් කිරීම</string>
     <string name="continuous_copy_save">සුරකින්න</string>
+    <string name="continuous_copy_select_more">තවත් තෝරන්න</string>
     <string name="continuous_copy_no_focus">කිසිදු අයිතමයක් නාභිගත කර නැත</string>
     <string name="clipboard_history_select">තෝරන්න</string>
     <string name="title_repeat_last_spoken_phrase_slower">අවසන් වරට කථනය කළ වැකිකඩ සෙමින් නැවත කියන්න</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">මෙම ප්‍රතිදානය සඳහා වෙනම ප්‍රයෝග</string>
     <string name="document_edge_edit_no_cursor">මෙම ක්ෂේත්‍රයේ කර්සරයක් නැත</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace සහ Esc පටිගත කරන්න</string>
+  <string name="confirm_delete">මකන්න</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">අයිතම <xliff:g id="count" example="1">%d</xliff:g>ක් මකන්නද?</item>
+        <item quantity="other">සියලු අයිතම <xliff:g id="count" example="12">%d</xliff:g> මකන්නද?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">අයිතම <xliff:g id="count" example="1">%d</xliff:g>ක් මකන්නද?</item>
+        <item quantity="other">අයිතම <xliff:g id="count" example="3">%d</xliff:g>ක් මකන්නද?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">මෙම අයිතමය</string>
+  <string name="continuous_copy_check_item_and_below">මෙම අයිතමය සහ පහළ ඇති සියල්ල</string>
+  <string name="continuous_copy_check_same_type">මෙම වර්ගයේ සියලු අයිතම</string>
+  <string name="continuous_copy_check_scope">තේරීම් කොටුව වෙනස් කරන්නේ</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">සුරකින්න, අනුලකුණු <xliff:g id="count" example="1">%1$s</xliff:g></item>
+        <item quantity="other">සුරකින්න, අනුලකුණු <xliff:g id="count" example="1,234">%1$s</xliff:g></item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g>න් <xliff:g id="selected" example="15">%1$d</xliff:g>ක් තෝරා ඇත</string>
+  <string name="continuous_copy_started">පිටපත් කරමින්. නැවැත්වීමට තිරය ස්පර්ශ කරන්න.</string>
+  <string name="continuous_copy_stopped_selected">පිටපත් කිරීම නැවැත්විණි, <xliff:g id="total" example="17">%2$d</xliff:g>න් <xliff:g id="selected" example="15">%1$d</xliff:g>ක් තෝරා ඇත</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ඉගෙන ගත් සියලු වචන මකන්නද?</string>
+  <string name="shortcut_toggle_speech_dictionary">කථන ශබ්දකෝෂය ක්‍රියාත්මක හෝ අක්‍රිය කරන්න</string>
+  <string name="speech_dictionary_now_off">කථන ශබ්දකෝෂය අක්‍රියයි</string>
+  <string name="speech_dictionary_now_on">කථන ශබ්දකෝෂය ක්‍රියාත්මකයි</string>
+  <string name="title_pref_selector_per_app">එක් එක් යෙදුමේ කියවීම් පාලනය මතක තබා ගන්න</string>
+  <string name="title_pref_speech_dictionary_on">කථන ශබ්දකෝෂය භාවිත කරන්න</string>
+  <string name="shortcut_zoom_in">විශාලනය කරන්න</string>
+  <string name="shortcut_zoom_out">කුඩා කරන්න</string>
 </resources>

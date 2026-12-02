@@ -112,6 +112,8 @@ Speech that is off or muted, the speech filter and script rewrites, the pronunci
 
 **Read command feedback over SandFly's speech** is available while a voice profile is chosen. With it off, the feedback waits in SandFly's speech queue. With it on, it is said at once, over what SandFly is saying. It's off by default.
 
+**Queue command feedback** sets what happens when you give a command while the answer to a command is still being said, such as the time and date, and then the battery level. On, the default, the new answer waits for the one before it. Off, it replaces the one before it, so you hear the latest answer at once. Only the answer of a command is replaced: the speech and the notifications around it go on. It applies in SandFly's voice and in a voice profile, also with **Read command feedback over SandFly's speech** on, where the new answer stops the one before it in the profile and SandFly's speech isn't cut off. This includes a new answer said in SandFly's voice, as while the profile reads a notification. Notifications have their own setting, **Notifications** > **When another notification is read**.
+
 If the engine of the voice profile doesn't start within 2 seconds, SandFly's own voice says the text. With **Read command feedback over SandFly's speech** on, the text is dropped instead.
 
 ### Popups voice {#speech-popups}
@@ -122,7 +124,7 @@ It works as **Voice for command feedback and text editing** does: speech that is
 
 **Read popups over SandFly's speech** is available while a voice profile is chosen. With it off, the popup waits in SandFly's speech queue, after what SandFly is saying and what is queued before it, and what comes after it waits for the popup to end. With it on, the popup still waits for its turn in the queue, but its voice says it over what comes after it, which doesn't wait for it. It's off by default.
 
-**Queue popups** sets what happens when a popup comes while another is being said. On, the default, the new popup waits for the one before it. Off, it replaces the one before it, also with **Read popups over SandFly's speech** on, where the voice stops saying the old one. Only popups are replaced.
+**Queue popups** sets what happens when a popup comes while another is being said. On, the default, the new popup waits for the one before it. Off, it replaces the one before it. With **Read popups over SandFly's speech** on, the voice stops saying the old one, also when SandFly's voice says the new popup. Only popups are replaced.
 
 ### Voice effects {#voice-effects}
 
@@ -141,7 +143,7 @@ The **Voice effects** screen has:
 
 When a band boosts or an effect is on, a limiter keeps speech from clipping.
 
-**Phone speaker** includes the earpiece. **Wired headphones** includes USB headphones and headsets. **Bluetooth** includes Bluetooth speakers and hearing aids. A Bluetooth device is told apart by its name, so two devices with the same name share their effects, and renaming a device starts it without its own. A device is listed while it is connected, and stays listed once **Separate effects for this output** has been turned on for it. Effects are kept for up to 50 devices per voice. Other outputs, such as HDMI and casting, use the effects of **All outputs**. SandFly checks the output when an output is connected or removed, and at most every 2 seconds when speech starts. After a change in Android's output switcher, the first speech can still have the effects of the previous output.
+**Phone speaker** includes the earpiece. **Wired headphones** includes USB headphones and headsets. **Bluetooth** includes Bluetooth speakers and hearing aids. A Bluetooth device is told apart by its name, so two devices with the same name share their effects, and renaming a device starts it without its own. A device is listed while it is connected, and stays listed once **Separate effects for this output** has been turned on for it. Effects are kept for up to 50 devices per voice; past that, the device whose effects were changed least recently is dropped, one without separate effects first. Other outputs, such as HDMI and casting, use the effects of **All outputs**. SandFly checks the output when an output is connected or removed, and at most every 2 seconds when speech starts. After a change in Android's output switcher, the first speech can still have the effects of the previous output.
 
 Voice effects apply to speech that SandFly plays through **Audio output** > **Low-latency audio**. With **Low-latency audio** off, they apply as an audio effect on Android 9 and later where the device supports it. Otherwise the **Voice effects** item reads "Needs Audio output > Low-latency audio". Engines that pass text on to other engines apply the effect only if they pass the audio session on as well. See [](#sound).
 
@@ -158,7 +160,9 @@ When an app marks text as another language, SandFly switches the voice to that l
 
 With a change turned off, SandFly reads the text in the voice in use, without pauses around it.
 
-With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. Text in a script that none of your languages is written in is read in the language whose letters it uses, such as Ukrainian for Cyrillic with є, ї or ґ, and otherwise in the language most often written in that script, such as Russian for Cyrillic. **Identify languages from words** uses on-device language identification from Google Play services, for pieces of text of at least 12 letters.
+SandFly finds the engine's voice for each language in the background, and keeps it for the next time SandFly starts, until the speech engine is updated. When the engine starts, SandFly finds the voices of the languages in **Voices by language**, the device's languages and the languages of the enabled keyboards, and checks the kept ones again. For another language, the voice is found the first time text in that language is read. Until the voice is found, which can take a few seconds, and for a language the engine has no voice for, the text is read in the voice in use.
+
+With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. Text in a script that none of your languages is written in is read in the language whose letters it uses, such as Ukrainian for Cyrillic with є, ї or ґ, and otherwise in the language most often written in that script, such as Russian for Cyrillic. **Identify languages from words** uses on-device language identification, for pieces of text of at least 12 letters.
 
 The **Switch language automatically** and **Identify languages from words** commands, in the **Speech** group of commands, turn these settings on or off.
 
@@ -190,7 +194,7 @@ The **Pronunciation** group has:
 - **Speak letters phonetically when typing**: for keyboard keys and letters you type or delete.
 - **Send long text a sentence at a time**: for speech engines that are slow to stop, such as Gryphon, so that a swipe stops long text at once. Many engines pause longer between sentences sent separately, so leave it off if your engine stops quickly. Off by default.
 - **Read line breaks as spaces**: reads text without the pauses at its line breaks. Off by default.
-- **Speech dictionary** and **Symbol dictionary**: see [](#speech-dictionary).
+- **Use speech dictionary**, **Speech dictionary** and **Symbol dictionary**: see [](#speech-dictionary).
 
 The two phonetic letter settings each have four choices:
 
@@ -214,6 +218,8 @@ To add an entry:
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
 
 **Import from file** and **Export to file** load and save the entries as a file. See [](#api-item-files).
+
+To speak text without the entries, such as to hear how the speech engine pronounces a word, turn off **Speech** > **Use speech dictionary**. The entries are kept. The **Turn speech dictionary on or off** command, in the **Speech** category, turns the setting on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while the speech dictionary is off.
 
 The braille dictionary, for braille displays, is in braille settings. See [](#braille).
 
@@ -245,7 +251,7 @@ On a physical keyboard, pressing Ctrl alone pauses speech. See [](#keyboards).
 
 The **Stopping speech** group sets what stops speech:
 
-- **Stop speech when touching the screen**: on by default.
+- **Stop speech when touching the screen**: on by default. When off, a gesture that runs a command stops speech, except commands that adjust speech or audio.
 - **Interrupt speech when typing**: when a character typed on a physical keyboard stops speech. **Always**, the default, **In edit fields**, or **On keyboard echo**, only when the keyboard echo speaks the character or the word it ends. Not on watches.
 - **Interrupt speech on Enter**: Enter on a physical keyboard stops speech. On by default. Not on watches.
 - **Cover proximity sensor to stop speech**: covering the proximity sensor stops speech. Off by default. Not shown on TVs or on devices without a proximity sensor.
@@ -257,6 +263,8 @@ While another app records from the microphone and during calls, SandFly still sp
 
 Without headphones, SandFly stops speaking when an app has recorded voice input, such as dictation or a voice assistant, for half a second.
 
+Without headphones, when an app starts recording while you hold a button down with a double tap and hold, such as the voice message button in WhatsApp, SandFly stops speaking and says nothing more until you touch the screen, make a gesture or press a key again, whatever the **Quiet while recording** setting. Lifting the finger from the button, which locks the recording in WhatsApp, doesn't count.
+
 The screen doesn't time out while SandFly speaks, and the screen timeout starts again when speech ends. On the lock screen, only speech of the focused item and image descriptions keep the screen on, and notification readouts never do. Turning the screen off, with the power key or when it times out, stops speech.
 
 ### Speech history {#speech-history}
@@ -264,7 +272,7 @@ The screen doesn't time out while SandFly speaks, and the screen timeout starts 
 The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts SandFly spoke, newest first.
 
 - Choose a text for **Copy**, and for **Show all** when the list shortens the text.
-- **Clear history**, at the end of the list, removes every text.
+- **Clear history**, at the end of the list, removes every text, after you confirm when there is more than one.
 
 The history is kept in memory only, is never saved or logged, and is cleared when SandFly turns off. It doesn't include speech while a password field has focus, or speech while the list is open. Each text is kept to 2,000 characters.
 

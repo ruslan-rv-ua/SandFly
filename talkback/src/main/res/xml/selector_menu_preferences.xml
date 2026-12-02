@@ -5,6 +5,10 @@
         android:defaultValue="@bool/pref_selector_auto_switch_default"
         android:key="@string/pref_selector_auto_switch_key"
         android:title="@string/title_pref_selector_auto_switch"/>
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_selector_per_app_default"
+        android:key="@string/pref_selector_per_app_key"
+        android:title="@string/title_pref_selector_per_app"/>
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:fragment="com.google.android.accessibility.talkback.selector.ReadingControlLettersFragment"
         android:key="pref_reading_control_letters_screen"
@@ -87,6 +91,12 @@
             android:key="@string/pref_selector_vertical_navigation_key"
             android:title="@string/title_selector_vertical_navigation"
             android:summary="@string/summary_selector_vertical_navigation"/>
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_selector_place_markers_default"
+            android:key="@string/pref_selector_place_markers_key"
+            android:title="@string/title_place_markers"
+            android:summary="@string/summary_selector_place_markers"/>
         <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_selector_scroll_seq_default"

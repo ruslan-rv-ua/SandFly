@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Nollaa kaikki viiveasetukset</string>
   <string name="title_pref_single_tap">Aktivoi yhdellä napautuksella</string>
   <string name="summary_pref_single_tap">Aktivoi napauttamalla valittua kohtaa kerran. Nopeampi siirtyminen kuin kaksoisnapauttamalla.</string>
+  <string name="summary_pref_single_tap_command">Napautus valittuun kohtaan tai sen lähelle suorittaa kaksoisnapautuksen komennon</string>
+  <string name="title_pref_single_tap_distance">Yksittäisen napautuksen etäisyys</string>
+  <string name="value_single_tap_distance_on_item">Kohdassa</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Yksittäinen napautus vain napautusten välisen ajan sisällä</string>
+  <string name="message_focus_delay_single_tap">Arvolla %1$s ”Aktivoi yhdellä napautuksella” otetaan käyttöön: napautus valittuun kohtaan tai sen lähelle suorittaa kaksoisnapautuksen komennon, eikä kaksoisnapautus tee mitään.</string>
   <string name="pref_verbosity_title">Puheen määrä</string>
   <string name="pref_punctuation_title">Sano välimerkit ja symbolit ääneen</string>
   <string name="title_pref_category_manage_focus_indicator">Valitun kohdan osoitin</string>
@@ -1496,6 +1505,10 @@
     <string name="title_pref_low_latency_audio">Pienen viiveen ääni</string>
     <string name="summary_pref_low_latency_audio">Toista SandFlyn äänet ja puhe puhelimen nopeimman äänireitin kautta, jolloin ne kuuluvat aiemmin. Poista tämä käytöstä, jos puhe tai äänet katkeilevat tai kuulostavat väärältä.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekuntia (oletus)</string>
+    <string name="value_focus_delay_10ms_no_delay">Ei viivettä (0,01 sekuntia)</string>
+    <string name="value_focus_delay_25ms">0,025 sekuntia</string>
+    <string name="value_focus_delay_50ms">0,05 sekuntia</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekuntia (oletus)</string>
     <string name="value_focus_delay_300ms">0,3 sekuntia</string>
     <string name="title_pref_lift_to_activate">Aktivoi nostamalla</string>
     <string name="summary_support_change_lift_to_activate">Muuta, missä sormen nostaminen aktivoi kohteen</string>
@@ -1660,7 +1673,7 @@
     <string name="quick_settings_added">%1$s lisätty</string>
     <string name="quick_settings_removed">%1$s poistettu</string>
     <string name="title_pref_vibration_strength">Tärinän voimakkuus</string>
-    <string name="shortcut_scroll_to_top">Vieritä ylös</string>
+    <string name="shortcut_scroll_to_top">Vieritä alkuun</string>
     <string name="shortcut_write_reading_control">Kirjoita lukuasetuksen kirjain</string>
     <string name="title_pref_reading_control_letters">Käsinkirjoitettavat kirjaimet</string>
     <string name="reading_control_letter_none">Ei mitään</string>
@@ -1708,7 +1721,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="index" example="2">%2$d</xliff:g> / <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">Tyhjä teksti</string>
     <string name="handwriting_not_available">Käsinkirjoituksen tunnistus ei ole käytettävissä tällä laitteella</string>
-    <string name="shortcut_scroll_to_bottom">Vieritä alas</string>
+    <string name="shortcut_scroll_to_bottom">Vieritä loppuun</string>
     <string name="shortcut_refresh">Päivitä</string>
     <string name="shortcut_system_quick_settings">Järjestelmän pika-asetukset</string>
     <string name="shortcut_lock_screen">Lukitse laitteen näyttö</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 sormen kulmaele</string>
     <string name="value_keyboard_phone_keymap">Näppäimistöpuhelimen näppäinkartta</string>
     <string name="value_keyboard_phone_single_key_keymap">Näppäimistöpuhelimen yksinäppäinkartta</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Näppäimistöpuhelimen yhden käden näppäinkartta</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Avaa pikanäppäinasetukset</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Oikea Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Jatkuva kopiointi</string>
     <string name="continuous_copy_save">Tallenna</string>
+    <string name="continuous_copy_select_more">Valitse lisää</string>
     <string name="continuous_copy_no_focus">Mikään kohde ei ole korostettuna</string>
     <string name="clipboard_history_select">Valitse</string>
     <string name="title_repeat_last_spoken_phrase_slower">Toista viimeksi sanottu lause hitaammin</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Erilliset tehosteet tälle ulostulolle</string>
     <string name="document_edge_edit_no_cursor">Tässä kentässä ei ole kohdistinta</string>
     <string name="keycombo_record_dialog_keys">Nauhoita Enter, Askelpalautin ja Esc</string>
+  <string name="confirm_delete">Poista</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Poistetaanko <xliff:g id="count" example="1">%d</xliff:g> kohde?</item>
+        <item quantity="other">Poistetaanko kaikki <xliff:g id="count" example="12">%d</xliff:g> kohdetta?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Poistetaanko <xliff:g id="count" example="1">%d</xliff:g> kohde?</item>
+        <item quantity="other">Poistetaanko <xliff:g id="count" example="3">%d</xliff:g> kohdetta?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Tämä kohde</string>
+  <string name="continuous_copy_check_item_and_below">Tämä kohde ja kaikki sen alapuolella</string>
+  <string name="continuous_copy_check_same_type">Kaikki tämäntyyppiset kohteet</string>
+  <string name="continuous_copy_check_scope">Valintaruutu muuttaa</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Tallenna, <xliff:g id="count" example="1">%1$s</xliff:g> merkki</item>
+        <item quantity="other">Tallenna, <xliff:g id="count" example="1,234">%1$s</xliff:g> merkkiä</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> valittu</string>
+  <string name="continuous_copy_started">Kopioidaan. Lopeta koskettamalla näyttöä.</string>
+  <string name="continuous_copy_stopped_selected">Kopiointi lopetettu, <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g> valittu</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Poistetaanko kaikki opitut sanat?</string>
+  <string name="shortcut_toggle_speech_dictionary">Laita puhesanakirja päälle tai pois päältä</string>
+  <string name="speech_dictionary_now_off">Puhesanakirja pois päältä</string>
+  <string name="speech_dictionary_now_on">Puhesanakirja päällä</string>
+  <string name="title_pref_selector_per_app">Muista lukuasetus kussakin sovelluksessa</string>
+  <string name="title_pref_speech_dictionary_on">Käytä puhesanakirjaa</string>
+  <string name="shortcut_zoom_in">Lähennä</string>
+  <string name="shortcut_zoom_out">Loitonna</string>
 </resources>

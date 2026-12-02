@@ -8,13 +8,16 @@ By default, touching an item focuses it and SandFly reads it, and a double-tap a
 
 #### Focus delay {#touch-focus-delay}
 
-**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from 0.15 to 2 seconds. The default is 0.15 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. Needs Android 13 or later.
+**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from **No delay** (0.01 seconds) to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe; with 0.05 seconds or less, a movement of 0.4 mm within the delay already counts. These short delays are never shorter than the time the touch screen takes to report that a swipe's finger has moved, which SandFly learns from the swipes it recognizes; on some phones that is about 0.05 seconds. Choosing a delay shorter than 0.1 seconds turns on **Single-tap to activate**, after a warning, as a double-tap's first tap would already focus the item under the finger. Needs Android 13 or later.
 
 **Focus delay** is also a reading control, off by default; see [](#commands).
 
 #### Single-tap to activate {#touch-single-tap}
 
-With **Touch** > **Single-tap to activate** on, a single tap on the focused item activates it, without a double-tap. It's off by default. It needs explore by touch, and isn't on TVs.
+With **Touch** > **Single-tap to activate** on, a single tap on or near the focused item runs the double-tap command, and a double-tap does nothing. A finger held still there for Android's long-press time runs the double-tap-and-hold command. A second tap within **Time between one-finger taps** of the first does nothing, so a double-tap from habit runs the command once. A tap elsewhere is spoken as the finger lifts, without waiting for a second tap. It's off by default. It needs explore by touch, and isn't on TVs.
+
+- **Single-tap distance**: how far from the focused item a tap still counts: **On the item**, 0.5 cm, 1 cm, 1.5 cm or 2 cm. The default is 0.5 cm. Around an item that covers more than half of the screen, only taps on the item count. A tap on another item within the distance, or on a control inside the focused item, focuses that item. Only an item you focused yourself counts, not one SandFly or the app focused, such as the first item of a new screen, and only while it still shows the same item.
+- **Single-tap only within the time between taps**: a tap counts only within **Time between one-finger taps** after the touch before it; a later tap focuses the item under the finger. It's off by default.
 
 #### Lift to activate {#touch-lift-to-activate}
 
@@ -51,7 +54,7 @@ For apps where activating an item does nothing, turn the app on under **Touch** 
 
 #### Speech while you touch the screen {#touch-speech}
 
-By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stop speech when touching the screen**. See [](#speech).
+By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**. With the setting off, a gesture that runs a command still stops speech, except commands that adjust speech or audio, such as volume, speech rate, pitch, pause or resume, and selecting or adjusting a reading control that changes speech or audio. See [](#speech).
 
 ### Lock touch {#touch-lock}
 
@@ -71,6 +74,10 @@ SandFly speaks nothing when touch locks automatically.
 **Touch** > **Touches while touch is locked** sets what a touch on the locked screen gives: **Nothing**, the default, **Sound** or **Vibration**.
 
 Scripts can also lock touch for up to 10 seconds; see [](#scripts).
+
+### Turn explore by touch off {#touch-explore-by-touch-off}
+
+The **Turn explore by touch on or off** command, in the **SandFly** category, turns explore by touch off without a confirmation dialog, and on again. While it is off, SandFly keeps speaking, touches go to the apps as with no screen reader on, and touch gestures do nothing. Keys, volume key commands, fingerprint gestures, back tap and shake still work, so assign the command to a volume key press or a keyboard shortcut to turn explore by touch on again; see [](#buttons). Explore by touch is on again when SandFly turns off and on. The **Explore by touch** setting in **Developer settings** doesn't change. The command isn't on watches or TVs.
 
 ### Direct touch {#touch-direct-touch}
 

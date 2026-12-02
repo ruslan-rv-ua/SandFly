@@ -77,6 +77,27 @@ public class SpellCheckerTest {
   }
 
   @Test
+  public void localChecker_answersInPlaceOfAndroid() {
+    Context context = RuntimeEnvironment.getApplication();
+    SpellChecker.setLocalChecker(
+        text ->
+            ImmutableList.of(
+                new SpellChecker.Misspelling(4, 11, new String[] {"receive", "relieve"})));
+    try {
+      CharSequence result = SpellChecker.getTextWithSuggestionSpans(context, "who recieve it");
+      SuggestionSpan[] spans =
+          ((Spanned) result).getSpans(0, result.length(), SuggestionSpan.class);
+      assertEquals(1, spans.length);
+      assertEquals(4, ((Spanned) result).getSpanStart(spans[0]));
+      assertEquals("receive", spans[0].getSuggestions()[0]);
+      assertTrue((spans[0].getFlags() & SuggestionSpan.FLAG_MISSPELLED) != 0);
+    } finally {
+      SpellChecker.setLocalChecker(null);
+    }
+  }
+
+
+  @Test
   public void noNewSessionIsTriedForAWhileAfterOneFails() {
     Context context = RuntimeEnvironment.getApplication();
     SpellChecker.resetSessionUnavailable();
@@ -106,5 +127,61 @@ public class SpellCheckerTest {
     assertEquals(Locale.forLanguageTag("ro-RO"), SpellChecker.localeOf(localeOnly));
     assertNull(SpellChecker.localeOf(noLanguage));
     assertNull(SpellChecker.localeOf(null));
+  }
+
+  private static int type(int attributes) {
+    return SpellChecker.getSuggestionType(new SuggestionsInfo(attributes, new String[] {"word"}));
+  }
+
+  /** Report #761: pasted text was said to have more misspelled words than it had. */
+  @Test
+  public void onlyWordsOutsideTheDictionaryThatLookWrongAreCounted() {
+    assertEquals(SuggestionSpan.FLAG_MISSPELLED, type(SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO));
+    assertEquals(
+        SuggestionSpan.FLAG_MISSPELLED,
+        type(
+            SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO
+                | SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS));
+    assertEquals(
+        SuggestionSpan.FLAG_GRAMMAR_ERROR,
+        type(SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_GRAMMAR_ERROR));
+
+    assertEquals(0, type(SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS));
+    assertEquals(
+        0,
+        type(
+            SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY
+                | SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS));
+    assertEquals(
+        0,
+        type(
+            SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY
+                | SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO));
+    assertEquals(0, type(SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY));
+    assertEquals(0, type(0));
+  }
+
+  @Test
+  public void wordsInTheDictionaryGetNoSpan() {
+    Context context = RuntimeEnvironment.getApplication();
+    String text = "one two wrd";
+    SuggestionsInfo inDictionary =
+        new SuggestionsInfo(
+            SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY
+                | SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS,
+            new String[] {"once"});
+    SentenceSuggestionsInfo info =
+        new SentenceSuggestionsInfo(
+            new SuggestionsInfo[] {inDictionary, inDictionary, typo()},
+            new int[] {0, 4, 8},
+            new int[] {3, 3, 3});
+
+    CharSequence result =
+        SpellChecker.wrapSuggestionSpansForAllMisspelledWords(
+            context, text, ImmutableList.of(info));
+
+    SuggestionSpan[] spans = spans(result);
+    assertEquals(1, spans.length);
+    assertEquals(8, ((Spanned) result).getSpanStart(spans[0]));
   }
 }

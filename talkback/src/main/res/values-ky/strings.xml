@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Бардык кечигүү параметрлерин баштапкы абалга келтирүү</string>
   <string name="title_pref_single_tap">Иштетүү үчүн бир жолу басуу</string>
   <string name="summary_pref_single_tap">Тандалган нерсени иштетүү үчүн бир жолу таптаңыз. Эки жолу таптоого караганда ылдамыраак чабыттоо</string>
+  <string name="summary_pref_single_tap_command">Тандалган нерсени же анын жанын таптоо эки жолу таптоо буйругун аткарат</string>
+  <string name="title_pref_single_tap_distance">Бир жолу таптоонун алыстыгы</string>
+  <string name="value_single_tap_distance_on_item">Нерсенин үстүндө</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Бир жолу таптоо басуу ортосундагы убакыт ичинде гана</string>
+  <string name="message_focus_delay_single_tap">%1$s тандалганда «Иштетүү үчүн бир жолу басуу» күйөт: тандалган нерсени же анын жанын таптоо эки жолу таптоо буйругун аткарат, ал эми эки жолу таптоо эч нерсе кылбайт.</string>
   <string name="pref_verbosity_title">Кепти дааналатуу</string>
   <string name="pref_punctuation_title">Тыныш белгилери менен символдор айтылат</string>
   <string name="title_pref_category_manage_focus_indicator">Фокус көрсөткүчү</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Кечигүүсү аз аудио</string>
     <string name="summary_pref_low_latency_audio">SandFly’дын үндөрүн жана кебин телефондун эң ылдам аудио жолу аркылуу ойнотот, ошондо аларды тезирээк угасыз. Кеп же үндөр үзүлүп же туура эмес угулса, өчүрүңүз.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунд (демейки)</string>
+    <string name="value_focus_delay_10ms_no_delay">Кечигүүсүз (0,01 секунд)</string>
+    <string name="value_focus_delay_25ms">0,025 секунд</string>
+    <string name="value_focus_delay_50ms">0,05 секунд</string>
+    <string name="value_focus_delay_100ms_default">0,1 секунд (демейки)</string>
     <string name="value_focus_delay_300ms">0,3 секунд</string>
     <string name="title_pref_lift_to_activate">Жандыруу үчүн көтөрүңүз</string>
     <string name="summary_support_change_lift_to_activate">Манжаны көтөргөндө элемент кайсы жерде иштей турганын өзгөртүү</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 манжа менен бурчтук жаңсоолор</string>
     <string name="value_keyboard_phone_keymap">Баскычтоптуу телефондун баскыч картасы</string>
     <string name="value_keyboard_phone_single_key_keymap">Баскычтоптуу телефондун бир баскычтуу картасы</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Баскычтоптуу телефондун бир кол картасы</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Ыкчам баскычтардын параметрлерин ачуу</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Оң Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Үзгүлтүксүз көчүрүү</string>
     <string name="continuous_copy_save">Сактоо</string>
+    <string name="continuous_copy_select_more">Дагы тандоо</string>
     <string name="continuous_copy_no_focus">Эч бир нерседе фокус жок</string>
     <string name="clipboard_history_select">Тандоо</string>
     <string name="title_repeat_last_spoken_phrase_slower">Акыркы айтылган сүйлөмдү жайыраак кайталоо</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Бул чыгаруу үчүн өзүнчө эффекттер</string>
     <string name="document_edge_edit_no_cursor">Бул талаада курсор жок</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace жана Esc баскычтарын жаздыруу</string>
+  <string name="confirm_delete">Өчүрүү</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> нерсени өчүрөсүзбү?</item>
+        <item quantity="other">Бардык <xliff:g id="count" example="12">%d</xliff:g> нерсени өчүрөсүзбү?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> нерсени өчүрөсүзбү?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> нерсени өчүрөсүзбү?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Бул нерсе</string>
+  <string name="continuous_copy_check_item_and_below">Бул нерсе жана андан төмөнкүлөрдүн баары</string>
+  <string name="continuous_copy_check_same_type">Ушул түрдөгү бардык нерселер</string>
+  <string name="continuous_copy_check_scope">Белгилеме кутуча өзгөртөт</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Сактоо, <xliff:g id="count" example="1">%1$s</xliff:g> белги</item>
+        <item quantity="other">Сактоо, <xliff:g id="count" example="1,234">%1$s</xliff:g> белги</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ичинен <xliff:g id="selected" example="15">%1$d</xliff:g> тандалды</string>
+  <string name="continuous_copy_started">Көчүрүлүүдө. Токтотуу үчүн экранды басыңыз.</string>
+  <string name="continuous_copy_stopped_selected">Көчүрүү токтотулду, <xliff:g id="total" example="17">%2$d</xliff:g> ичинен <xliff:g id="selected" example="15">%1$d</xliff:g> тандалды</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Үйрөнгөн сөздөрдүн баарын өчүрөсүзбү?</string>
+  <string name="shortcut_toggle_speech_dictionary">Сүйлөө сөздүгүн күйгүзүү же өчүрүү</string>
+  <string name="speech_dictionary_now_off">Сүйлөө сөздүгү өчүк</string>
+  <string name="speech_dictionary_now_on">Сүйлөө сөздүгү күйүк</string>
+  <string name="title_pref_selector_per_app">Ар бир колдонмодо окууну башкаруу элементин эстеп калуу</string>
+  <string name="title_pref_speech_dictionary_on">Сүйлөө сөздүгүн колдонуу</string>
+  <string name="shortcut_zoom_in">Чоңойтуу</string>
+  <string name="shortcut_zoom_out">Кичирейтүү</string>
 </resources>

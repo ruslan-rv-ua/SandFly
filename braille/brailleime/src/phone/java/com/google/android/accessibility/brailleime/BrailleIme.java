@@ -490,6 +490,9 @@ public class BrailleIme extends InputMethodService {
   @Override
   public void onStartInput(EditorInfo attribute, boolean restarting) {
     super.onStartInput(attribute, restarting);
+    if (brailleImeActor != null && !restarting) {
+      brailleImeActor.resetFieldSuggestion();
+    }
     // The same field again: its app recreated the window rather than the field being left.
     if (attribute != null
         && attribute.inputType != InputType.TYPE_NULL
@@ -568,6 +571,9 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onFinishInputView(boolean finishingInput) {
+    if (brailleImeGestureController != null) {
+      brailleImeGestureController.resetCell();
+    }
     super.onFinishInputView(finishingInput);
     // Of the teardown methods, this is the most reliable, so we use it to deactivate.
     BrailleImeLog.d(TAG, "onFinishInputView");
@@ -1443,6 +1449,23 @@ public class BrailleIme extends InputMethodService {
         public boolean commitText(CharSequence text) {
           return isInputViewShown() && insertText(text);
         }
+
+        @Override
+        public boolean announcesFieldSuggestions() {
+          return BrailleUserPreferences.readAnnounceFieldSuggestions(BrailleIme.this);
+        }
+
+        @Override
+        public void onFieldSuggestionsChanged(int count) {
+          if (!isInputViewShown() || brailleDisplayConnectedAndNotSuspended) {
+            return;
+          }
+          BrailleCommonTalkBackSpeaker.getInstance()
+              .speak(
+                  getResources()
+                      .getQuantityString(R.plurals.field_suggestions_announcement, count, count),
+                  TalkBackSpeaker.AnnounceType.ENQUEUE);
+        }
       };
 
   // We need this because in some situations BrailleImeForTalkBack is set to null. There is no
@@ -1924,6 +1947,9 @@ public class BrailleIme extends InputMethodService {
    * it, and turning through a position that cannot be said says nothing.
    */
   private void announcePortSideIfTurned(OrientationMonitor.Orientation orientation) {
+    if (BrailleUserPreferences.readLayoutMode(this).isSlate()) {
+      return;
+    }
     if (screenAwayAnnouncementPending && isPortSide(orientation)) {
       cancelScreenAwayAnnouncement();
       speakScreenAwayAnnouncement(getScreenAwayAnnouncement());
@@ -2325,6 +2351,16 @@ public class BrailleIme extends InputMethodService {
             }
             refreshEditBufferAndBrailleDisplay();
             useSubtypeOfTable();
+          } else if (key.equals(getString(R.string.pref_brailleime_layout_mode))) {
+            // A slate layout, or back from one.
+            if (keyboardView != null && keyboardView.isInputViewCreated()) {
+              keyboardView.refreshInputView();
+            }
+          } else if (key.startsWith(getString(R.string.pref_brailleime_orientation_lock))) {
+            // Set in the braille keyboard settings, or by Lock or unlock orientation.
+            if (keyboardView != null && keyboardView.isInputViewCreated()) {
+              keyboardView.updateOrientationLock();
+            }
           } else if (key.equals(getString(R.string.pref_brailleime_tablet_held_up_faces_away))) {
             tabletHeldUpFacesAway =
                 BrailleUserPreferences.readTabletHeldUpFacesAway(BrailleIme.this);
@@ -2575,7 +2611,8 @@ public class BrailleIme extends InputMethodService {
           } else if (brailleCharacter.equals(BrailleCharacter.DOT8)) {
             result = commitHoldingsAndPerformEnterKeyAction();
           } else {
-            result = !TextUtils.isEmpty(brailleImeActor.performTyping(brailleCharacter));
+            result =
+                !TextUtils.isEmpty(brailleImeActor.performTyping(brailleCharacter, () -> {}));
           }
           if (result) {
             showOnBrailleDisplay();

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">بازنشانی کردن همه تنظیمات تأخیر</string>
   <string name="title_pref_single_tap">فعال کردن با تک‌ضربه</string>
   <string name="summary_pref_single_tap">برای فعال کردن موارد، روی مورد متمرکزشده یک‌بار تک‌ضرب بزنید. این نوع پیمایش نسبت‌به دو تک‌ضرب زدن سریع‌تر است.</string>
+  <string name="summary_pref_single_tap_command">تک‌ضرب روی مورد متمرکزشده یا نزدیک آن، فرمان دو تک‌ضرب را اجرا می‌کند</string>
+  <string name="title_pref_single_tap_distance">فاصله تک‌ضرب</string>
+  <string name="value_single_tap_distance_on_item">روی مورد</string>
+  <string name="value_single_tap_distance_5mm">۰٫۵ سانتی‌متر</string>
+  <string name="value_single_tap_distance_10mm">۱ سانتی‌متر</string>
+  <string name="value_single_tap_distance_15mm">۱٫۵ سانتی‌متر</string>
+  <string name="value_single_tap_distance_20mm">۲ سانتی‌متر</string>
+  <string name="title_pref_single_tap_within_tap_time">تک‌ضرب فقط در زمان بین تک‌ضرب‌ها</string>
+  <string name="message_focus_delay_single_tap">با %1$s، «فعال کردن با تک‌ضربه» روشن می‌شود: تک‌ضرب روی مورد متمرکزشده یا نزدیک آن، فرمان دو تک‌ضرب را اجرا می‌کند و دو تک‌ضرب زدن کاری انجام نمی‌دهد.</string>
   <string name="pref_verbosity_title">سطح جزئیات</string>
   <string name="pref_punctuation_title">خواندن نشان‌ها و نشانه‌های سجاوندی</string>
   <string name="title_pref_category_manage_focus_indicator">نشانگر کانونی کردن</string>
@@ -1497,6 +1506,10 @@
     <string name="title_pref_low_latency_audio">صدای کم‌تأخیر</string>
     <string name="summary_pref_low_latency_audio">‏صداها و گفتار SandFly ازطریق سریع‌ترین مسیر صوتی تلفن پخش می‌شوند تا زودتر شنیده شوند. اگر گفتار یا صداها قطع‌ووصل شدند یا درست پخش نشدند، این را خاموش کنید.</string>
     <string name="value_focus_delay_150ms_default">۰٫۱۵ ثانیه (پیش‌فرض)</string>
+    <string name="value_focus_delay_10ms_no_delay">‫بدون تأخیر (۰٫۰۱ ثانیه)</string>
+    <string name="value_focus_delay_25ms">‫۰٫۰۲۵ ثانیه</string>
+    <string name="value_focus_delay_50ms">‫۰٫۰۵ ثانیه</string>
+    <string name="value_focus_delay_100ms_default">۰٫۱ ثانیه (پیش‌فرض)</string>
     <string name="value_focus_delay_300ms">۰٫۳ ثانیه</string>
     <string name="title_pref_lift_to_activate">فعال‌سازی با بلند کردن انگشت</string>
     <string name="summary_support_change_lift_to_activate">تغییر جایی که بلند کردن انگشت مورد را فعال می‌کند</string>
@@ -1661,7 +1674,7 @@
     <string name="quick_settings_added">%1$s اضافه شد</string>
     <string name="quick_settings_removed">%1$s حذف شد</string>
     <string name="title_pref_vibration_strength">قدرت ارتعاش</string>
-    <string name="shortcut_scroll_to_top">پیمایش به بالا</string>
+    <string name="shortcut_scroll_to_top">پیمایش به ابتدا</string>
     <string name="shortcut_write_reading_control">حرف مربوط به یکی از کنترل‌های خواندن را بنویسید</string>
     <string name="title_pref_reading_control_letters">حروف الفبای دست نویس</string>
     <string name="reading_control_letter_none">هیچ‌کدام</string>
@@ -1709,7 +1722,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>، <xliff:g id="index" example="2">%2$d</xliff:g> از <xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">متن خالی</string>
     <string name="handwriting_not_available">تشخیص دست خط در این دستگاه موجود نیست</string>
-    <string name="shortcut_scroll_to_bottom">پیمایش به پایین</string>
+    <string name="shortcut_scroll_to_bottom">پیمایش به انتها</string>
     <string name="shortcut_refresh">تازه کردن</string>
     <string name="shortcut_system_quick_settings">تنظیمات سریع سیستم</string>
     <string name="shortcut_lock_screen">صفحه دستگاه را قفل کنید</string>
@@ -2260,6 +2273,7 @@
     <string name="two_finger_angle_gestures_title">۲ انگشت زاویه‌دار</string>
     <string name="value_keyboard_phone_keymap">نقشه‌کلید تلفن صفحه‌کلیددار</string>
     <string name="value_keyboard_phone_single_key_keymap">نقشه‌کلید تک‌کلیدی تلفن صفحه‌کلیددار</string>
+    <string name="value_keyboard_phone_one_handed_keymap">نقشه‌کلید یک‌دستی تلفن صفحه‌کلیددار</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">باز کردن تنظیمات میان‌برهای صفحه‌کلید</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt راست</string>
@@ -2351,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">کپی پیوسته</string>
     <string name="continuous_copy_save">ذخیره</string>
+    <string name="continuous_copy_select_more">انتخاب موارد بیشتر</string>
     <string name="continuous_copy_no_focus">هیچ موردی کانونی نیست</string>
     <string name="clipboard_history_select">انتخاب</string>
     <string name="title_repeat_last_spoken_phrase_slower">تکرار کندتر آخرین عبارت گفته‌شده</string>
@@ -3016,4 +3031,32 @@
     <string name="title_pref_speech_equalizer_output_separate">جلوه‌های جداگانه برای این خروجی</string>
     <string name="document_edge_edit_no_cursor">این فیلد مکان‌نما ندارد</string>
     <string name="keycombo_record_dialog_keys">ضبط Enter، پس‌بر و Esc</string>
+  <string name="confirm_delete">حذف</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> مورد حذف شود؟</item>
+        <item quantity="other">همه <xliff:g id="count" example="12">%d</xliff:g> مورد حذف شوند؟</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> مورد حذف شود؟</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> مورد حذف شوند؟</item>
+    </plurals>
+  <string name="continuous_copy_check_item">این مورد</string>
+  <string name="continuous_copy_check_item_and_below">این مورد و همه موارد پایین آن</string>
+  <string name="continuous_copy_check_same_type">همه موارد این نوع</string>
+  <string name="continuous_copy_check_scope">آنچه چارگوش انتخاب تغییر می‌دهد</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ذخیره، <xliff:g id="count" example="1">%1$s</xliff:g> نویسه</item>
+        <item quantity="other">ذخیره، <xliff:g id="count" example="1,234">%1$s</xliff:g> نویسه</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> از <xliff:g id="total" example="17">%2$d</xliff:g> انتخاب شده</string>
+  <string name="continuous_copy_started">درحال کپی. برای توقف، صفحه را لمس کنید.</string>
+  <string name="continuous_copy_stopped_selected">کپی متوقف شد، <xliff:g id="selected" example="15">%1$d</xliff:g> از <xliff:g id="total" example="17">%2$d</xliff:g> انتخاب شده</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">همه واژه‌های یادگرفته‌شده حذف شوند؟</string>
+  <string name="shortcut_toggle_speech_dictionary">روشن یا خاموش کردن فرهنگ لغت گفتار</string>
+  <string name="speech_dictionary_now_off">فرهنگ لغت گفتار خاموش</string>
+  <string name="speech_dictionary_now_on">فرهنگ لغت گفتار روشن</string>
+  <string name="title_pref_selector_per_app">به‌خاطر سپردن کنترل خواندن در هر برنامه</string>
+  <string name="title_pref_speech_dictionary_on">استفاده از فرهنگ لغت گفتار</string>
+  <string name="shortcut_zoom_in">بزرگ‌نمایی</string>
+  <string name="shortcut_zoom_out">کوچک‌نمایی</string>
 </resources>

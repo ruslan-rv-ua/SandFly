@@ -345,7 +345,7 @@ In alle drie keymaps:
 - Sneltoetsen met Sym, Fn of Ctrl werken ook in tekstvelden.
 - SandFly-toets + L vergrendelt of ontgrendelt aanraking in de toetsenbordtelefoon-keymap en de BlackBerry-keymap, en Shift + Z in de enkeltoets-keymap voor toetsenbordtelefoons. Zie [](#touch).
 - SandFly-toets + V houdt een aanraking vast op het gefocuste item, zoals de knop voor spraakberichten in een berichten-app. Zie [](#keyboards-touch-hold).
-- SandFly-toets + Y spelt het wachtwoordveld dat wordt bewerkt. Zie [](#keyboards-passwords).
+- SandFly-toets + Y spelt het wachtwoordveld dat wordt bewerkt, en SandFly-toets + C zet de bewerkingsmodus aan of uit. Als Alt de SandFly-toets is, zijn dit SandFly-toets + Shift + spatie en SandFly-toets + Shift + Enter. Zie [](#keyboards-passwords) en [](#keyboards-editing-mode).
 
 Zie [](#appendix-keyboard-shortcuts) voor de volledige lijst met sneltoetsen.
 
@@ -370,6 +370,8 @@ Met Sym als SandFly-toets is de symboollaag van het toetsenbord niet beschikbaar
 - **Invoer bij ingedrukte toets**: wat een vastgehouden toets typt met het SandFly-toetsenbord.
 - **Tekens bij twee keer drukken**: wat een twee keer ingedrukte toets typt met het SandFly-toetsenbord. Zie [](#keyboards-double-press).
 - **Twee keer spatie typt een punt**: met het SandFly-toetsenbord typt spatie die twee keer na een woord wordt ingedrukt een punt en een spatie. Standaard uit.
+- **Braille input**, **Braille key presses** en **Braille keys**: met het SandFly-toetsenbord typen zes toetsen braillecellen. **Braille input** staat standaard uit. Zie [](#keyboards-braille-input).
+- **UEB contractions** en **Abbreviations**: met het SandFly-toetsenbord typt spatie of Enter na een afkorting de tekst waarvoor die staat, zoals today voor td. **UEB contractions** staat standaard uit. Zie [](#keyboards-abbreviations).
 - **Autocorrectie**, **Woordsuggesties**, **Suggestie uitspreken**, **Enter typt de uitgesproken suggestie**, **Taal van de woordenlijst** en **Geleerde woorden verwijderen**: correcties en suggesties voor het woord dat met het SandFly-toetsenbord wordt getypt. **Autocorrectie** en **Woordsuggesties** staan standaard uit. Zie [](#keyboards-word-suggestions).
 - **Wachtwoordtekens uitspreken**: met het SandFly-toetsenbord zegt SandFly in wachtwoordvelden elk getypt, verwijderd of gepasseerd teken in plaats van "opsommingsteken". Standaard uit. Zie [](#keyboards-passwords).
 - **Android-instellingen voor fysiek toetsenbord**: opent de instellingen voor het fysieke toetsenbord van Android, zoals de toetsenbordindeling.
@@ -382,6 +384,8 @@ Het SandFly-toetsenbord is een invoermethode voor fysieke toetsenborden. Het too
 - Vastgehouden toetsen die het Alt-teken van de toets typen, of de hoofdletter ervan.
 - Shift die voor een toets wordt ingedrukt en losgelaten, wat die toets met Shift typt, zoals op BlackBerry-toetsenborden. Shift opnieuw indrukken en loslaten voor de toets annuleert dit.
 - Twee keer indrukken dat andere tekens typt, zoals G G voor ğ, en een punt voor spatie die twee keer wordt ingedrukt.
+- Afkortingen, waaronder de contracties van Unified English Braille, zoals td voor today.
+- Braille-invoer met zes toetsen van het toetsenbord.
 - Emoji zoeken en een symbolenlijst.
 - Bewerkingsmodus, waarin losse toetsen de cursor bewegen en selecteren, kopiëren, knippen en plakken.
 - Autocorrectie en woordsuggesties.
@@ -418,6 +422,42 @@ Met **Twee keer spatie typt een punt** aan zet spatie die twee keer wordt ingedr
 
 Twee keer indrukken werkt niet in wachtwoordvelden.
 
+#### Braille-invoer {#keyboards-braille-input}
+
+Met **Typen** > **Fysiek toetsenbord** > **Braille input** aan zijn zes toetsen van het fysieke toetsenbord brailletoetsen, en typt het SandFly-toetsenbord er braille mee. De cellen gaan door de brailletabel en het braillegraad van het brailletoetsenbord, dus kortschrift werkt zoals op het scherm. Zie [](#braille-keyboard-languages). Braille-invoer staat standaard uit.
+
+**Braille keys** bepaalt welke toetsen de punten zijn:
+
+- **Perkins layout: F D S J K L**, de standaard: F, D en S zijn punt 1, 2 en 3, en J, K en L zijn punt 4, 5 en 6, zoals op een Perkins-brailleschrijfmachine. A en puntkomma zijn punt 7 en 8. Met **One key at a time** kun je met deze toetsen ook met één hand typen.
+- **Left hand: Q W E A S D**: Q, W en E zijn punt 1, 2 en 3, en A, S en D zijn punt 4, 5 en 6.
+- **Right hand: Y U I H J K**: Y, U en I zijn punt 1, 2 en 3, en H, J en K zijn punt 4, 5 en 6.
+
+Het zijn de toetsen van een Amerikaans toetsenbord, welke indeling het toetsenbord ook typt.
+
+**Braille key presses** bepaalt hoe een cel wordt getypt:
+
+- **Keys together**, de standaard: druk de toetsen van een cel tegelijk in. De cel wordt getypt als de laatste ervan wordt losgelaten.
+- **One key at a time**: elke brailletoets voegt zijn punt aan de cel toe, en SandFly zegt de punten, zoals "dots 1 4". Een toets die opnieuw wordt ingedrukt haalt zijn punt weg. Spatie typt de cel; spatie zonder punten typt een spatie. Backspace maakt de cel leeg, en SandFly zegt "No dots". Toetsenborden die niet meerdere toetsen tegelijk registreren, zoals op sommige toetsenbordtelefoons, typen braille op deze manier.
+
+Spatie typt een spatie, en Backspace en Delete verwijderen. Enter en andere toetsen ronden het in braille getypte woord af en doen daarna wat ze doen, dus Enter verstuurt nog steeds een bericht of begint een nieuwe regel. Lettertoetsen die geen brailletoets zijn typen hun letter. Toetsen met Shift, Alt, Ctrl of een andere modificatietoets gaan naar de app en SandFly zoals zonder braille-invoer.
+
+**Turn braille input on or off**, in de categorie **Tekstverwerking** van de opdrachten, zet de instelling aan of uit, en SandFly zegt "Braille input on" of "Braille input off". Er is geen standaardsneltoets; wijs er een toe in **Sneltoetsen**.
+
+Cellen en woorden worden uitgesproken zoals **Echo van brailletoetsenbord** aangeeft. Zie [](#typing-keyboard-echo). Braille-invoer werkt in tekstvelden, niet in nummer-, telefoon- en datumvelden.
+
+#### Afkortingen {#keyboards-abbreviations}
+
+Met het SandFly-toetsenbord zet spatie of Enter na een afkorting de tekst waarvoor die staat ervoor in de plaats, en SandFly spreekt die tekst uit. Er mag leesteken tussen staan: td. gevolgd door spatie typt "today. ".
+
+- **Typen** > **Fysiek toetsenbord** > **UEB contractions**, standaard uit: de contracties van Unified English Braille, getypt met de letters van hun cellen. Dit zijn de alfabetische woordtekens, zoals b voor but, c voor can en x voor it; ch voor child, sh voor shall, th voor this, wh voor which, ou voor out, st voor still en en voor enough; en de shortforms, zoals td voor today, abv voor above en brl voor braille. Een contractiecel in een shortform wordt als zijn letters getypt: sch voor such, shd voor should, themvs voor themselves. Contracties met cellen die geen letters zijn, zoals punten 5-6 + n voor -ation, kunnen niet worden getypt. De shortforms bet, ben en alt zijn weggelaten, omdat het eigen woorden zijn.
+- **Typen** > **Fysiek toetsenbord** > **Abbreviations** toont de afkortingen die je toevoegt. **Add an abbreviation** voegt er een toe: voer 1 tot 32 letters in bij **Abbreviation**, en maximaal 500 tekens op één regel bij **Text**. Selecteer een afkorting voor **Bewerken** of **Verwijderen**. Je eigen afkortingen gaan voor de UEB contractions. Voeg een contractie toe met zichzelf als tekst, zoals st voor st, om te voorkomen dat die wordt uitgeschreven.
+
+Een afkorting in kleine letters wordt uitgeschreven zoals die is. Een afkorting met een hoofdletter vooraan wordt alleen aan het begin van een zin uitgeschreven, met een hoofdletter: B voor But. Afkortingen in hoofdletters, zoals TD, blijven zoals getypt. Een afkorting wordt alleen uitgeschreven na een spatie, een openend aanhalingsteken of haakje, of aan het begin van de tekst, dus e.g. en 4th blijven zoals getypt. Woordtekens en shortforms nemen 's, 'd, 'll, 're en 've aan: y'll voor you'll, x's voor it's.
+
+Druk direct na het uitschrijven op Backspace om het ongedaan te maken. De afkorting komt terug zoals getypt, met de spatie, en SandFly zegt "td, expansion undone".
+
+Met **Suggestie uitspreken** aan spreekt het toetsenbord de tekst van een afkorting uit terwijl je die typt. **Autocorrectie** laat afkortingen zoals getypt. Afkortingen worden niet gebruikt in wachtwoord-, e-mailadres-, webadres- en nummervelden, en ook niet in velden die zijn gemarkeerd voor geen suggesties.
+
 #### Emoji zoeken en symbolen kiezen {#keyboards-emoji}
 
 **Emoji zoeken** en **Symbool kiezen** openen een lijst in het tekstveld dat wordt bewerkt:
@@ -427,9 +467,9 @@ Twee keer indrukken werkt niet in wachtwoordvelden.
 3. Druk op de pijltoetsen, of op Tab en Shift + Tab, om door de overeenkomsten te bewegen. SandFly leest elke overeenkomst voor met zijn positie, zoals "1 van 5".
 4. Druk op Enter om het teken te typen.
 
-Backspace verwijdert de laatst getypte letter, en sluit de lijst als er niets is getypt. Terug of Escape sluit de lijst. Als het SandFly-toetsenbord niet in gebruik is in een tekstveld, zeggen de opdrachten "Vereist het SandFly-toetsenbord in een tekstveld".
+Alt + spatie wisselt tussen emoji zoeken en de symbolenlijst. Backspace verwijdert de laatst getypte letter, en sluit de lijst als er niets is getypt. Terug of Escape sluit de lijst. Als het SandFly-toetsenbord niet in gebruik is in een tekstveld, zeggen de opdrachten "Vereist het SandFly-toetsenbord in een tekstveld".
 
-In de toetsenbordtelefoon-keymaps is **Emoji zoeken** SandFly-toets + O, en is **Symbool kiezen** Alt + spatie tijdens bewerken. Op de Zinwa Q25 opent Alt + spatie ook de symbolenlijst. In andere keymaps kun je ze toewijzen in **Sneltoetsen**, in de categorie **Tekstverwerking**.
+In de toetsenbordtelefoon-keymaps is **Emoji zoeken** SandFly-toets + O, en is **Symbool kiezen** Alt + spatie tijdens bewerken. Op de Zinwa Q25 opent Alt + spatie ook de symbolenlijst. Als de SandFly-toets Alt is, typt SandFly-toets + O een teken in een tekstveld; druk op Alt + spatie en nogmaals op Alt + spatie voor emoji zoeken. In andere keymaps kun je ze toewijzen in **Sneltoetsen**, in de categorie **Tekstverwerking**.
 
 #### Bewerkingsmodus {#keyboards-editing-mode}
 
@@ -448,13 +488,13 @@ In de toetsenbordtelefoon-keymaps is **Emoji zoeken** SandFly-toets + O, en is *
 - Verwijdertoetsen verwijderen.
 - Enter, Escape of Terug zet de bewerkingsmodus uit.
 
-Andere toetsen die typen doen niets in de bewerkingsmodus. In een wachtwoordveld zegt R "Wordt niet voorgelezen in wachtwoordvelden", en kopieert C zonder de tekst uit te spreken. De bewerkingsmodus vereist het SandFly-toetsenbord. In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + C.
+Andere toetsen die typen doen niets in de bewerkingsmodus. In een wachtwoordveld zegt R "Wordt niet voorgelezen in wachtwoordvelden", en kopieert C zonder de tekst uit te spreken. De bewerkingsmodus vereist het SandFly-toetsenbord. In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + C, of SandFly-toets + Shift + Enter als Alt de SandFly-toets is.
 
 #### Autocorrectie en woordsuggesties {#keyboards-word-suggestions}
 
 Het SandFly-toetsenbord kan het woord dat je typt corrigeren en er woorden voor voorstellen. Beide staan standaard uit, in **Typen** > **Fysiek toetsenbord**:
 
-- **Autocorrectie**: als je na een verkeerd gespeld woord spatie, een leesteken of Enter typt, komt de correctie in de plaats van het woord, en zegt SandFly de correctie, zoals "receive, gecorrigeerd". Woorden die midden in een zin met een hoofdletter beginnen, woorden met hoofdletters na de eerste letter en woorden die in hoofdletters zijn getypt, blijven zoals getypt. Engelse i, im en dont worden I, I'm en don't.
+- **Autocorrectie**: als je na een verkeerd gespeld woord spatie, een leesteken of Enter typt, komt de correctie in de plaats van het woord, en zegt SandFly de correctie, zoals "receive, gecorrigeerd". Woorden die midden in een zin met een hoofdletter beginnen, woorden met hoofdletters na de eerste letter en woorden die in hoofdletters zijn getypt, blijven zoals getypt. Goed gespelde woorden, zoals gestures en swipes, blijven zoals getypt. Engelse i, im en dont worden I, I'm en don't.
 - **Woordsuggesties**: terwijl je een woord typt, gaan Pijl-omhoog en Pijl-omlaag door correcties en langere woorden die beginnen met wat je hebt getypt, zoals "keyboard, 1 van 8" voor "keyb". Op de Zinwa Q25 verstuurt de trackpad deze toetsen. Enter, of een klik op de trackpad, typt de suggestie met een spatie; spatie of een leesteken typt de suggestie gevolgd door dat teken. Terug of Escape sluit de lijst en behoudt het woord zoals getypt. Elke andere toets sluit de lijst en doet wat die toets doet, zodat Backspace een letter verwijdert en een letter wordt getypt. Terwijl er geen woord wordt getypt, na spatie, een leesteken of een cursorbeweging, bewegen Pijl-omhoog en Pijl-omlaag zoals eerder in de tekst.
 
 **Suggestie uitspreken**: terwijl je een woord typt, zegt SandFly met een lagere toonhoogte de correctie die spatie zou typen, zoals "receive, correctie", of anders de eerste woordsuggestie, zoals "keyboard" voor "keyboa". Typ verder om het woord te behouden, druk op Pijl-omlaag voor andere suggesties, of op spatie om de correctie te typen. De volgende toets stopt de spraak. Kies wanneer de suggestie wordt uitgesproken:
@@ -475,6 +515,8 @@ Woorden die je typt en kiest, komen hoger in de suggesties. Deze geleerde woorde
 
 **Taal van de woordenlijst** stelt de taal van de woorden in: **Systeemtaal**, de standaardwaarde, of een van Engels (VS), Engels (VK), Duits, Spaans, Frans, Portugees (Brazilië), Portugees (Portugal), Hongaars, Turks, Russisch, Oekraïens en Arabisch, elk vermeld met de naam in die taal, zoals Deutsch. Zonder woordenlijst voor de systeemtaal wordt er niets gecorrigeerd of voorgesteld tot je een taal kiest. Correcties houden rekening met de toetsen van je toetsenbordindeling: een letter die is getypt voor de toets ernaast, wordt als eerste gecorrigeerd. Een letter die zonder accent is getypt, zoals fur voor für, wordt ook gecorrigeerd.
 
+**Typen** > **Spelling** bevat de instellingen van de spellingcontrole, die gelden voor het SandFly-toetsenbord, proeflezen, het braille-toetsenbord en het handschrifttoetsenbord, met of zonder fysiek toetsenbord. **Spell checker** stelt in wat bepaalt of een woord goed gespeld is: **Android spell checker**, de standaardwaarde, de spellingcontrole die in de instellingen van Android is gekozen, zoals die van Gboard; **Downloaded dictionary**, een Hunspell-woordenboek van 0,5 tot 9 MB dat je in SandFly downloadt; of **Off**, waarbij alleen de woordenlijst beslist. De meeste spellingcontroles van Android accepteren elk woord dat met een ander toetsenbord is getypt: die van Gboard controleert alleen als Gboard het huidige toetsenbord is, en die van Samsung accepteert elk woord. SandFly controleert dit met een verzonnen woord en gebruikt zo'n spellingcontrole niet; dan beslist de woordenlijst. **Spell checker language** stelt de gecontroleerde taal in: **Word list language**, de standaardwaarde, of een van de talen van de woordenlijst, zoals English (UK) op een telefoon die op English (US) staat. Kies bij **Downloaded dictionary** **Download dictionary**, dat de taal en de grootte toont voordat het downloadt; tot dan wordt de spelling niet gecontroleerd. Met het woordenboek komt een contextmodel van de taal, 1 tot 2 MB, dat correcties rangschikt op het woord ervoor, welke spellingcontrole ook gekozen is. **Delete dictionary** verwijdert beide. Met **Downloaded dictionary** vindt het woordenboek ook verkeerd gespelde woorden voor de leesbesturing **Proofread**, typfouthints en het suggestiemenu, ook in het braille-toetsenbord, en zet het handschrifttoetsenbord een goed gespeld woord vooraan bij zijn lezingen; anders gebruiken ze de spellingcontrole van Android of geen, zoals voorheen. Verder wordt er niets gedownload.
+
 Autocorrectie en woordsuggesties worden niet gebruikt in velden voor wachtwoorden, e-mailadressen, webadressen en getallen, en ook niet in velden die zijn gemarkeerd voor geen suggesties.
 
 Zonder pijltoetsen gebruik je de opdrachten **Volgende woordsuggestie**, **Vorige woordsuggestie** en **Woordsuggestie typen**, in de categorie **Tekstverwerking**. Ze hebben geen standaardsneltoetsen: wijs ze toe in **Sneltoetsen**, waar **Alleen tijdens bewerken** de toetsen elders voor typen vrijhoudt, of wijs ze toe aan gebaren. **Woordsuggestie typen** typt de laatst uitgesproken suggestie, of de eerste suggestie voor het getypte woord. Met aanraking voeg je de leesinstelling **Woordsuggesties** toe, in de groep **Acties voor huidig item** van **Leesinstellingen**: terwijl een woord wordt getypt, swipe je omhoog of omlaag om door de suggesties te gaan, en dubbeltik je om de suggestie te typen die SandFly heeft uitgesproken. Deze leesinstelling staat standaard uit en vereist Android 11 of hoger.
@@ -492,7 +534,7 @@ Android geeft schermlezers voor de tekst van een wachtwoordveld alleen opsomming
 
 Geplakte of ingevulde tekst, een gewist veld, een selectie en bewegingen over meer dan één teken worden zoals eerder uitgesproken, met opsommingstekens.
 
-**Wachtwoordveld spellen**, in de categorie **Tekstverwerking** van de opdrachten, spelt de hele tekst van het wachtwoordveld dat wordt bewerkt, elk teken met de positie, zoals "1 hoofdletter P, 2 a, 3 apenstaartje, 4 1". Hoofdletters worden altijd uitgesproken als "hoofdletter". Dit werkt of **Wachtwoordtekens uitspreken** nu aan of uit staat. In een tekstveld dat geen wachtwoordveld is, zegt SandFly "Geen wachtwoordveld"; zonder het SandFly-toetsenbord in een tekstveld "Vereist het SandFly-toetsenbord in een tekstveld". In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + Y. In andere keymaps wijs je de opdracht toe in **Sneltoetsen**. Je kunt de opdracht ook aan een gebaar toewijzen of aan het SandFly-menu toevoegen.
+**Wachtwoordveld spellen**, in de categorie **Tekstverwerking** van de opdrachten, spelt de hele tekst van het wachtwoordveld dat wordt bewerkt, elk teken met de positie, zoals "1 hoofdletter P, 2 a, 3 apenstaartje, 4 1". Hoofdletters worden altijd uitgesproken als "hoofdletter". Dit werkt of **Wachtwoordtekens uitspreken** nu aan of uit staat. In een tekstveld dat geen wachtwoordveld is, zegt SandFly "Geen wachtwoordveld"; zonder het SandFly-toetsenbord in een tekstveld "Vereist het SandFly-toetsenbord in een tekstveld". In de toetsenbordtelefoon-keymaps is de sneltoets SandFly-toets + Y, of SandFly-toets + Shift + spatie als Alt de SandFly-toets is. In andere keymaps wijs je de opdracht toe in **Sneltoetsen**. Je kunt de opdracht ook aan een gebaar toewijzen of aan het SandFly-menu toevoegen.
 
 Wachtwoordtekens worden alleen op deze twee manieren uitgesproken. Ze worden niet bewaard voor **Laatst uitgesproken woordgroep herhalen**, **Laatst uitgesproken woordgroep spellen**, **Laatst uitgesproken woordgroep kopiëren** of **Spraakgeschiedenis**, en SandFly logt alleen hoeveel tekens een veld heeft.
 

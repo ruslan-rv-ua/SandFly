@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">დაყოვნების ყველა პარამეტრის გადაყენება</string>
   <string name="title_pref_single_tap">ერთხელ შეეხეთ გასააქტიურებლად</string>
   <string name="summary_pref_single_tap">გასააქტიურებლად ერთხელ შეეხეთ ფოკუსში მოქცეულ ერთეულს. უფრო სწრაფი ნავიგაცია, ვიდრე ორმაგი შეხებით.</string>
+  <string name="summary_pref_single_tap_command">ფოკუსში მოქცეულ ერთეულზე ან მის მახლობლად შეხება ორმაგი შეხების ბრძანებას უშვებს</string>
+  <string name="title_pref_single_tap_distance">ერთი შეხების მანძილი</string>
+  <string name="value_single_tap_distance_on_item">ერთეულზე</string>
+  <string name="value_single_tap_distance_5mm">0,5 სმ</string>
+  <string name="value_single_tap_distance_10mm">1 სმ</string>
+  <string name="value_single_tap_distance_15mm">1,5 სმ</string>
+  <string name="value_single_tap_distance_20mm">2 სმ</string>
+  <string name="title_pref_single_tap_within_tap_time">ერთი შეხება მხოლოდ შეხებებს შორის დროის ფარგლებში</string>
+  <string name="message_focus_delay_single_tap">როცა არჩეულია %1$s, ირთვება „ერთხელ შეეხეთ გასააქტიურებლად“: ფოკუსში მოქცეულ ერთეულზე ან მის მახლობლად შეხება ორმაგი შეხების ბრძანებას უშვებს, ორმაგი შეხება კი არაფერს აკეთებს.</string>
   <string name="pref_verbosity_title">დეტალიზაცია</string>
   <string name="pref_punctuation_title">სასვენი ნიშნების და სიმბოლოების წარმოთქმა</string>
   <string name="title_pref_category_manage_focus_indicator">ფოკუსის მაჩვენებელი</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">დაბალი შეყოვნების აუდიო</string>
     <string name="summary_pref_low_latency_audio">SandFly-ის ხმებსა და მეტყველებას ტელეფონის უსწრაფესი აუდიო გზით უკრავს, რომ ისინი უფრო ადრე გაიგოთ. გამორთეთ, თუ მეტყველება ან ხმები წყდება ან არასწორად ჟღერს.</string>
     <string name="value_focus_delay_150ms_default">0.15 წამი (ნაგულისხმევი)</string>
+    <string name="value_focus_delay_10ms_no_delay">დაყოვნების გარეშე (0,01 წამი)</string>
+    <string name="value_focus_delay_25ms">0,025 წამი</string>
+    <string name="value_focus_delay_50ms">0,05 წამი</string>
+    <string name="value_focus_delay_100ms_default">0.1 წამი (ნაგულისხმევი)</string>
     <string name="value_focus_delay_300ms">0.3 წამი</string>
     <string name="title_pref_lift_to_activate">აწიეთ გასააქტიურებლად</string>
     <string name="summary_support_change_lift_to_activate">იმის შეცვლა, სად ააქტიურებს ელემენტს თითის აწევა</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2-თითიანი კუთხე</string>
     <string name="value_keyboard_phone_keymap">კლავიატურიანი ტელეფონის განლაგება</string>
     <string name="value_keyboard_phone_single_key_keymap">ტელეფონის ერთკლავიშიანი განლაგება</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ტელეფონის ცალი ხელის განლაგება</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">კლავიატურის მალსახმობების პარამეტრების გახსნა</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">მარჯვენა Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">უწყვეტი კოპირება</string>
     <string name="continuous_copy_save">შენახვა</string>
+    <string name="continuous_copy_select_more">მეტის არჩევა</string>
     <string name="continuous_copy_no_focus">ფოკუსში ერთეული არ არის</string>
     <string name="clipboard_history_select">არჩევა</string>
     <string name="title_repeat_last_spoken_phrase_slower">ბოლო ამოკითხული ფრაზის ნელა გამეორება</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ცალკე ეფექტები ამ გამოსავლისთვის</string>
     <string name="document_edge_edit_no_cursor">ამ ველში კურსორი არ არის</string>
     <string name="keycombo_record_dialog_keys">Enter-ის, Backspace-ისა და Esc-ის ჩაწერა</string>
+  <string name="confirm_delete">წაშლა</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">წაიშალოს <xliff:g id="count" example="1">%d</xliff:g> ერთეული?</item>
+        <item quantity="other">წაიშალოს ყველა <xliff:g id="count" example="12">%d</xliff:g> ერთეული?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">წაიშალოს <xliff:g id="count" example="1">%d</xliff:g> ერთეული?</item>
+        <item quantity="other">წაიშალოს <xliff:g id="count" example="3">%d</xliff:g> ერთეული?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ეს ერთეული</string>
+  <string name="continuous_copy_check_item_and_below">ეს ერთეული და ყველა ქვემოთ მყოფი</string>
+  <string name="continuous_copy_check_same_type">ამ ტიპის ყველა ერთეული</string>
+  <string name="continuous_copy_check_scope">მოსანიშნი ველი ცვლის</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">შენახვა, <xliff:g id="count" example="1">%1$s</xliff:g> სიმბოლო</item>
+        <item quantity="other">შენახვა, <xliff:g id="count" example="1,234">%1$s</xliff:g> სიმბოლო</item>
+    </plurals>
+  <string name="continuous_copy_selected">არჩეულია <xliff:g id="selected" example="15">%1$d</xliff:g> / <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">მიმდინარეობს კოპირება. შესაჩერებლად შეეხეთ ეკრანს.</string>
+  <string name="continuous_copy_stopped_selected">კოპირება შეჩერდა, არჩეულია <xliff:g id="selected" example="15">%1$d</xliff:g> / <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">წაიშალოს ყველა ნასწავლი სიტყვა?</string>
+  <string name="shortcut_toggle_speech_dictionary">მეტყველების ლექსიკონის ჩართვა და გამორთვა</string>
+  <string name="speech_dictionary_now_off">მეტყველების ლექსიკონი გამორთულია</string>
+  <string name="speech_dictionary_now_on">მეტყველების ლექსიკონი ჩართულია</string>
+  <string name="title_pref_selector_per_app">კითხვის მართვის დამახსოვრება თითოეულ აპში</string>
+  <string name="title_pref_speech_dictionary_on">მეტყველების ლექსიკონის გამოყენება</string>
+  <string name="shortcut_zoom_in">გადიდება</string>
+  <string name="shortcut_zoom_out">დაპატარავება</string>
 </resources>

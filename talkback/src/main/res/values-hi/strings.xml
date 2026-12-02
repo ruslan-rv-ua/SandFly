@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">जानकारी मिलने में लगने वाला समय कम करने की सभी सेटिंग को रीसेट करें</string>
   <string name="title_pref_single_tap">किसी आइटम को चालू करने के लिए एक बार टैप करें</string>
   <string name="summary_pref_single_tap">फ़ोकस वाले आइटम को चालू करने के लिए, उस पर एक बार टैप करें. दो बार के बजाय एक बार टैप करने की सेटिंग चालू करने पर, नेविगेशन तेज़ी से होता है.</string>
+  <string name="summary_pref_single_tap_command">फ़ोकस वाले आइटम पर या उसके पास टैप करने से, दो बार टैप करने वाला निर्देश चलता है</string>
+  <string name="title_pref_single_tap_distance">एक बार टैप करने की दूरी</string>
+  <string name="value_single_tap_distance_on_item">आइटम पर</string>
+  <string name="value_single_tap_distance_5mm">0.5 सेमी</string>
+  <string name="value_single_tap_distance_10mm">1 सेमी</string>
+  <string name="value_single_tap_distance_15mm">1.5 सेमी</string>
+  <string name="value_single_tap_distance_20mm">2 सेमी</string>
+  <string name="title_pref_single_tap_within_tap_time">एक बार टैप सिर्फ़ टैप के बीच के समय के अंदर</string>
+  <string name="message_focus_delay_single_tap">%1$s पर, “किसी आइटम को चालू करने के लिए एक बार टैप करें” सेटिंग चालू हो जाती है: फ़ोकस वाले आइटम पर या उसके पास टैप करने से, दो बार टैप करने वाला निर्देश चलता है और दो बार टैप करने से कुछ नहीं होता.</string>
   <string name="pref_verbosity_title">कितने शब्दों में जानकारी दी जाए</string>
   <string name="pref_punctuation_title">विराम चिह्नों और प्रतीकों को सुनें</string>
   <string name="title_pref_category_manage_focus_indicator">फ़ोकस इंडिकेटर</string>
@@ -1496,6 +1505,10 @@
     <string name="title_pref_low_latency_audio">कम देरी वाला ऑडियो</string>
     <string name="summary_pref_low_latency_audio">SandFly की आवाज़ें और बोली, फ़ोन के सबसे तेज़ ऑडियो पाथ से चलाएं, ताकि वे जल्दी सुनाई दें. अगर बोली या आवाज़ें टूटकर या गलत तरीके से सुनाई दें, तो इसे बंद करें.</string>
     <string name="value_focus_delay_150ms_default">0.15 सेकंड (डिफ़ॉल्ट)</string>
+    <string name="value_focus_delay_10ms_no_delay">कोई देरी नहीं (0.01 सेकंड)</string>
+    <string name="value_focus_delay_25ms">0.025 सेकंड</string>
+    <string name="value_focus_delay_50ms">0.05 सेकंड</string>
+    <string name="value_focus_delay_100ms_default">0.1 सेकंड (डिफ़ॉल्ट)</string>
     <string name="value_focus_delay_300ms">0.3 सेकंड</string>
     <string name="title_pref_lift_to_activate">उंगली हटाकर चालू करें</string>
     <string name="summary_support_change_lift_to_activate">बदलें कि कहां उंगली हटाने पर आइटम चालू हो</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">दो उंगलियों से कोण वाले जेस्चर</string>
     <string name="value_keyboard_phone_keymap">कीबोर्ड फ़ोन कीमैप</string>
     <string name="value_keyboard_phone_single_key_keymap">कीबोर्ड फ़ोन सिंगल-की कीमैप</string>
+    <string name="value_keyboard_phone_one_handed_keymap">कीबोर्ड फ़ोन एक-हाथ कीमैप</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">कीबोर्ड शॉर्टकट की सेटिंग खोलें</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">दायां Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">लगातार कॉपी</string>
     <string name="continuous_copy_save">सेव करें</string>
+    <string name="continuous_copy_select_more">और चुनें</string>
     <string name="continuous_copy_no_focus">किसी आइटम पर फ़ोकस नहीं है</string>
     <string name="clipboard_history_select">चुनें</string>
     <string name="title_repeat_last_spoken_phrase_slower">बोले गए पिछले वाक्यांश को धीमे दोहराएं</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">इस आउटपुट के लिए अलग इफ़ेक्ट</string>
     <string name="document_edge_edit_no_cursor">इस फ़ील्ड में कोई कर्सर नहीं है</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace और Escape रिकॉर्ड करें</string>
+  <string name="confirm_delete">मिटाएं</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> आइटम मिटाएं?</item>
+        <item quantity="other">सभी <xliff:g id="count" example="12">%d</xliff:g> आइटम मिटाएं?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> आइटम मिटाएं?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> आइटम मिटाएं?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">यह आइटम</string>
+  <string name="continuous_copy_check_item_and_below">यह आइटम और इसके नीचे के सभी आइटम</string>
+  <string name="continuous_copy_check_same_type">इस प्रकार के सभी आइटम</string>
+  <string name="continuous_copy_check_scope">चेक बॉक्स से बदलने वाले आइटम</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">सेव करें, <xliff:g id="count" example="1">%1$s</xliff:g> वर्ण</item>
+        <item quantity="other">सेव करें, <xliff:g id="count" example="1,234">%1$s</xliff:g> वर्ण</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> में से <xliff:g id="selected" example="15">%1$d</xliff:g> चुने गए</string>
+  <string name="continuous_copy_started">कॉपी हो रहा है। रोकने के लिए स्क्रीन छुएं।</string>
+  <string name="continuous_copy_stopped_selected">कॉपी रुका, <xliff:g id="total" example="17">%2$d</xliff:g> में से <xliff:g id="selected" example="15">%1$d</xliff:g> चुने गए</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">सीखे गए सभी शब्द मिटाएं?</string>
+  <string name="shortcut_toggle_speech_dictionary">स्पीच डिक्शनरी चालू या बंद करें</string>
+  <string name="speech_dictionary_now_off">स्पीच डिक्शनरी बंद</string>
+  <string name="speech_dictionary_now_on">स्पीच डिक्शनरी चालू</string>
+  <string name="title_pref_selector_per_app">हर ऐप में टेक्स्ट पढ़ने से जुड़ा कंट्रोल याद रखें</string>
+  <string name="title_pref_speech_dictionary_on">स्पीच डिक्शनरी इस्तेमाल करें</string>
+  <string name="shortcut_zoom_in">ज़ूम इन करें</string>
+  <string name="shortcut_zoom_out">ज़ूम आउट करें</string>
 </resources>

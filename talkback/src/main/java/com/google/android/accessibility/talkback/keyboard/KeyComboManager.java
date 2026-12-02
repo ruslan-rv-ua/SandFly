@@ -67,6 +67,7 @@ import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.trainingcommon.TrainingActivity;
 import com.google.android.accessibility.talkback.tutorial.TutorialHooks;
+import com.google.android.accessibility.talkback.sandflyai.ProHooks;
 import com.google.android.accessibility.utils.AccessibilityEventListener;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Performance;
@@ -333,8 +334,12 @@ public class KeyComboManager
             }
 
             @Override
-            public boolean canHoldKeys() {
-              return !isEditingTextWithAccessibilityFocus() && !isTyping();
+            public boolean canHoldKeys(int keyCode) {
+              // Enter pressed briefly then clicks SandFly focus, so it needs one; without it, Enter
+              // goes to the app.
+              return !isEditingTextWithAccessibilityFocus()
+                  && !isTyping()
+                  && (keyCode != KeyEvent.KEYCODE_ENTER || hasSandFlyFocus());
             }
 
             @Override
@@ -977,7 +982,10 @@ public class KeyComboManager
       return context.getString(R.string.sandfly_keyboard_tutorial_key_twice, keys);
     }
     if (keyCombo.isHeldDown()) {
-      return context.getString(R.string.keycombo_keys_held, keys);
+      String held = context.getString(R.string.keycombo_keys_held, keys);
+      return keyCombo.isInBrowseMode()
+          ? context.getString(R.string.keycombo_keys_in_browse_mode, held)
+          : held;
     }
     if (keyCombo.isWhileEditing()) {
       return context.getString(R.string.keycombo_keys_while_editing, keys);
@@ -1317,6 +1325,9 @@ public class KeyComboManager
    * one, otherwise as a gesture would run it.
    */
   private void performCommandFromKeyboard(String command, @Nullable EventId eventId) {
+    if (ProHooks.interceptCommand(command)) {
+      return;
+    }
     @Nullable
     TalkBackPhysicalKeyboardShortcut action = Commands.keyboardActionFor(context, command);
     if (action != null) {
@@ -1345,18 +1356,17 @@ public class KeyComboManager
   }
 
   /**
-   * Returns [keyCombo], pressed without the SandFly key, as the keymap's shortcut of the same keys
-   * in browse mode, where browse mode is on in a keyboard phone keymap and the keys have one;
-   * otherwise [keyCombo].
+   * Returns [keyCombo], pressed without the SandFly key, once or held down, as the keymap's
+   * shortcut of the same keys in browse mode, where browse mode is on in a keyboard phone keymap
+   * and the keys have one; otherwise [keyCombo].
    */
   private KeyCombo inBrowseModeIfAssigned(KeyCombo keyCombo) {
     if (!plainKeys()
         || !isBrowseModeEnabled()
         || keyCombo.isTriggerModifierUsed()
         || keyCombo.getPrefixKeyCode() != KeyComboModel.NO_PREFIX_KEY_CODE
-        || (keyCombo.getModifiers()
-                & (KeyCombo.PRESS_TYPES | KeyCombo.WHILE_EDITING | KeyCombo.IN_BROWSE_MODE))
-            != 0) {
+        || keyCombo.isPressedTwice()
+        || (keyCombo.getModifiers() & (KeyCombo.WHILE_EDITING | KeyCombo.IN_BROWSE_MODE)) != 0) {
       return keyCombo;
     }
     KeyCombo browseModeKeyCombo = keyCombo.withInBrowseMode(true);
@@ -1406,6 +1416,13 @@ public class KeyComboManager
     return keyCode == KeyEvent.KEYCODE_ENTER
         || keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
         || keyCode == KeyEvent.KEYCODE_DPAD_CENTER;
+  }
+
+  /** Whether SandFly focus is on an item. */
+  private boolean hasSandFlyFocus() {
+    return accessibilityFocusMonitor != null
+        && accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false)
+            != null;
   }
 
   /** Whether SandFly focus is on an item other than the one with input focus. */
@@ -2434,6 +2451,11 @@ public class KeyComboManager
         }
         TalkBackPhysicalKeyboardShortcut action =
             TalkBackPhysicalKeyboardShortcut.getActionFromKey(context.getResources(), key);
+        // SandFly Pro's remote control takes keymap actions as the commands they run.
+        if (ProHooks.interceptCommand(Commands.valueOfKeyboardAction(context, action))) {
+          performedCombo = true;
+          return true;
+        }
         EventId eventId =
             Performance.getInstance().onKeyComboEventReceived(action.getKeyboardShortcutOrdinal());
 

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Reset všetkých nastavení oneskorenia</string>
   <string name="title_pref_single_tap">Aktivácia jedným klepnutím</string>
   <string name="summary_pref_single_tap">Označenú položku aktivujete jedným klepnutím. Rýchlejšie prechádzanie ako dvojité klepnutie.</string>
+  <string name="summary_pref_single_tap_command">Klepnutie na označenú položku alebo do jej blízkosti spustí príkaz dvojitého klepnutia</string>
+  <string name="title_pref_single_tap_distance">Vzdialenosť jedného klepnutia</string>
+  <string name="value_single_tap_distance_on_item">Na položke</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Jedno klepnutie iba v rámci času medzi klepnutiami</string>
+  <string name="message_focus_delay_single_tap">Pri oneskorení %1$s sa zapne Aktivácia jedným klepnutím: klepnutie na označenú položku alebo do jej blízkosti spustí príkaz dvojitého klepnutia a dvojité klepnutie nerobí nič.</string>
   <string name="pref_verbosity_title">Podrobnosť</string>
   <string name="pref_punctuation_title">Vyslovovať interpunkciu a symboly</string>
   <string name="title_pref_category_manage_focus_indicator">Indikátor výberu</string>
@@ -1681,6 +1690,10 @@
     <string name="title_pref_low_latency_audio">Zvuk s nízkou latenciou</string>
     <string name="summary_pref_low_latency_audio">Prehráva zvuky a reč SandFly najrýchlejšou zvukovou cestou telefónu, aby ste ich počuli skôr. Vypnite, ak sa reč alebo zvuky prerušujú alebo znejú nesprávne.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekundy (predvolené)</string>
+    <string name="value_focus_delay_10ms_no_delay">Bez oneskorenia (0,01 sekundy)</string>
+    <string name="value_focus_delay_25ms">0,025 sekundy</string>
+    <string name="value_focus_delay_50ms">0,05 sekundy</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekundy (predvolené)</string>
     <string name="value_focus_delay_300ms">0,3 sekundy</string>
     <string name="title_pref_lift_to_activate">Aktivovať zdvihnutím prsta</string>
     <string name="summary_support_change_lift_to_activate">Zmeniť, kde zdvihnutie prsta aktivuje položku</string>
@@ -2271,6 +2284,7 @@
     <string name="two_finger_angle_gestures_title">2 prsty do pravého uhla</string>
     <string name="value_keyboard_phone_keymap">Mapa klávesov pre telefón s klávesnicou</string>
     <string name="value_keyboard_phone_single_key_keymap">Mapa jednotlivých klávesov pre telefón s klávesnicou</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mapa pre jednu ruku pre telefón s klávesnicou</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Otvoriť nastavenia klávesových skratiek</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Pravý Alt</string>
@@ -2368,6 +2382,7 @@
     </plurals>
     <string name="title_continuous_copy">Nepretržité kopírovanie</string>
     <string name="continuous_copy_save">Uložiť</string>
+    <string name="continuous_copy_select_more">Vybrať ďalšie</string>
     <string name="continuous_copy_no_focus">Žiadna položka nie je označená</string>
     <string name="clipboard_history_select">Vybrať</string>
     <string name="title_repeat_last_spoken_phrase_slower">Zopakovať poslednú vyslovenú frázu pomalšie</string>
@@ -3039,4 +3054,38 @@
     <string name="title_pref_speech_equalizer_output_separate">Samostatné efekty pre tento výstup</string>
     <string name="document_edge_edit_no_cursor">V tomto poli nie je kurzor</string>
     <string name="keycombo_record_dialog_keys">Zaznamenať Enter, Backspace a Esc</string>
+  <string name="confirm_delete">Odstrániť</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Odstrániť <xliff:g id="count" example="1">%d</xliff:g> položku?</item>
+        <item quantity="few">Odstrániť všetky <xliff:g id="count" example="12">%d</xliff:g> položky?</item>
+        <item quantity="many">Odstrániť <xliff:g id="count" example="12">%d</xliff:g> položky?</item>
+        <item quantity="other">Odstrániť všetkých <xliff:g id="count" example="12">%d</xliff:g> položiek?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Odstrániť <xliff:g id="count" example="1">%d</xliff:g> položku?</item>
+        <item quantity="few">Odstrániť <xliff:g id="count" example="3">%d</xliff:g> položky?</item>
+        <item quantity="many">Odstrániť <xliff:g id="count" example="3">%d</xliff:g> položky?</item>
+        <item quantity="other">Odstrániť <xliff:g id="count" example="3">%d</xliff:g> položiek?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Táto položka</string>
+  <string name="continuous_copy_check_item_and_below">Táto položka a všetky pod ňou</string>
+  <string name="continuous_copy_check_same_type">Všetky položky tohto typu</string>
+  <string name="continuous_copy_check_scope">Začiarkavacie políčko mení</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Uložiť, <xliff:g id="count" example="1">%1$s</xliff:g> znak</item>
+        <item quantity="few">Uložiť, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaky</item>
+        <item quantity="many">Uložiť, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaku</item>
+        <item quantity="other">Uložiť, <xliff:g id="count" example="1,234">%1$s</xliff:g> znakov</item>
+    </plurals>
+  <string name="continuous_copy_selected">Vybrané: <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopírovanie. Ak chcete zastaviť, dotknite sa obrazovky.</string>
+  <string name="continuous_copy_stopped_selected">Kopírovanie zastavené, vybrané: <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Odstrániť všetky naučené slová?</string>
+  <string name="shortcut_toggle_speech_dictionary">Zapnúť alebo vypnúť slovník reči</string>
+  <string name="speech_dictionary_now_off">Slovník reči vypnutý</string>
+  <string name="speech_dictionary_now_on">Slovník reči zapnutý</string>
+  <string name="title_pref_selector_per_app">Pamätať si ovládací prvok čítania v každej aplikácii</string>
+  <string name="title_pref_speech_dictionary_on">Používať slovník reči</string>
+  <string name="shortcut_zoom_in">Priblížiť</string>
+  <string name="shortcut_zoom_out">Oddialiť</string>
 </resources>

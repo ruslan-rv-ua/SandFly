@@ -6,6 +6,7 @@ SandFly Pro is a paid add-on that adds AI features to SandFly:
 - Screen recognition: finds the buttons and other elements that an app draws without making them accessible, and adds them as items that you can read, touch and activate. See [](#pro-screen-recognition).
 - The script agent: writes a SandFly script from a description of what it should do, for you to review in the script builder. See [](#pro-scripts).
 - SandFly Pro as an AI service: image and screen descriptions, questions, Live recognition and translation without an API key of your own. See [](#pro-ai-service).
+- Remote control: controls another phone that runs SandFly, which doesn't need SandFly Pro. See [](#pro-remote).
 
 SandFly Pro needs an internet connection. The AI agent, screen recognition and the script agent need Android 11 or later. Each code has a monthly usage limit. See [](#pro-usage).
 
@@ -81,6 +82,45 @@ A code can be active on a limited number of devices at once. To move it to anoth
 Without access to the old device, send feedback under **Help & feedback** > **Send feedback**, and support frees its devices. See [](#help).
 
 If the same activation is found on two devices, for example after the settings of one phone were copied to another, SandFly turns SandFly Pro off on this device and says so. Enter the code again in **SandFly Pro**.
+
+### Settings sync {#pro-sync}
+
+Settings sync keeps settings the same on the devices signed in to the same SandFly account, in the same sync group. Each device needs an active SandFly Pro code; the devices don't need the same code, so one account can sync more devices than a code allows. Sync is off until you turn it on, on each device.
+
+1. Go to **Back up and restore** > **Settings sync**.
+2. Choose **SandFly account** and sign in, if no account is signed in on this device. See [](#sandfly-account).
+3. Choose the sync group under **Sync group**. See [](#pro-sync-groups).
+4. Turn on **Sync this device**. When other devices in the group have synced data, choose **Replace this device's data** to take it, or **Replace synced data** to send this device's.
+
+SandFly syncs after it starts, a minute after a setting changes, every 30 minutes, and when you choose **Sync now**. Under **What to sync**, turn off the parts that this device doesn't sync. API keys, the SandFly Pro license and clipboard history are never synced.
+
+**Delete synced data** deletes the data of this device's sync group from the server and turns sync off on this device.
+
+#### Sync groups {#pro-sync-groups}
+
+Devices sync only with the devices in the same sync group. Each group's data is stored separately. A device that has no group chosen is in **Default**. For example, a Fold and a Nothing Phone in **Default** keep the same settings, and a Q25 in a group named Q25 keeps its own.
+
+To change the group:
+
+1. Choose **Sync group**. The list has the account's groups and **New sync group**.
+2. Choose a group, then **Use on this device**. Or choose **New sync group**, enter a name and choose **OK**.
+
+When sync is on and the group has synced data, choose **Replace this device's data** or **Replace synced data**. A new group receives this device's data.
+
+To delete the data of another group, choose it under **Sync group**, then **Delete synced data**. An account can have 20 sync groups.
+
+Data synced before SandFly accounts belongs to its code. The first account that syncs on a device with that code takes it over.
+
+#### SandFly account {#sandfly-account}
+
+A SandFly account is an email address and a name. Settings sync and uploads to the SandFly directory use it. To sign in:
+
+1. Choose **SandFly account**, on the **Settings sync** screen or on the **SandFly directory** screen.
+2. Enter your email address. SandFly's server sends a code to it. The address isn't shown to others.
+3. Enter the code. Every sign-in needs a new code.
+4. For a new account, enter the name shown on your uploads, of 2 to 40 characters.
+
+When an account is signed in, **SandFly account** shows its name and address. Choose it, then **Name shown on uploads** to change the name, or **Sign out** to sign out on this device.
 
 ### SandFly Pro as the AI service {#pro-ai-service}
 
@@ -168,3 +208,36 @@ While the script is built, the notification **SandFly Pro is building a script**
 To change a built script, choose **Change with SandFly Pro** on its page or in the script builder.
 
 Building a script uses much more of the monthly usage limit than an agent task. One script can use a large part of it. Each script has a spending limit of its own: when it is reached, the agent saves what works and finishes, and the summary lists what isn't done. For scripts and the script builder, see [](#scripts).
+
+### Remote control {#pro-remote}
+
+Remote control lets this phone control another phone that runs SandFly. Only the controlling phone needs SandFly Pro. Both phones need Android 11 or later and an internet connection. The **Remote control** settings are in the main SandFly settings, after **SandFly Pro**. **Remote control settings**, in the SandFly menu, opens them too. The phones connect through the SandFly Pro server, which passes on data that is encrypted end to end: the server can't read it. Time with both phones connected counts toward the controlling phone's usage limit, by the minute; a session ends when the limit is reached.
+
+On the phone to be controlled:
+
+1. Go to **Remote control** and choose **Allow remote control**, or run the command **Allow remote control**. SandFly says a 12-character code, and a notification shows it.
+2. Give the code to the person who controls the phone. **Copy code** copies it. The code expires after 10 minutes if nobody connects.
+
+On the controlling phone:
+
+1. Go to **Remote control** and choose **Control another phone**, or run the command **Remote control**.
+2. Type the code and choose **Connect**. The remote control screen opens.
+
+While the remote control screen is in front, input goes to the other phone. The session starts in the mode chosen in **Mode when connecting**. To open the remote control menu, hold volume down, or run the command **Remote control**. The menu switches between the modes, stops and starts passing commands, opens **Type on the other phone**, turns the microphone on and off and disconnects. While the menu is open, everything stays on this phone. **Stop passing commands** keeps commands, keys and touches on this phone without leaving the mode, so that you can use this phone, such as with **Home**; **Pass commands**, or the command **Pass commands to the other phone**, sends them again. In screen mode, the same item is **Stop mirroring the screen** and **Mirror the screen**. **Type on the other phone** starts with the text of the field that has input focus on the other phone, and changes it as you type. The commands **Remote control screen mode**, **Remote control commands mode** and **Remote control touch mode** switch modes directly; without a session, they choose the mode the next session starts in. When you leave the remote control screen, the connection stays: the notification, the command **Remote control**, and **Open remote control screen** in **Remote control** open it again.
+
+- **Screen mode:** the remote control screen shows the windows of the other phone. Read and navigate them with your own gestures, keys and commands. Activating, scrolling, expanding and other actions happen on the other phone, and the screen updates as the other phone changes. **Back**, **Home**, **Overview**, **Notifications** and the other system commands run on the other phone. Activating a text field also opens **Type on the other phone**: what you type there appears in the field as you type. Links in text work as on this phone. Keys that aren't SandFly commands, such as letters, Delete and Enter, type into the other phone's field with input focus. With **Move focus on the other phone** on, the other phone's SandFly focus follows yours.
+- **Commands mode:** every SandFly command, from a gesture, key or braille display, runs on the other phone as its SandFly runs it. What the other phone speaks, its sounds and vibrations, and what its braille display shows play on this phone, in this phone's voice and on this phone's braille display. Keys that aren't SandFly commands type into the other phone's field with input focus. Pausing and turning off SandFly stay on this phone.
+- **Touch mode:** every touch and key goes to the other phone as it is made, and its SandFly reads it as its own gestures, with its own gesture settings. All audio of the other phone and its vibrations play on this phone. With **Turn on microphone** in the menu, apps on the other phone record this phone's microphone.
+  - With Shizuku or root on the other phone, with SandFly allowed, touches reach the other phone as touches of its screen, so the keyboard and other apps' gestures work too, and all of its audio, vibrations and the microphone come through.
+  - Without them, the other phone recognises SandFly's gestures in your touches, and a finger held still explores the screen. Its SandFly's speech, sounds and vibrations come through, and the audio of media and games once the person with the phone allows it in the dialog that opens there. The microphone isn't available.
+
+To end the session on the controlled phone, hold volume down for a second and a half, or choose **Stop remote control** in the notification; the controlling phone disconnects at once. During a session, a short press of volume down on the controlled phone lowers the volume one step. Touch lock and pausing or turning off SandFly aren't available on the controlled phone during a session, so the controlling phone can't lock anyone out. Touch locked before the session still unlocks with both volume keys. On the controlling phone, choose **Disconnect** in the remote control menu or the notification. The command **End remote control** ends it from either phone. A dropped connection reconnects for up to 2 minutes.
+
+Settings for the controlling phone, in **Remote control** > **Controlling another phone**:
+
+- **Mode when connecting**: the mode each session starts in.
+- **Move focus on the other phone**: in screen mode, the other phone's SandFly focus follows yours.
+- **Compressed audio**: audio in touch mode is compressed, which uses less data. Off sends uncompressed audio.
+
+Where the SandFly Pro server offers it, audio in touch mode goes over UDP, so that a lost packet doesn't delay the audio after it, and otherwise over the same connection as everything else.
+- **Audio buffer**: how much audio is held against network delays. **Automatic** follows the network.

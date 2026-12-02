@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Ресетирај ги сите поставки за доцнење</string>
   <string name="title_pref_single_tap">Допрете еднаш за активирање</string>
   <string name="summary_pref_single_tap">Допрете еднаш на фокусираната ставка за активирање. Побрза навигација од двоен допир.</string>
+  <string name="summary_pref_single_tap_command">Допир на фокусираната ставка или близу до неа ја извршува наредбата за двоен допир</string>
+  <string name="title_pref_single_tap_distance">Растојание за еден допир</string>
+  <string name="value_single_tap_distance_on_item">На ставката</string>
+  <string name="value_single_tap_distance_5mm">0,5 см</string>
+  <string name="value_single_tap_distance_10mm">1 см</string>
+  <string name="value_single_tap_distance_15mm">1,5 см</string>
+  <string name="value_single_tap_distance_20mm">2 см</string>
+  <string name="title_pref_single_tap_within_tap_time">Еден допир само во времето помеѓу допирите</string>
+  <string name="message_focus_delay_single_tap">Кога е избрано %1$s, се вклучува „Допрете еднаш за активирање“: допир на фокусираната ставка или близу до неа ја извршува наредбата за двоен допир, а двојниот допир не прави ништо.</string>
   <string name="pref_verbosity_title">Речитост</string>
   <string name="pref_punctuation_title">Изговарај ги интерпункциските знаци и симболите</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор за фокусирање</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Аудио со ниска латентност</string>
     <string name="summary_pref_low_latency_audio">Ги репродуцира звуците и говорот на SandFly преку најбрзата аудио патека на телефонот, за да ги слушнете порано. Исклучете ако говорот или звуците се прекинуваат или звучат погрешно.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунди (стандардно)</string>
+    <string name="value_focus_delay_10ms_no_delay">Без одложување (0,01 секунди)</string>
+    <string name="value_focus_delay_25ms">0,025 секунди</string>
+    <string name="value_focus_delay_50ms">0,05 секунди</string>
+    <string name="value_focus_delay_100ms_default">0,1 секунди (стандардно)</string>
     <string name="value_focus_delay_300ms">0,3 секунди</string>
     <string name="title_pref_lift_to_activate">Подигнете за да го активирате</string>
     <string name="summary_support_change_lift_to_activate">Промени каде подигнувањето на прстот активира ставка</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 прста аголно</string>
     <string name="value_keyboard_phone_keymap">Распоред за телефони со тастатура</string>
     <string name="value_keyboard_phone_single_key_keymap">Распоред со единечни копчиња за телефони со тастатура</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Распоред за една рака за телефони со тастатура</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Отвори ги поставките за кратенки од тастатурата</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Десен Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Непрекинато копирање</string>
     <string name="continuous_copy_save">Зачувај</string>
+    <string name="continuous_copy_select_more">Избери повеќе</string>
     <string name="continuous_copy_no_focus">Ниту една ставка нема фокус</string>
     <string name="clipboard_history_select">Избери</string>
     <string name="title_repeat_last_spoken_phrase_slower">Повтори ја последната изговорена фраза побавно</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Посебни ефекти за овој излез</string>
     <string name="document_edge_edit_no_cursor">Нема курсор во ова поле</string>
     <string name="keycombo_record_dialog_keys">Снимај Enter, Backspace и Esc</string>
+  <string name="confirm_delete">Избриши</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Да се избрише <xliff:g id="count" example="1">%d</xliff:g> ставка?</item>
+        <item quantity="other">Да се избришат сите <xliff:g id="count" example="12">%d</xliff:g> ставки?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Да се избрише <xliff:g id="count" example="1">%d</xliff:g> ставка?</item>
+        <item quantity="other">Да се избришат <xliff:g id="count" example="3">%d</xliff:g> ставки?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Оваа ставка</string>
+  <string name="continuous_copy_check_item_and_below">Оваа ставка и сите под неа</string>
+  <string name="continuous_copy_check_same_type">Сите ставки од овој тип</string>
+  <string name="continuous_copy_check_scope">Полето за избор менува</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Зачувај, <xliff:g id="count" example="1">%1$s</xliff:g> знак</item>
+        <item quantity="other">Зачувај, <xliff:g id="count" example="1,234">%1$s</xliff:g> знаци</item>
+    </plurals>
+  <string name="continuous_copy_selected">Избрани <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Се копира. Допрете го екранот за да запре.</string>
+  <string name="continuous_copy_stopped_selected">Копирањето запре, избрани <xliff:g id="selected" example="15">%1$d</xliff:g> од <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Да се избришат сите научени зборови?</string>
+  <string name="shortcut_toggle_speech_dictionary">Вклучи го или исклучи го речникот за говор</string>
+  <string name="speech_dictionary_now_off">Речник за говор: исклучено</string>
+  <string name="speech_dictionary_now_on">Речник за говор: вклучено</string>
+  <string name="title_pref_selector_per_app">Запомни ја контролата за читање во секоја апликација</string>
+  <string name="title_pref_speech_dictionary_on">Користи речник за говор</string>
+  <string name="shortcut_zoom_in">Зумирај</string>
+  <string name="shortcut_zoom_out">Одзумирај</string>
 </resources>

@@ -34,6 +34,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -416,7 +417,10 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : Tal
       dialog()
         .setTitle(title)
         .apply { if (message != null) setMessage(message) }
-        .setView(layout)
+        // The controls scroll, so that a dialog shorter than them, with the keyboard shown or a
+        // large font, doesn't cut off the second field and the checkboxes. Screen readers skip
+        // controls that are cut off.
+        .setView(ScrollView(context).apply { addView(layout) })
         .setPositiveButton(android.R.string.ok, null)
         .setNegativeButton(android.R.string.cancel, null)
         .create()
@@ -490,6 +494,15 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : Tal
       .setPositiveButton(button) { _, _ -> onYes() }
       .setNegativeButton(android.R.string.cancel, null)
       .show()
+  }
+
+  /**
+   * Calls [onYes], which deletes all [count] items of a list, after asking first when there is more
+   * than one.
+   */
+  protected fun confirmDeleteAll(count: Int, onYes: () -> Unit) {
+    if (count <= 1) return onYes()
+    confirm(resources.getQuantityString(R.plurals.confirm_delete_all, count, count), R.string.confirm_delete, onYes)
   }
 
   protected fun toast(@StringRes text: Int) {
@@ -828,7 +841,7 @@ class NotificationHistoryFragment : NotificationCodeFragment(R.string.notificati
     val entries = NotificationHistory.all()
     if (entries.isNotEmpty()) {
       screen.action(getString(R.string.notification_history_clear)) {
-        NotificationHistory.clear()
+        confirmDeleteAll(entries.size) { NotificationHistory.clear() }
       }
     }
     val list = screen.category(R.string.notification_history_category)

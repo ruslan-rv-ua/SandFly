@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ਦੇਰੀ ਸੰਬੰਧੀ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਰੀਸੈੱਟ ਕਰੋ</string>
   <string name="title_pref_single_tap">ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ</string>
   <string name="summary_pref_single_tap">ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ \'ਤੇ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ। ਡਬਲ ਟੈਪ ਨਾਲੋਂ ਜ਼ਿਆਦਾ ਤੇਜ਼ੀ ਨਾਲ ਨੈਵੀਗੇਟ ਕਰੋ।</string>
+  <string name="summary_pref_single_tap_command">ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ \'ਤੇ ਜਾਂ ਉਸਦੇ ਨੇੜੇ ਟੈਪ ਕਰਨ ਨਾਲ ਡਬਲ ਟੈਪ ਕਮਾਂਡ ਚੱਲਦੀ ਹੈ</string>
+  <string name="title_pref_single_tap_distance">ਇੱਕ ਵਾਰ ਟੈਪ ਦੀ ਦੂਰੀ</string>
+  <string name="value_single_tap_distance_on_item">ਆਈਟਮ \'ਤੇ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ਸੈ.ਮੀ.</string>
+  <string name="value_single_tap_distance_10mm">1 ਸੈ.ਮੀ.</string>
+  <string name="value_single_tap_distance_15mm">1.5 ਸੈ.ਮੀ.</string>
+  <string name="value_single_tap_distance_20mm">2 ਸੈ.ਮੀ.</string>
+  <string name="title_pref_single_tap_within_tap_time">ਇੱਕ ਵਾਰ ਟੈਪ ਸਿਰਫ਼ ਟੈਪਾਂ ਦੇ ਵਿਚਕਾਰ ਸਮੇਂ ਦੇ ਅੰਦਰ</string>
+  <string name="message_focus_delay_single_tap">%1$s ਨਾਲ “ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ” ਚਾਲੂ ਹੋ ਜਾਂਦਾ ਹੈ: ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ \'ਤੇ ਜਾਂ ਉਸਦੇ ਨੇੜੇ ਟੈਪ ਕਰਨ ਨਾਲ ਡਬਲ ਟੈਪ ਕਮਾਂਡ ਚੱਲਦੀ ਹੈ, ਅਤੇ ਡਬਲ ਟੈਪ ਕੁਝ ਨਹੀਂ ਕਰਦਾ।</string>
   <string name="pref_verbosity_title">ਸ਼ਬਦ-ਵਰਤੋਂ</string>
   <string name="pref_punctuation_title">ਵਿਰਾਮ ਚਿੰਨ੍ਹ ਅਤੇ ਚਿੰਨ੍ਹ ਬੋਲੋ</string>
   <string name="title_pref_category_manage_focus_indicator">ਫੋਕਸ ਸੂਚਕ</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">ਘੱਟ-ਲੇਟੈਂਸੀ ਆਡੀਓ</string>
     <string name="summary_pref_low_latency_audio">SandFly ਦੀਆਂ ਧੁਨੀਆਂ ਅਤੇ ਬੋਲੀ ਨੂੰ ਫ਼ੋਨ ਦੇ ਸਭ ਤੋਂ ਤੇਜ਼ ਆਡੀਓ ਮਾਰਗ ਰਾਹੀਂ ਚਲਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਉਹ ਜਲਦੀ ਸੁਣਾਈ ਦੇਣ। ਜੇ ਬੋਲੀ ਜਾਂ ਧੁਨੀਆਂ ਟੁੱਟਣ ਜਾਂ ਗਲਤ ਸੁਣਾਈ ਦੇਣ, ਤਾਂ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।</string>
     <string name="value_focus_delay_150ms_default">0.15 ਸਕਿੰਟ (ਪੂਰਵ-ਨਿਰਧਾਰਤ)</string>
+    <string name="value_focus_delay_10ms_no_delay">ਕੋਈ ਦੇਰੀ ਨਹੀਂ (0.01 ਸਕਿੰਟ)</string>
+    <string name="value_focus_delay_25ms">0.025 ਸਕਿੰਟ</string>
+    <string name="value_focus_delay_50ms">0.05 ਸਕਿੰਟ</string>
+    <string name="value_focus_delay_100ms_default">0.1 ਸਕਿੰਟ (ਪੂਰਵ-ਨਿਰਧਾਰਤ)</string>
     <string name="value_focus_delay_300ms">0.3 ਸਕਿੰਟ</string>
     <string name="title_pref_lift_to_activate">ਉਂਗਲ ਚੁੱਕ ਕੇ ਕਿਰਿਆਸ਼ੀਲ ਕਰੋ</string>
     <string name="summary_support_change_lift_to_activate">ਬਦਲੋ ਕਿ ਉਂਗਲ ਚੁੱਕਣ ਨਾਲ ਆਈਟਮ ਕਿੱਥੇ ਕਿਰਿਆਸ਼ੀਲ ਹੋਵੇ</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 ਉਂਗਲਾਂ ਨਾਲ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਕੋਣ ਇਸ਼ਾਰੇ</string>
     <string name="value_keyboard_phone_keymap">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਕੀਮੈਪ</string>
     <string name="value_keyboard_phone_single_key_keymap">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਇੱਕ-ਕੁੰਜੀ ਕੀਮੈਪ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਇੱਕ-ਹੱਥ ਕੀਮੈਪ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">ਸੱਜਾ Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">ਲਗਾਤਾਰ ਕਾਪੀ</string>
     <string name="continuous_copy_save">ਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="continuous_copy_select_more">ਹੋਰ ਚੁਣੋ</string>
     <string name="continuous_copy_no_focus">ਕਿਸੇ ਵੀ ਆਈਟਮ \'ਤੇ ਫੋਕਸ ਨਹੀਂ ਹੈ</string>
     <string name="clipboard_history_select">ਚੁਣੋ</string>
     <string name="title_repeat_last_spoken_phrase_slower">ਆਖਰੀ ਬੋਲਿਆ ਗਿਆ ਵਾਕਾਂਸ਼ ਹੌਲੀ ਦੁਹਰਾਓ</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ਇਸ ਆਉਟਪੁੱਟ ਲਈ ਵੱਖਰੇ ਪ੍ਰਭਾਵ</string>
     <string name="document_edge_edit_no_cursor">ਇਸ ਖੇਤਰ ਵਿੱਚ ਕੋਈ ਕਰਸਰ ਨਹੀਂ</string>
     <string name="keycombo_record_dialog_keys">Enter, ਬੈਕਸਪੇਸ ਅਤੇ Escape ਰਿਕਾਰਡ ਕਰੋ</string>
+  <string name="confirm_delete">ਮਿਟਾਓ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">ਕੀ <xliff:g id="count" example="1">%d</xliff:g> ਆਈਟਮ ਮਿਟਾਉਣੀ ਹੈ?</item>
+        <item quantity="other">ਕੀ ਸਾਰੀਆਂ <xliff:g id="count" example="12">%d</xliff:g> ਆਈਟਮਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">ਕੀ <xliff:g id="count" example="1">%d</xliff:g> ਆਈਟਮ ਮਿਟਾਉਣੀ ਹੈ?</item>
+        <item quantity="other">ਕੀ <xliff:g id="count" example="3">%d</xliff:g> ਆਈਟਮਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ਇਹ ਆਈਟਮ</string>
+  <string name="continuous_copy_check_item_and_below">ਇਹ ਆਈਟਮ ਅਤੇ ਹੇਠਾਂ ਦੀਆਂ ਸਾਰੀਆਂ</string>
+  <string name="continuous_copy_check_same_type">ਇਸ ਕਿਸਮ ਦੀਆਂ ਸਾਰੀਆਂ ਆਈਟਮਾਂ</string>
+  <string name="continuous_copy_check_scope">ਚੈੱਕ ਬਾਕਸ ਬਦਲਾਅ</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ਰੱਖਿਅਤ ਕਰੋ, <xliff:g id="count" example="1">%1$s</xliff:g> ਅੱਖਰ</item>
+        <item quantity="other">ਰੱਖਿਅਤ ਕਰੋ, <xliff:g id="count" example="1,234">%1$s</xliff:g> ਅੱਖਰ</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ਵਿੱਚੋਂ <xliff:g id="selected" example="15">%1$d</xliff:g> ਚੁਣੇ ਗਏ</string>
+  <string name="continuous_copy_started">ਕਾਪੀ ਹੋ ਰਿਹਾ ਹੈ। ਰੋਕਣ ਲਈ ਸਕ੍ਰੀਨ ਨੂੰ ਛੋਹਵੋ।</string>
+  <string name="continuous_copy_stopped_selected">ਕਾਪੀ ਕਰਨਾ ਰੁਕ ਗਿਆ, <xliff:g id="total" example="17">%2$d</xliff:g> ਵਿੱਚੋਂ <xliff:g id="selected" example="15">%1$d</xliff:g> ਚੁਣੇ ਗਏ</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ਕੀ ਸਾਰੇ ਸਿੱਖੇ ਸ਼ਬਦ ਮਿਟਾਉਣੇ ਹਨ?</string>
+  <string name="shortcut_toggle_speech_dictionary">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</string>
+  <string name="speech_dictionary_now_off">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਬੰਦ</string>
+  <string name="speech_dictionary_now_on">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਚਾਲੂ</string>
+  <string name="title_pref_selector_per_app">ਹਰੇਕ ਐਪ ਵਿੱਚ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ ਯਾਦ ਰੱਖੋ</string>
+  <string name="title_pref_speech_dictionary_on">ਬੋਲੀ ਸ਼ਬਦਕੋਸ਼ ਵਰਤੋ</string>
+  <string name="shortcut_zoom_in">ਜ਼ੂਮ ਇਨ ਕਰੋ</string>
+  <string name="shortcut_zoom_out">ਜ਼ੂਮ ਆਊਟ ਕਰੋ</string>
 </resources>

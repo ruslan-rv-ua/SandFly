@@ -20,6 +20,7 @@ import static androidx.core.content.res.ResourcesCompat.ID_NULL;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.ADD_NEWLINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.BEGINNING_OF_PAGE;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.CHOOSE_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.CONFIRM_SPELLING_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.COPY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.CUT;
@@ -37,12 +38,14 @@ import static com.google.android.accessibility.braille.common.BrailleImeAction.M
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_BRAILLE_MODE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_BRAILLE_TABLE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_CHARACTER;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_GRANULARITY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_LINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_MISSPELLED_WORD;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.NEXT_WORD;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PASTE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_CHARACTER;
+import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_FIELD_SUGGESTION;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_GRANULARITY;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_LINE;
 import static com.google.android.accessibility.braille.common.BrailleImeAction.PREVIOUS_MISSPELLED_WORD;
@@ -80,6 +83,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import androidx.annotation.StringRes;
 import com.google.android.accessibility.braille.common.BrailleImeAction;
+import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.braille.interfaces.ImeAction;
 import com.google.android.accessibility.brailleime.input.Gesture;
 import com.google.common.collect.ImmutableList;
@@ -103,6 +107,9 @@ public class SupportedCommand {
           .add(new SupportedCommand(NEXT_BRAILLE_TABLE, BASIC, KEYBOARD))
           .add(new SupportedCommand(EMOJI_SEARCH, BASIC, TYPING))
           .add(new SupportedCommand(DICTATE, BASIC, TYPING))
+          .add(new SupportedCommand(PREVIOUS_FIELD_SUGGESTION, BASIC, TYPING))
+          .add(new SupportedCommand(NEXT_FIELD_SUGGESTION, BASIC, TYPING))
+          .add(new SupportedCommand(CHOOSE_FIELD_SUGGESTION, BASIC, TYPING))
           .add(new SupportedCommand(NEXT_BRAILLE_MODE, BASIC, KEYBOARD))
           .add(new SupportedCommand(PREVIOUS_CHARACTER, CURSOR_MOVEMENT, CHARACTER))
           .add(new SupportedCommand(NEXT_CHARACTER, CURSOR_MOVEMENT, CHARACTER))
@@ -262,6 +269,11 @@ public class SupportedCommand {
     return BrailleImeGestureAction.getGesture(context, getBrailleImeAction());
   }
 
+  /** Gets the {@link Gesture} for the action among the one-handed gestures with oneHanded. */
+  public List<Gesture> getBrailleImeGesture(Context context, boolean oneHanded) {
+    return BrailleImeGestureAction.getGesture(context, getBrailleImeAction(), oneHanded);
+  }
+
   /** Gets the category of the action. */
   public Category getCategory() {
     return category;
@@ -279,7 +291,12 @@ public class SupportedCommand {
 
   /** Gets the description of the gesture. */
   public String getGestureDescription(Context context) {
-    List<Gesture> gestures = getBrailleImeGesture(context);
+    return getGestureDescription(context, BrailleUserPreferences.readOneHandedGestures(context));
+  }
+
+  /** Gets the description of the gesture, among the one-handed gestures with oneHanded. */
+  public String getGestureDescription(Context context, boolean oneHanded) {
+    List<Gesture> gestures = getBrailleImeGesture(context, oneHanded);
     if (gestures.isEmpty()) {
       return context.getResources().getString(R.string.bk_gesture_unassigned);
     }

@@ -18,13 +18,19 @@
   <string name="pref_brailleime_typing_sounds" translatable="false">pref_brailleime_typing_sounds</string>
   <string name="pref_brailleime_speak_submitting" translatable="false">pref_brailleime_speak_submitting</string>
   <string name="pref_brailleime_keep_open_after_sending" translatable="false">pref_brailleime_keep_open_after_sending</string>
+  <string name="pref_brailleime_announce_field_suggestions" translatable="false">pref_brailleime_announce_field_suggestions</string>
   <string name="pref_brailleime_return_to_previous_keyboard" translatable="false">pref_brailleime_return_to_previous_keyboard</string>
   <string name="pref_brailleime_capitalize_sentences" translatable="false">pref_brailleime_capitalize_sentences</string>
   <string name="pref_brailleime_quick_calibration" translatable="false">pref_brailleime_quick_calibration</string>
   <string name="pref_brailleime_dot_tracking" translatable="false">pref_brailleime_dot_tracking</string>
+  <string name="pref_brailleime_one_dot_at_a_time" translatable="false">pref_brailleime_one_dot_at_a_time</string>
+  <string name="pref_brailleime_one_handed_gestures" translatable="false">pref_brailleime_one_handed_gestures</string>
   <string name="pref_brailleime_layout_mode" translatable="false">pref_brailleime_layout_mode</string>
   <!-- Prefix of the keys for the orientation locks, one for each screen size and mode. -->
   <string name="pref_brailleime_orientation_lock" translatable="false">pref_brailleime_orientation_lock</string>
+  <!-- Settings entries for the orientation locks of this screen size. Not stored under these keys. -->
+  <string name="pref_brailleime_orientation_lock_screen_away_setting" translatable="false">pref_brailleime_orientation_lock_screen_away_setting</string>
+  <string name="pref_brailleime_orientation_lock_tabletop_setting" translatable="false">pref_brailleime_orientation_lock_tabletop_setting</string>
   <!-- Auto launch tutorial when opens Braille keyboard. -->
   <string name="pref_brailleime_auto_launch_tutorial" translatable="false">pref_brailleime_auto_launch_tutorial</string>
   <!-- How many times the keyboard has been exited (used by escape reminder). -->

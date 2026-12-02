@@ -47,6 +47,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.calls.CallerAnnouncer
 import com.google.android.accessibility.talkback.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
 import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter
 import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements
@@ -83,10 +84,16 @@ object NotificationReader {
   const val KEY_COMMAND_OVER_SPEECH = "pref_command_feedback_over_speech"
   /** The voice profile popups (toasts) are said with; empty for SandFly's. */
   const val KEY_POPUP_VOICE = "pref_popup_voice_profile"
+  /** The voice profile the caller of an incoming call is said with; empty for SandFly's. */
+  const val KEY_CALLER_VOICE = "pref_caller_voice_profile"
   /** Whether that voice talks over SandFly's speech instead of waiting for it to end. */
   const val KEY_POPUP_OVER_SPEECH = "pref_popup_over_speech"
   /** Whether a popup waits for the one before it, or replaces it. On by default. */
   const val KEY_POPUP_QUEUE = "pref_popup_queue"
+  /**
+   * Whether the result of a command waits for the one before it, or interrupts it. On by default.
+   */
+  const val KEY_COMMAND_QUEUE = "pref_command_feedback_queue"
   private const val LANGUAGE_WAIT_MS = 600L
   private const val MAX_REPEATING = 10
   private const val VOLUME_KEY_PAIR_MS = 400L
@@ -185,6 +192,8 @@ object NotificationReader {
   /** Notifications read while the screen was off, said again until it turns on. */
   private val repeating = mutableListOf<Readout>()
   private var focusRequest: AudioFocusRequest? = null
+  /** When a reading last gave back the audio focus it took, in uptime milliseconds. */
+  private var focusAbandonedAt = -1L
   private var volumeUpDownAt = 0L
   private var volumeDownDownAt = 0L
   /** The volume keys whose ups are taken, after both went down to stop speech, and until when. */
@@ -266,6 +275,7 @@ object NotificationReader {
           key == BatteryLevelAnnouncements.KEY_VOICE ||
           key == KEY_COMMAND_VOICE ||
           key == KEY_POPUP_VOICE ||
+          key == KEY_CALLER_VOICE ||
           key == NotificationSettings.Companion.Keys.APPS ||
           key == NotificationSettings.Companion.Keys.RULES ||
           key == VoiceProfiles.PREF_IDS ||
@@ -277,7 +287,11 @@ object NotificationReader {
       }
       // Turned back on, by any of its switches: the listener may have been released while it was
       // off.
-      if (key == NotificationSettings.Companion.Keys.ENABLED && prefs.getBoolean(key, true)) {
+      if (
+        (key == NotificationSettings.Companion.Keys.ENABLED && prefs.getBoolean(key, true)) ||
+          (key == context?.getString(R.string.pref_announce_caller_key) &&
+            CallerAnnouncer.parse(prefs.getString(key, null)) != CallerAnnouncer.Mode.OFF)
+      ) {
         context?.let { NotificationListService.onSandFlyStarted(it) }
       }
     }
@@ -573,13 +587,32 @@ object NotificationReader {
   @JvmStatic
   @MainThread
   fun callAllowedDuringDnd(event: AccessibilityEvent, notification: Notification): Boolean {
-    val context = context ?: return false
     val packageName = event.packageName?.toString() ?: return false
+    return callAllowedDuringDnd(packageName, notification)
+  }
+
+  /** Whether a call of [packageName] is announced while Do Not Disturb is on. */
+  @JvmStatic
+  @MainThread
+  fun callAllowedDuringDnd(packageName: String, notification: Notification): Boolean {
+    val context = context ?: return false
     return when (settings(context).dnd) {
       DndMode.ALL -> true
       DndMode.NONE -> false
       DndMode.ALLOWED ->
         NotificationListService.instance?.matchesInterruptionFilter(packageName, notification) == true
+    }
+  }
+
+  /** Whether a call is announced while Do Not Disturb is on, using a known listener check. */
+  @JvmStatic
+  @MainThread
+  fun callAllowedDuringDnd(allowedByFilter: Boolean): Boolean {
+    val context = context ?: return false
+    return when (settings(context).dnd) {
+      DndMode.ALL -> true
+      DndMode.NONE -> false
+      DndMode.ALLOWED -> allowedByFilter
     }
   }
 
@@ -732,9 +765,16 @@ object NotificationReader {
   @JvmStatic
   @MainThread
   fun noteCall(event: AccessibilityEvent, notification: Notification) {
+    val packageName = event.packageName?.toString() ?: return
+    noteCall(packageName, notification)
+  }
+
+  /** Records in the history an incoming call of [packageName]. */
+  @JvmStatic
+  @MainThread
+  fun noteCall(packageName: String, notification: Notification) {
     val context = context ?: return
     if (!settings(context).history) return
-    val packageName = event.packageName?.toString() ?: return
     val info = NotificationInfo.from(packageName, appName(context, packageName), notification)
     NotificationHistory.add(
       NotificationHistory.Entry(info, System.currentTimeMillis(), Outcome.CALL, info.content, emptyList())
@@ -1261,6 +1301,8 @@ object NotificationReader {
     val owner: CommandVoice,
     val voice: NotificationVoice,
     val over: Boolean,
+    /** The utterance group of the item, so that the texts of one group can be stopped alone. */
+    val group: Int,
     val callback: CommandVoice.Callback?,
   ) : NotificationVoice.Listener {
     var started = false
@@ -1303,7 +1345,10 @@ object NotificationReader {
    * popups. The speech controller does the muting, the filters, the history and the queue; this
    * says the text of an item in the profile's voice, and stops only what it said itself.
    */
-  private class FeedbackVoice(private val voiceKey: String, private val overSpeechKey: String) : CommandVoice {
+  private class FeedbackVoice(
+    private val voiceKey: String,
+    private val overSpeechKey: String?,
+  ) : CommandVoice {
     private fun chosenVoice(): NotificationVoice? {
       val context = context ?: return null
       val id = SharedPreferencesUtils.getSharedPreferences(context).getString(voiceKey, null).orEmpty()
@@ -1323,16 +1368,22 @@ object NotificationReader {
 
     override fun isOverSpeech(): Boolean {
       val context = context ?: return false
+      if (overSpeechKey == null) return false
       return SharedPreferencesUtils.getSharedPreferences(context).getBoolean(overSpeechKey, false)
     }
 
-    override fun say(text: CharSequence, callback: CommandVoice.Callback?) {
+    override fun say(
+      text: CharSequence,
+      group: Int,
+      usage: Int?,
+      callback: CommandVoice.Callback?,
+    ) {
       val voice = chosenVoice()
       if (voice == null) {
         callback?.onUnavailable()
         return
       }
-      val request = FeedbackSaid(this, voice, isOverSpeech(), callback)
+      val request = FeedbackSaid(this, voice, isOverSpeech(), group, callback)
       feedbackSaid += request
       // A text whose voice hasn't started in time is said in SandFly's voice, in the queue, rather
       // than after the speech that followed it. Said over SandFly's speech, it is dropped. It is
@@ -1352,12 +1403,20 @@ object NotificationReader {
       request.giveUp = giveUp
       handler.postDelayed(giveUp, FEEDBACK_START_MS)
       // Never flushed: the voice profile may be reading notifications too.
-      voice.speak(text, flush = false, locale = null, listener = request)
+      voice.speak(text, flush = false, locale = null, listener = request, usage = usage)
     }
 
     override fun stop(includingOverSpeech: Boolean) {
       for (request in feedbackSaid.toList()) {
         if (request.owner !== this) continue
+        if (request.over && !includingOverSpeech) continue
+        request.voice.stop(request)
+      }
+    }
+
+    override fun stopGroup(group: Int, includingOverSpeech: Boolean) {
+      for (request in feedbackSaid.toList()) {
+        if (request.owner !== this || request.group != group) continue
         if (request.over && !includingOverSpeech) continue
         request.voice.stop(request)
       }
@@ -1369,6 +1428,12 @@ object NotificationReader {
 
   /** The voice profile chosen for popups, for [SpeechControllerImpl]. */
   @JvmField val popupVoice: CommandVoice = FeedbackVoice(KEY_POPUP_VOICE, KEY_POPUP_OVER_SPEECH)
+
+  /**
+   * The voice profile chosen for the caller of an incoming call, for [SpeechControllerImpl]. It
+   * waits in the queue.
+   */
+  @JvmField val callerVoice: CommandVoice = FeedbackVoice(KEY_CALLER_VOICE, null)
 
   /**
    * Says [text] in voice profile [profile], empty for SandFly's speech, or in the notification
@@ -1563,6 +1628,7 @@ object NotificationReader {
           batteryVoice(context, settings),
           commandVoiceId(prefs),
           prefs.getString(KEY_POPUP_VOICE, null).orEmpty(),
+          prefs.getString(KEY_CALLER_VOICE, null).orEmpty(),
         ) +
           settings.apps.values.mapNotNull { it.voiceProfile } +
           settings.rules.flatMap { rule ->
@@ -1728,7 +1794,13 @@ object NotificationReader {
 
   private fun requestFocus() {
     val context = context ?: return
+    if (focusRequest != null) return
     val audio = context.getSystemService(AudioManager::class.java) ?: return
+    val sinceAbandoned =
+      if (focusAbandonedAt < 0) -1L else SystemClock.uptimeMillis() - focusAbandonedAt
+    // Only media playing now is paused: a paused player that holds focus may start playing when
+    // it gets focus back.
+    if (!MediaPause.shouldPause(context, sinceAbandoned)) return
     val request =
       AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
         .setAudioAttributes(
@@ -1746,6 +1818,7 @@ object NotificationReader {
   private fun abandonFocus() {
     val request = focusRequest ?: return
     focusRequest = null
+    focusAbandonedAt = SystemClock.uptimeMillis()
     context?.getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(request)
   }
 

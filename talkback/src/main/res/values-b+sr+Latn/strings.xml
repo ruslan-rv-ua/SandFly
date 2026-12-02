@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Resetuj sva podešavanja kašnjenja</string>
   <string name="title_pref_single_tap">Aktiviranje jednim dodirom</string>
   <string name="summary_pref_single_tap">Dodirnite jednom fokusiranu stavku da biste je aktivirali. Brže kretanje nego sa dvostrukim dodirom.</string>
+  <string name="summary_pref_single_tap_command">Dodir na fokusiranu stavku ili blizu nje pokreće komandu dvostrukog dodira</string>
+  <string name="title_pref_single_tap_distance">Udaljenost jednog dodira</string>
+  <string name="value_single_tap_distance_on_item">Na stavci</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Jedan dodir samo u okviru vremena između dodira</string>
+  <string name="message_focus_delay_single_tap">Kada je izabrano %1$s, uključuje se „Aktiviranje jednim dodirom“: dodir na fokusiranu stavku ili blizu nje pokreće komandu dvostrukog dodira, a dvostruki dodir ne radi ništa.</string>
   <string name="pref_verbosity_title">Obim govora</string>
   <string name="pref_punctuation_title">Izgovaraj interpunkciju i simbole</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokusa</string>
@@ -1677,6 +1686,10 @@
     <string name="title_pref_low_latency_audio">Zvuk sa malim kašnjenjem</string>
     <string name="summary_pref_low_latency_audio">Pušta zvukove i govor SandFly-a najbržom audio putanjom telefona da biste ih čuli ranije. Isključite ako se govor ili zvuci prekidaju ili zvuče pogrešno.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekundi (podrazumevano)</string>
+    <string name="value_focus_delay_10ms_no_delay">Bez kašnjenja (0,01 sekundi)</string>
+    <string name="value_focus_delay_25ms">0,025 sekundi</string>
+    <string name="value_focus_delay_50ms">0,05 sekundi</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekundi (podrazumevano)</string>
     <string name="value_focus_delay_300ms">0,3 sekunde</string>
     <string name="title_pref_lift_to_activate">Aktiviranje podizanjem prsta</string>
     <string name="summary_support_change_lift_to_activate">Promeni gde podizanje prsta aktivira stavku</string>
@@ -2265,6 +2278,7 @@
     <string name="two_finger_angle_gestures_title">Pod uglom sa 2 prsta</string>
     <string name="value_keyboard_phone_keymap">Raspored tastera za telefon s tastaturom</string>
     <string name="value_keyboard_phone_single_key_keymap">Telefon s tastaturom, pojedinačni tasteri</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Telefon s tastaturom, jedna ruka</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Otvori podešavanja tasterskih prečica</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Desni Alt</string>
@@ -2359,6 +2373,7 @@
     </plurals>
     <string name="title_continuous_copy">Neprekidno kopiranje</string>
     <string name="continuous_copy_save">Sačuvaj</string>
+    <string name="continuous_copy_select_more">Izaberi još</string>
     <string name="continuous_copy_no_focus">Nijedna stavka nije u fokusu</string>
     <string name="clipboard_history_select">Izaberi</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ponovi poslednju izgovorenu frazu sporije</string>
@@ -3027,4 +3042,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Zasebni efekti za ovaj izlaz</string>
     <string name="document_edge_edit_no_cursor">Nema kursora u ovom polju</string>
     <string name="keycombo_record_dialog_keys">Snimi Enter, Backspace i Esc</string>
+  <string name="confirm_delete">Izbriši</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Izbrisati <xliff:g id="count" example="1">%d</xliff:g> stavku?</item>
+        <item quantity="few">Izbrisati sve <xliff:g id="count" example="12">%d</xliff:g> stavke?</item>
+        <item quantity="other">Izbrisati svih <xliff:g id="count" example="12">%d</xliff:g> stavki?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Izbrisati <xliff:g id="count" example="1">%d</xliff:g> stavku?</item>
+        <item quantity="few">Izbrisati <xliff:g id="count" example="3">%d</xliff:g> stavke?</item>
+        <item quantity="other">Izbrisati <xliff:g id="count" example="3">%d</xliff:g> stavki?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Ova stavka</string>
+  <string name="continuous_copy_check_item_and_below">Ova stavka i sve ispod nje</string>
+  <string name="continuous_copy_check_same_type">Sve stavke ovog tipa</string>
+  <string name="continuous_copy_check_scope">Polje za potvrdu menja</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Sačuvaj, <xliff:g id="count" example="1">%1$s</xliff:g> znak</item>
+        <item quantity="few">Sačuvaj, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaka</item>
+        <item quantity="other">Sačuvaj, <xliff:g id="count" example="1,234">%1$s</xliff:g> znakova</item>
+    </plurals>
+  <string name="continuous_copy_selected">Izabrano: <xliff:g id="selected" example="15">%1$d</xliff:g> od <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopiranje. Dodirnite ekran da biste zaustavili.</string>
+  <string name="continuous_copy_stopped_selected">Kopiranje je zaustavljeno, izabrano: <xliff:g id="selected" example="15">%1$d</xliff:g> od <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Izbrisati sve naučene reči?</string>
+  <string name="shortcut_toggle_speech_dictionary">Uključi ili isključi rečnik govora</string>
+  <string name="speech_dictionary_now_off">Rečnik govora je isključen</string>
+  <string name="speech_dictionary_now_on">Rečnik govora je uključen</string>
+  <string name="title_pref_selector_per_app">Zapamti kontrolu čitanja u svakoj aplikaciji</string>
+  <string name="title_pref_speech_dictionary_on">Koristi rečnik govora</string>
+  <string name="shortcut_zoom_in">Uvećaj</string>
+  <string name="shortcut_zoom_out">Umanji</string>
 </resources>

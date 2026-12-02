@@ -879,6 +879,9 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         output.play()
         trackStartedAt = SystemClock.uptimeMillis()
         starting = true
+        // The mixer can run short while the track fills after it starts, which is not a buffer
+        // too small. Counted, it grew the buffer each time a sound followed a pause.
+        settleWrites = 2 * output.bufferSizeInFrames / burstFrames
         if (!fastPath) waking = true
       }
       true
@@ -899,6 +902,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         return false
       }
     if (count != buffer.size) return false
+    OutputMirror.audio(this, buffer, sampleRate)
     lastWrite = SystemClock.uptimeMillis()
     waking = false
     try {
@@ -908,6 +912,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     }
     return true
   }
+
+  /** The most the fast path's buffer grows to. */
+  private fun maxFastFrames(): Int =
+    maxOf(burstFrames * QUEUED_BURSTS, sampleRate * MAX_FAST_BUFFER_MS / 1000)
 
   private fun idleLimit(): Int =
     sampleRate * (if (microphoneInUse) MICROPHONE_IDLE_MS else IDLE_MS) / 1000
@@ -995,7 +1003,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     try {
       val fast = output.performanceMode == AudioTrack.PERFORMANCE_MODE_LOW_LATENCY
       output.setBufferSizeInFrames(
-        if (fast) maxOf(burstFrames * QUEUED_BURSTS, fastFrames)
+        if (fast) maxOf(burstFrames * QUEUED_BURSTS, minOf(fastFrames, maxFastFrames()))
         else sampleRate * SLOW_BUFFER_MS / 1000
       )
       underruns = output.underrunCount
@@ -1042,7 +1050,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         LogUtils.w(TAG, "Cannot find the media output: %s", e)
         return
       }
+    val moved = detour?.id != target?.id
     detour = target
+    if (moved) {
+      // The voice effects of each output follow where the track plays.
+      SpeechOutput.recheckAll()
+    }
     try {
       if (output.preferredDevice?.id == target?.id) {
         if (target == null || output.routedDevice?.type != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE) {
@@ -1081,7 +1094,9 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   /**
    * Grows the buffer after the mixer ran short, which otherwise pops, or crackles and slows audio
    * down. A full buffer delays new sound by its length, so it grows only as far as it has to: a
-   * burst at a time on the fast path, and double without it.
+   * burst at a time on the fast path, up to MAX_FAST_BUFFER_MS, and double without it. On the fast
+   * path the grown size was kept for the life of the process, and reached the whole capacity of
+   * the track, over 200 ms, so that sounds played well after the speech they came with.
    */
   private fun keepUp(output: AudioTrack) {
     val count = output.underrunCount
@@ -1094,9 +1109,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     if (count <= underruns) return
     underruns = count
     val size = output.bufferSizeInFrames
-    if (size >= output.bufferCapacityInFrames) return
+    val limit =
+      if (fastPath) minOf(maxFastFrames(), output.bufferCapacityInFrames)
+      else output.bufferCapacityInFrames
+    if (size >= limit) return
     val grown = if (fastPath) size + burstFrames else size * 2
-    output.setBufferSizeInFrames(minOf(grown, output.bufferCapacityInFrames))
+    output.setBufferSizeInFrames(minOf(grown, limit))
     settleWrites = 2 * output.bufferSizeInFrames / burstFrames
     if (fastPath) fastFrames = output.bufferSizeInFrames
     LogUtils.d(TAG, "Track ran short, now %d frames", output.bufferSizeInFrames)
@@ -1109,6 +1127,9 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private const val QUEUED_BURSTS = 2
     // Two periods of a typical mixer without the fast path.
     private const val SLOW_BUFFER_MS = 40
+    // The fast path's buffer at most, below the delay of speech from the engine's own track. A
+    // fast track that still runs short has its thread held up, which more buffer only delays.
+    private const val MAX_FAST_BUFFER_MS = 20
     // How long the audio thread waits for the engine's speech at a time, well within WRITE_STUCK_MS.
     private const val REST_MS = 100L
     private const val IDLE_MS = 2_000
@@ -1287,6 +1308,13 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       for (player in players) player.remake()
     }
 
+    /**
+     * The output the player for audio of [usage] sends its track to instead of where Android routes
+     * that audio, or null if it plays where Android routes it or there is no player.
+     */
+    @JvmStatic
+    fun detourFor(usage: Int): AudioDeviceInfo? = synchronized(instances) { instances[usage] }?.detour
+
     /** Whether a player sends its track to the media output, away from the earpiece. */
     @JvmStatic fun isAvoidingEarpiece(): Boolean = players().any { it.detour != null }
 
@@ -1306,6 +1334,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       val players = synchronized(instances) { instances.values.toList().also { instances.clear() } }
       for (player in players) player.shutdown()
       stopWatchingRoutes()
+      // A detour of the players ends with them.
+      SpeechOutput.recheckAll()
     }
 
     /**

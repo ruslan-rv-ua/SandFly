@@ -70,6 +70,35 @@ class BrailleImeGestureActionTest {
   }
 
   @Test
+  fun fieldSuggestionsAreHoldingDots56Or23AndSwiping() {
+    val expected =
+      mapOf(
+        BrailleImeAction.PREVIOUS_FIELD_SUGGESTION to Swipe.Direction.UP,
+        BrailleImeAction.NEXT_FIELD_SUGGESTION to Swipe.Direction.DOWN,
+        BrailleImeAction.CHOOSE_FIELD_SUGGESTION to Swipe.Direction.RIGHT,
+      )
+    for ((action, direction) in expected) {
+      val swipe = Swipe(direction, /* touchCount= */ 1)
+      val gestures =
+        listOf<Gesture>(
+          DotHoldSwipe(swipe, BrailleCharacter("56")),
+          DotHoldSwipe(swipe, BrailleCharacter("23")),
+        )
+      assertEquals(gestures, BrailleImeGestureAction.getDefaultGesture(action))
+      for (gesture in gestures) {
+        assertTrue(BrailleImeGestureAction.isValid(gesture))
+        assertEquals(listOf(action), BrailleImeGestureAction.getDefaultAction(gesture))
+      }
+      val command =
+        SupportedCommand.getSupportedCommands(RuntimeEnvironment.getApplication()).single {
+          it.brailleImeAction == action
+        }
+      assertEquals(SupportedCommand.Category.BASIC, command.category)
+      assertTrue(command.isEditable)
+    }
+  }
+
+  @Test
   fun noTwoActionsHaveTheSameDefaultGesture() {
     val owners = mutableMapOf<Gesture, BrailleImeAction>()
     for (action in BrailleImeAction.values().filter { it == it.rootAction }) {
@@ -79,5 +108,43 @@ class BrailleImeGestureActionTest {
         assertTrue("$action and $other share ${gesture.id}", other == null)
       }
     }
+  }
+
+  @Test
+  fun oneHandedGesturesKeepSwipesAndDropHeldDots() {
+    assertEquals(
+      listOf<Gesture>(Swipe(Swipe.Direction.RIGHT, /* touchCount= */ 1)),
+      BrailleImeGestureAction.getDefaultGesture(
+        BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM,
+        /* oneHanded= */ true,
+      ),
+    )
+    assertEquals(
+      listOf<Gesture>(UnassignedGesture()),
+      BrailleImeGestureAction.getDefaultGesture(BrailleImeAction.NEXT_WORD, /* oneHanded= */ true),
+    )
+    assertEquals(
+      listOf<Gesture>(Swipe(Swipe.Direction.RIGHT, /* touchCount= */ 4)),
+      BrailleImeGestureAction.getDefaultGesture(BrailleImeAction.DICTATE, /* oneHanded= */ true),
+    )
+    assertEquals(
+      listOf(BrailleImeAction.NEXT_BRAILLE_TABLE),
+      BrailleImeGestureAction.getDefaultAction(
+        Swipe(Swipe.Direction.UP, /* touchCount= */ 4),
+        /* oneHanded= */ true,
+      ),
+    )
+    assertTrue(
+      BrailleImeGestureAction.getDefaultAction(holdDot4SwipeRight, /* oneHanded= */ true).isEmpty()
+    )
+  }
+
+  @Test
+  fun oneHandedGesturesAreSwipesOfUpToFourFingers() {
+    val fourFingers = Swipe(Swipe.Direction.LEFT, /* touchCount= */ 4)
+    assertTrue(BrailleImeGestureAction.isValid(fourFingers, /* oneHanded= */ true))
+    assertTrue(!BrailleImeGestureAction.isValid(fourFingers, /* oneHanded= */ false))
+    assertTrue(!BrailleImeGestureAction.isValid(holdDot4SwipeRight, /* oneHanded= */ true))
+    assertTrue(BrailleImeGestureAction.isValid(holdDot4SwipeRight, /* oneHanded= */ false))
   }
 }

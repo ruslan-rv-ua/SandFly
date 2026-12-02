@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Reset all delay settings</string>
   <string name="title_pref_single_tap">Single-tap to activate</string>
   <string name="summary_pref_single_tap">Tap once on a focused item to activate. Faster navigation than double-tapping.</string>
+  <string name="summary_pref_single_tap_command">A tap on or near the focused item runs the double-tap command</string>
+  <string name="title_pref_single_tap_distance">Single-tap distance</string>
+  <string name="value_single_tap_distance_on_item">On the item</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Single-tap only within the time between taps</string>
+  <string name="message_focus_delay_single_tap">With %1$s, Single-tap to activate turns on: a tap on or near the focused item runs the double-tap command, and double-tap does nothing.</string>
   <string name="pref_verbosity_title">Verbosity</string>
   <string name="pref_punctuation_title">Speak punctuation and symbols</string>
   <string name="title_pref_category_manage_focus_indicator">Focus indicator</string>
@@ -1496,6 +1505,10 @@
     <string name="title_pref_low_latency_audio">Low-latency audio</string>
     <string name="summary_pref_low_latency_audio">Play SandFly\'s sounds and speech through the phone\'s fastest audio path, so you hear them sooner. Turn it off if speech or sounds break up or sound wrong.</string>
     <string name="value_focus_delay_150ms_default">0.15 seconds (default)</string>
+    <string name="value_focus_delay_10ms_no_delay">No delay (0.01 seconds)</string>
+    <string name="value_focus_delay_25ms">0.025 seconds</string>
+    <string name="value_focus_delay_50ms">0.05 seconds</string>
+    <string name="value_focus_delay_100ms_default">0.1 seconds (default)</string>
     <string name="value_focus_delay_300ms">0.3 seconds</string>
     <string name="title_pref_lift_to_activate">Lift to activate</string>
     <string name="summary_support_change_lift_to_activate">Change where lifting your finger activates an item</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 finger angle</string>
     <string name="value_keyboard_phone_keymap">Keyboard phone keymap</string>
     <string name="value_keyboard_phone_single_key_keymap">Keyboard phone single-key keymap</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Keyboard phone one-handed keymap</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Open keyboard shortcuts settings</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Right Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Continuous copy</string>
     <string name="continuous_copy_save">Save</string>
+    <string name="continuous_copy_select_more">Select more</string>
     <string name="continuous_copy_no_focus">No item has focus</string>
     <string name="clipboard_history_select">Select</string>
     <string name="title_repeat_last_spoken_phrase_slower">Repeat last spoken phrase slower</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Separate effects for this output</string>
     <string name="document_edge_edit_no_cursor">No cursor in this field</string>
     <string name="keycombo_record_dialog_keys">Record Enter, Backspace and Escape</string>
+  <string name="confirm_delete">Delete</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%d</xliff:g> items?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete <xliff:g id="count" example="3">%d</xliff:g> items?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">This item</string>
+  <string name="continuous_copy_check_item_and_below">This item and all below</string>
+  <string name="continuous_copy_check_same_type">All items of this type</string>
+  <string name="continuous_copy_check_scope">Check box changes</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">Save, <xliff:g id="count" example="1,234">%1$s</xliff:g> characters</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+  <string name="continuous_copy_started">Copying. Touch the screen to stop.</string>
+  <string name="continuous_copy_stopped_selected">Copy stopped, <xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Delete all learned words?</string>
+  <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
+  <string name="speech_dictionary_now_off">Speech dictionary off</string>
+  <string name="speech_dictionary_now_on">Speech dictionary on</string>
+  <string name="title_pref_selector_per_app">Remember reading control in each app</string>
+  <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
+  <string name="shortcut_zoom_in">Zoom in</string>
+  <string name="shortcut_zoom_out">Zoom out</string>
 </resources>

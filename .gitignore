@@ -27,6 +27,8 @@ talkback/build/
 utils/build/
 whisper/.cxx/
 whisper/build/
+hunspell/.cxx/
+hunspell/build/
 whisper-opencl/.cxx/
 luamemory/.cxx/
 shizuku/service/.cxx/

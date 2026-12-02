@@ -157,6 +157,8 @@ public class TalkBackPreferenceFilter {
         HIDDEN_ON_TV | HIDDEN_SETUP | HIDDEN_ON_XR),
     // Scripts run on phones only; the watch build has no Scripts screen to open.
     SCRIPTS(R.string.pref_scripts_key, HIDDEN_ON_WATCH),
+    // Place markers are on phones only; the watch build hides their reading control and commands.
+    PLACE_MARKERS(R.string.pref_place_markers_key, HIDDEN_ON_WATCH),
     // Only phones and tablets have SandFly's wallpaper.
     SANDFLY_WALLPAPER(R.string.pref_sandfly_wallpaper_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     SANDFLY_WALLPAPER_IMAGE(
@@ -186,6 +188,9 @@ public class TalkBackPreferenceFilter {
     TAP_HOLD_TIME(
         R.string.pref_tap_hold_time_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    ONE_FINGER_TAP_TIME(
+        R.string.pref_one_finger_tap_time_key,
+        HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPE_START_TIME(
         R.string.pref_swipe_start_time_key, HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPES_BEFORE_LIFT(
@@ -267,6 +272,7 @@ public class TalkBackPreferenceFilter {
         R.string.pref_reset_accessibility_audio_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on watches, so there is nothing to resume.
     RESUME_BACKTALK(R.string.pref_resume_backtalk_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    RESUME_VOLUME_KEY(R.string.pref_resume_volume_key_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on TVs too: the volume keys often go to the TV or a soundbar, and there
     // is no notification shade to resume from.
     CUSTOM_MENUS(R.string.pref_custom_menus_key, HIDDEN_ON_WATCH),
@@ -309,6 +315,21 @@ public class TalkBackPreferenceFilter {
     SANDFLY_KEYBOARD_DOUBLE_SPACE_PERIOD(
         R.string.pref_sandfly_keyboard_double_space_period_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_BRAILLE_INPUT(
+        R.string.pref_sandfly_keyboard_braille_input_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_BRAILLE_PRESSES(
+        R.string.pref_sandfly_keyboard_braille_presses_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_BRAILLE_KEYS(
+        R.string.pref_sandfly_keyboard_braille_keys_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_UEB_CONTRACTIONS(
+        R.string.pref_sandfly_keyboard_ueb_contractions_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_ABBREVIATIONS(
+        R.string.pref_sandfly_keyboard_abbreviations_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     SPEAK_PASSWORD_CHARACTERS(
         R.string.pref_speak_password_characters_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     SANDFLY_KEYBOARD_AUTOCORRECT(
@@ -328,6 +349,18 @@ public class TalkBackPreferenceFilter {
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     SANDFLY_KEYBOARD_DELETE_LEARNED_WORDS(
         R.string.pref_sandfly_keyboard_delete_learned_words_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_SPELL_CHECKER(
+        R.string.pref_sandfly_keyboard_spell_checker_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_SPELL_LANGUAGE(
+        R.string.pref_sandfly_keyboard_spell_language_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_DOWNLOAD_DICTIONARY(
+        R.string.pref_sandfly_keyboard_download_dictionary_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_DELETE_DICTIONARY(
+        R.string.pref_sandfly_keyboard_delete_dictionary_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     BRAILLE_DISPLAY(
         R.string.pref_brailledisplay_key,

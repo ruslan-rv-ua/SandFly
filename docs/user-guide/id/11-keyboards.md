@@ -345,7 +345,7 @@ Pada ketiga peta tombol:
 - Pintasan dengan Sym, Fn, atau Ctrl juga berfungsi di dalam kolom teks.
 - Tombol SandFly + L mengunci atau membuka kunci sentuhan pada Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, dan Shift + Z pada Peta tombol satu tombol ponsel berkeyboard. Lihat [](#touch).
 - Tombol SandFly + V menahan sentuhan pada item yang difokuskan, seperti tombol pesan suara di aplikasi perpesanan. Lihat [](#keyboards-touch-hold).
-- Tombol SandFly + Y mengeja kolom sandi yang sedang diedit. Lihat [](#keyboards-passwords).
+- Tombol SandFly + Y mengeja kolom sandi yang sedang diedit, dan Tombol SandFly + C mengaktifkan atau menonaktifkan mode pengeditan. Jika Alt adalah Tombol SandFly, pintasannya adalah Tombol SandFly + Shift + Spasi dan Tombol SandFly + Shift + Enter. Lihat [](#keyboards-passwords) dan [](#keyboards-editing-mode).
 
 Untuk daftar lengkap pintasan, lihat [](#appendix-keyboard-shortcuts).
 
@@ -370,6 +370,8 @@ Jika Sym menjadi tombol SandFly, lapisan simbol keyboard tidak tersedia dari Sym
 - **Ketikan tombol yang ditahan**: karakter yang diketik saat tombol ditahan dengan Keyboard SandFly.
 - **Karakter saat tombol ditekan dua kali**: karakter yang diketik saat tombol ditekan dua kali dengan Keyboard SandFly. Lihat [](#keyboards-double-press).
 - **Spasi dua kali mengetikkan titik**: dengan Keyboard SandFly, Spasi yang ditekan dua kali setelah sebuah kata mengetikkan titik dan spasi. Nonaktif secara default.
+- **Braille input**, **Braille key presses**, dan **Braille keys**: dengan Keyboard SandFly, enam tombol mengetikkan sel braille. **Braille input** nonaktif secara default. Lihat [](#keyboards-braille-input).
+- **UEB contractions** dan **Abbreviations**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **UEB contractions** nonaktif secara default. Lihat [](#keyboards-abbreviations).
 - **Koreksi otomatis**, **Saran kata**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly. **Koreksi otomatis** dan **Saran kata** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
 - **Ucapkan karakter sandi**: dengan Keyboard SandFly, di kolom sandi, SandFly mengucapkan setiap karakter yang diketik, dihapus, atau dilewati, alih-alih "butir". Nonaktif secara default. Lihat [](#keyboards-passwords).
 - **Setelan keyboard fisik Android**: membuka setelan keyboard fisik Android, seperti tata letak keyboard.
@@ -382,6 +384,8 @@ Keyboard SandFly adalah metode input untuk keyboard fisik. Keyboard ini tidak me
 - Tombol yang ditahan untuk mengetikkan karakter Alt tombol tersebut atau huruf kapitalnya.
 - Shift yang ditekan lalu dilepas sebelum sebuah tombol, sehingga tombol itu diketik dengan Shift, seperti di keyboard BlackBerry. Menekan dan melepas Shift sekali lagi sebelum tombol itu membatalkannya.
 - Penekanan dua kali untuk mengetikkan karakter lain, seperti G G untuk ğ, dan titik untuk Spasi yang ditekan dua kali.
+- Singkatan, termasuk kontraksi Unified English Braille, seperti td untuk today.
+- Input braille dengan enam tombol keyboard.
 - Pencarian emoji dan daftar simbol.
 - Mode pengeditan, tempat tombol tunggal memindahkan kursor serta memilih, menyalin, memotong, dan menempel.
 - Koreksi otomatis dan saran kata.
@@ -418,6 +422,42 @@ Saat **Spasi dua kali mengetikkan titik** aktif, Spasi yang ditekan dua kali set
 
 Penekanan dua kali tidak berlaku di kolom sandi.
 
+#### Input braille {#keyboards-braille-input}
+
+Dengan **Mengetik** > **Keyboard fisik** > **Braille input** aktif, enam tombol keyboard fisik menjadi tombol braille, dan Keyboard SandFly mengetikkan braille dengannya. Sel-selnya melalui tabel braille dan tingkat braille keyboard braille, sehingga braille kontraksi berfungsi seperti di layar. Lihat [](#braille-keyboard-languages). Braille input nonaktif secara default.
+
+**Braille keys** menentukan tombol mana yang menjadi titik:
+
+- **Perkins layout: F D S J K L**, default: F, D, dan S adalah titik 1, 2, dan 3, serta J, K, dan L adalah titik 4, 5, dan 6, seperti pada mesin braille Perkins. A dan titik koma adalah titik 7 dan 8. Dengan **One key at a time**, tombol-tombol ini juga dapat digunakan dengan satu tangan.
+- **Left hand: Q W E A S D**: Q, W, dan E adalah titik 1, 2, dan 3, serta A, S, dan D adalah titik 4, 5, dan 6.
+- **Right hand: Y U I H J K**: Y, U, dan I adalah titik 1, 2, dan 3, serta H, J, dan K adalah titik 4, 5, dan 6.
+
+Tombol-tombol ini adalah tombol keyboard AS, apa pun tata letak yang diketik keyboard.
+
+**Braille key presses** menentukan cara sel diketik:
+
+- **Keys together**, default: tekan tombol-tombol satu sel bersamaan. Sel diketik saat tombol terakhir dilepas.
+- **One key at a time**: setiap tombol braille menambahkan titiknya ke sel, dan SandFly mengucapkan titik-titiknya, seperti "dots 1 4". Tombol yang ditekan lagi menghapus titiknya. Spasi mengetikkan sel; Spasi tanpa titik mengetikkan spasi. Backspace mengosongkan sel, dan SandFly mengucapkan "No dots". Keyboard yang tidak dapat mendeteksi beberapa tombol sekaligus, seperti pada beberapa ponsel keyboard, mengetik braille dengan cara ini.
+
+Spasi mengetikkan spasi, serta Backspace dan Delete menghapus. Enter dan tombol lain menyelesaikan kata yang diketik dalam braille lalu menjalankan fungsinya, sehingga Enter tetap mengirim pesan atau membuat baris baru. Tombol huruf yang bukan tombol braille mengetikkan hurufnya. Tombol dengan Shift, Alt, Ctrl, atau pengubah lain diteruskan ke aplikasi dan SandFly seperti tanpa input braille.
+
+**Turn braille input on or off**, di kategori perintah **Pengeditan teks**, mengaktifkan atau menonaktifkan setelan ini, dan SandFly mengucapkan "Braille input on" atau "Braille input off". Perintah ini tidak memiliki pintasan default; tetapkan di **Pintasan keyboard**.
+
+Sel dan kata diucapkan sesuai setelan **Gema keyboard braille**. Lihat [](#typing-keyboard-echo). Input braille berlaku di kolom teks, tidak di kolom angka, telepon, dan tanggal.
+
+#### Singkatan {#keyboards-abbreviations}
+
+Dengan Keyboard SandFly, Spasi atau Enter setelah singkatan menggantinya dengan teks yang diwakilinya, dan SandFly mengucapkan teks itu. Tanda baca boleh ada di antaranya: td. lalu Spasi mengetikkan "today. ".
+
+- **Mengetik** > **Keyboard fisik** > **UEB contractions**, nonaktif secara default: kontraksi Unified English Braille, diketik dengan huruf sel-selnya. Ini mencakup wordsign alfabet, seperti b untuk but, c untuk can, dan x untuk it; ch untuk child, sh untuk shall, th untuk this, wh untuk which, ou untuk out, st untuk still, dan en untuk enough; serta shortform, seperti td untuk today, abv untuk above, dan brl untuk braille. Sel kontraksi di dalam shortform diketik sebagai hurufnya: sch untuk such, shd untuk should, themvs untuk themselves. Kontraksi dengan sel yang bukan huruf, seperti titik 5-6 + n untuk -ation, tidak dapat diketik. Shortform bet, ben, dan alt tidak disertakan karena merupakan kata tersendiri.
+- **Mengetik** > **Keyboard fisik** > **Abbreviations** mencantumkan singkatan yang Anda tambahkan. **Add an abbreviation** menambahkan satu: masukkan 1 hingga 32 huruf di **Abbreviation**, dan hingga 500 karakter dalam satu baris di **Text**. Pilih singkatan untuk **Edit** atau **Hapus**. Singkatan Anda didahulukan dari UEB contractions. Agar sebuah kontraksi tidak diperluas, tambahkan kontraksi itu dengan dirinya sendiri sebagai teks, seperti st untuk st.
+
+Singkatan yang diketik dengan huruf kecil diperluas apa adanya. Singkatan yang diketik dengan huruf kapital di awal hanya diperluas di awal kalimat, dengan huruf kapital: B untuk But. Singkatan yang diketik dengan huruf kapital semua, seperti TD, tetap seperti yang diketik. Singkatan hanya diperluas setelah spasi, tanda kutip atau kurung buka, atau di awal teks, sehingga e.g. dan 4th tetap seperti yang diketik. Wordsign dan shortform dapat diikuti 's, 'd, 'll, 're, dan 've: y'll untuk you'll, x's untuk it's.
+
+Untuk membatalkan perluasan, tekan Backspace tepat setelahnya. Singkatan kembali seperti yang diketik, dengan spasinya, dan SandFly mengucapkan "td, expansion undone".
+
+Dengan **Ucapkan saran** aktif, keyboard mengucapkan teks singkatan saat Anda mengetiknya. **Koreksi otomatis** membiarkan singkatan seperti yang diketik. Singkatan tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
+
 #### Menelusuri emoji dan memilih simbol {#keyboards-emoji}
 
 **Telusuri emoji** dan **Pilih simbol** membuka daftar di dalam kolom teks yang sedang diedit:
@@ -427,9 +467,9 @@ Penekanan dua kali tidak berlaku di kolom sandi.
 3. Tekan tombol panah, atau Tab dan Shift + Tab, untuk berpindah melalui hasil yang cocok. SandFly membacakan setiap hasil beserta posisinya, seperti "1 dari 5".
 4. Tekan Enter untuk mengetikkan karakter tersebut.
 
-Backspace menghapus huruf terakhir yang diketik, dan menutup daftar jika belum ada yang diketik. Kembali atau Escape menutup daftar. Jika Keyboard SandFly tidak sedang digunakan di kolom teks, perintah ini mengucapkan "Memerlukan Keyboard SandFly di kolom teks".
+Alt + Spasi beralih antara penelusuran emoji dan daftar simbol. Backspace menghapus huruf terakhir yang diketik, dan menutup daftar jika belum ada yang diketik. Kembali atau Escape menutup daftar. Jika Keyboard SandFly tidak sedang digunakan di kolom teks, perintah ini mengucapkan "Memerlukan Keyboard SandFly di kolom teks".
 
-Pada peta tombol ponsel berkeyboard, **Telusuri emoji** adalah Tombol SandFly + O, dan **Pilih simbol** adalah Alt + Spasi saat mengedit. Pada Zinwa Q25, Alt + Spasi juga membuka daftar simbol. Di peta tombol lain, Anda dapat menetapkannya di **Pintasan keyboard**, pada kategori **Pengeditan teks**.
+Pada peta tombol ponsel berkeyboard, **Telusuri emoji** adalah Tombol SandFly + O, dan **Pilih simbol** adalah Alt + Spasi saat mengedit. Pada Zinwa Q25, Alt + Spasi juga membuka daftar simbol. Jika Tombol SandFly adalah Alt, Tombol SandFly + O mengetik karakter di kolom teks; tekan Alt + Spasi, lalu Alt + Spasi lagi untuk penelusuran emoji. Di peta tombol lain, Anda dapat menetapkannya di **Pintasan keyboard**, pada kategori **Pengeditan teks**.
 
 #### Mode pengeditan {#keyboards-editing-mode}
 
@@ -448,13 +488,13 @@ Pada peta tombol ponsel berkeyboard, **Telusuri emoji** adalah Tombol SandFly + 
 - Tombol Delete menghapus.
 - Enter, Escape, atau Kembali menonaktifkan mode pengeditan.
 
-Tombol ketik lainnya tidak melakukan apa pun dalam mode pengeditan. Di kolom sandi, R mengucapkan "Tidak dibacakan di kolom sandi", dan C menyalin tanpa mengucapkan teksnya. Mode pengeditan memerlukan Keyboard SandFly. Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + C.
+Tombol ketik lainnya tidak melakukan apa pun dalam mode pengeditan. Di kolom sandi, R mengucapkan "Tidak dibacakan di kolom sandi", dan C menyalin tanpa mengucapkan teksnya. Mode pengeditan memerlukan Keyboard SandFly. Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + C, atau Tombol SandFly + Shift + Enter jika Alt adalah Tombol SandFly.
 
 #### Koreksi otomatis dan saran kata {#keyboards-word-suggestions}
 
 Keyboard SandFly dapat mengoreksi kata yang Anda ketik dan menyarankan kata untuknya. Keduanya nonaktif secara default, di **Mengetik** > **Keyboard fisik**:
 
-- **Koreksi otomatis**: saat Anda mengetik Spasi, tanda baca, atau Enter setelah kata yang salah eja, koreksinya menggantikan kata tersebut, dan SandFly mengucapkannya, seperti "receive, dikoreksi". Kata yang diawali huruf kapital di tengah kalimat, kata dengan huruf kapital setelah huruf pertama, dan kata yang diketik seluruhnya dengan huruf kapital dibiarkan seperti yang diketik. Dalam bahasa Inggris, i, im, dan dont menjadi I, I'm, dan don't.
+- **Koreksi otomatis**: saat Anda mengetik Spasi, tanda baca, atau Enter setelah kata yang salah eja, koreksinya menggantikan kata tersebut, dan SandFly mengucapkannya, seperti "receive, dikoreksi". Kata yang diawali huruf kapital di tengah kalimat, kata dengan huruf kapital setelah huruf pertama, dan kata yang diketik seluruhnya dengan huruf kapital dibiarkan seperti yang diketik. Kata yang ejaannya benar, seperti gestures dan swipes, dibiarkan seperti yang diketik. Dalam bahasa Inggris, i, im, dan dont menjadi I, I'm, dan don't.
 - **Saran kata**: saat Anda mengetik kata, Panah Atas dan Panah Bawah berpindah di antara koreksi dan kata yang lebih panjang yang diawali teks yang Anda ketik, seperti "keyboard, 1 dari 8" untuk "keyb". Di Zinwa Q25, trackpad mengirim tombol-tombol ini. Enter, atau klik trackpad, mengetikkan saran disertai spasi; Spasi atau tanda baca mengetikkannya diikuti karakter tersebut. Kembali atau Escape menutup daftar dan mempertahankan kata seperti yang diketik. Tombol lain menutup daftar dan menjalankan fungsinya, sehingga Backspace menghapus huruf dan huruf diketik. Saat tidak ada kata yang sedang diketik, setelah Spasi, tanda baca, atau perpindahan kursor, Panah Atas dan Panah Bawah berpindah di dalam teks seperti sebelumnya.
 
 **Ucapkan saran**: saat Anda mengetik kata, keyboard mengucapkan dengan nada lebih rendah koreksi yang akan diketik Spasi, seperti "receive, koreksi", atau jika tidak ada, saran kata pertama, seperti "keyboard" untuk "keyboa". Lanjutkan mengetik untuk mempertahankan kata, tekan Panah Bawah untuk saran lain, atau Spasi untuk mengambil koreksi. Tombol berikutnya menghentikan ucapan ini. Pilih kapan saran diucapkan:
@@ -475,6 +515,8 @@ Kata yang Anda ketik dan pilih mendapat peringkat lebih tinggi dalam saran. Kata
 
 **Bahasa daftar kata** mengatur bahasa kata: **Bahasa sistem** (default), atau salah satu dari bahasa Inggris (AS), Inggris (Inggris Raya), Jerman, Spanyol, Prancis, Portugis (Brasil), Portugis (Portugal), Hungaria, Turki, Rusia, Ukraina, dan Arab, masing-masing dicantumkan dengan namanya sendiri, seperti Deutsch. Tanpa daftar kata untuk bahasa sistem, tidak ada yang dikoreksi atau disarankan hingga Anda memilih salah satunya. Koreksi memperhitungkan tombol tata letak keyboard Anda: huruf yang diketik untuk tombol di sebelahnya dikoreksi lebih dulu. Huruf yang diketik tanpa aksennya, seperti fur untuk für, juga dikoreksi.
 
+**Mengetik** > **Spelling** berisi setelan pemeriksa ejaan, yang berlaku untuk keyboard SandFly, proofreading, keyboard braille, dan keyboard tulisan tangan, dengan atau tanpa keyboard fisik. **Spell checker** mengatur apa yang menentukan apakah ejaan kata benar: **Android spell checker** (default), yaitu pemeriksa ejaan yang dipilih di setelan Android, seperti milik Gboard; **Downloaded dictionary**, kamus Hunspell 0,5 hingga 9 MB yang Anda unduh di SandFly; atau **Off**, sehingga hanya daftar kata yang menentukan. Sebagian besar pemeriksa ejaan Android menerima setiap kata yang diketik dengan keyboard lain: milik Gboard hanya memeriksa saat Gboard menjadi keyboard saat ini, dan milik Samsung menerima setiap kata. SandFly memeriksanya dengan kata buatan dan tidak menggunakan pemeriksa seperti itu; daftar kata yang menentukan. **Spell checker language** mengatur bahasa yang diperiksa: **Word list language** (default), atau salah satu bahasa daftar kata, seperti English (UK) di ponsel yang disetel ke English (US). Dengan **Downloaded dictionary**, pilih **Download dictionary**, yang menampilkan bahasa dan ukurannya sebelum diunduh; sebelum itu, ejaan tidak diperiksa. Bersama kamus, diunduh juga model konteks bahasa tersebut, 1 hingga 2 MB, yang mengurutkan koreksi berdasarkan kata sebelumnya, apa pun pemeriksa ejaan yang dipilih. **Delete dictionary** menghapus keduanya. Dengan **Downloaded dictionary**, kamus juga menemukan kata yang salah eja untuk kontrol baca **Proofread**, petunjuk salah ketik, dan menu saran, juga di keyboard braille, dan keyboard tulisan tangan menempatkan kata yang ejaannya benar di urutan pertama di antara hasil bacaannya; jika tidak, semuanya menggunakan pemeriksa ejaan Android atau tidak ada, seperti sebelumnya. Selain itu, tidak ada yang diunduh.
+
 Koreksi otomatis dan saran kata tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
 
 Tanpa tombol panah, gunakan perintah **Saran kata berikutnya**, **Saran kata sebelumnya**, dan **Ketik saran kata**, di kategori **Pengeditan teks**. Perintah ini tidak memiliki pintasan default: tetapkan di **Pintasan keyboard**, tempat **Hanya saat mengedit** mempertahankan tombol untuk mengetik di tempat lain, atau tetapkan ke gerakan. **Ketik saran kata** mengetikkan saran yang terakhir diucapkan, atau saran pertama untuk kata yang diketik. Dengan sentuhan, tambahkan kontrol pembacaan **Saran kata**, di grup **Tindakan untuk item saat ini** pada **Kontrol pembacaan**: saat kata sedang diketik, geser ke atas atau ke bawah untuk berpindah di antara saran, lalu ketuk dua kali untuk mengetikkan saran yang diucapkan SandFly. Kontrol pembacaan ini nonaktif secara default dan memerlukan Android 11 atau yang lebih baru.
@@ -492,7 +534,7 @@ Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar, 
 
 Teks yang ditempel atau diisi otomatis, kolom yang dikosongkan, pilihan, dan perpindahan melewati lebih dari satu karakter diucapkan seperti sebelumnya, dengan butir.
 
-**Eja kolom sandi**, di kategori perintah **Pengeditan teks**, mengeja seluruh teks kolom sandi yang sedang diedit, setiap karakter beserta posisinya, seperti "1 huruf kapital P, 2 a, 3 di, 4 1". Huruf kapital selalu diucapkan sebagai "huruf kapital". Perintah ini bekerja baik **Ucapkan karakter sandi** aktif maupun nonaktif. Di kolom teks yang bukan kolom sandi, perintah ini mengucapkan "Bukan kolom sandi". Jika Keyboard SandFly tidak digunakan di kolom teks, perintah ini mengucapkan "Memerlukan keyboard SandFly di kolom teks". Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + Y. Di peta tombol lain, tetapkan di **Pintasan keyboard**. Anda juga dapat menetapkannya ke gerakan atau menambahkannya ke menu SandFly.
+**Eja kolom sandi**, di kategori perintah **Pengeditan teks**, mengeja seluruh teks kolom sandi yang sedang diedit, setiap karakter beserta posisinya, seperti "1 huruf kapital P, 2 a, 3 di, 4 1". Huruf kapital selalu diucapkan sebagai "huruf kapital". Perintah ini bekerja baik **Ucapkan karakter sandi** aktif maupun nonaktif. Di kolom teks yang bukan kolom sandi, perintah ini mengucapkan "Bukan kolom sandi". Jika Keyboard SandFly tidak digunakan di kolom teks, perintah ini mengucapkan "Memerlukan keyboard SandFly di kolom teks". Pada peta tombol ponsel berkeyboard, pintasannya adalah Tombol SandFly + Y, atau Tombol SandFly + Shift + Spasi jika Alt adalah Tombol SandFly. Di peta tombol lain, tetapkan di **Pintasan keyboard**. Anda juga dapat menetapkannya ke gerakan atau menambahkannya ke menu SandFly.
 
 Karakter sandi hanya diucapkan dengan dua cara ini. Karakter tersebut tidak disimpan untuk **Ulangi frasa yang terakhir diucapkan**, **Eja frasa yang terakhir diucapkan**, **Salin frasa yang terakhir diucapkan**, atau **Histori ucapan**, dan log SandFly hanya mencatat jumlah karakter di dalam kolom.
 

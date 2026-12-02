@@ -35,12 +35,14 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.database.ContentObserver;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.HandlerThread;
+import android.os.LocaleList;
 import android.os.Looper;
 import android.os.Message;
 import android.os.ParcelFileDescriptor;
@@ -60,6 +62,9 @@ import android.text.style.LocaleSpan;
 import android.text.style.TtsSpan;
 import android.util.Log;
 import android.util.Pair;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
@@ -85,20 +90,23 @@ import com.google.auto.value.AutoValue;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -108,6 +116,7 @@ import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BooleanSupplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -180,7 +189,56 @@ public class FailoverTextToSpeech {
   public void setVoice(Voice voice) {
     if (isReady()) {
       synchronized (ttsLock) {
-        tts.setVoice(voice);
+        setEngineVoice(voice);
+      }
+    }
+  }
+
+  /**
+   * Sets {@code voice} on {@link #tts} and keeps it in {@link #setOnEngine}. Call with {@link
+   * #ttsLock}.
+   */
+  private int setEngineVoice(Voice voice) {
+    int status = tts.setVoice(voice);
+    if (status == TextToSpeech.SUCCESS) {
+      setOnEngine = voice;
+    }
+    return status;
+  }
+
+  /**
+   * Sets {@code locale} on {@link #tts} and keeps it in {@link #setOnEngine}. Call with {@link
+   * #ttsLock}.
+   */
+  private int setEngineLanguage(Locale locale) {
+    int status = tts.setLanguage(locale);
+    if (!isNotAvailableStatus(status)) {
+      setOnEngine = locale;
+    }
+    return status;
+  }
+
+  /**
+   * Sets the voice or language last set on the engine in use again, after a lookup of languages
+   * over another connection to {@code engine}. Some engines, such as Jieshuo+, take the language
+   * last set on any connection for all speech, rather than the language sent with each text. Call
+   * on the main thread.
+   */
+  private void setEngineLanguageAgain(String engine) {
+    synchronized (ttsLock) {
+      @Nullable Object target = setOnEngine;
+      if (tts == null || !engine.equals(ttsEngine) || target == null) {
+        return;
+      }
+      try {
+        if (target instanceof Voice voice) {
+          tts.setVoice(voice);
+        } else if (target instanceof Locale locale) {
+          tts.setLanguage(locale);
+        }
+      } catch (RuntimeException e) {
+        // The engine may have stopped.
+        LogUtils.e(TAG, "Failed to set the language again: %s", e.toString());
       }
     }
   }
@@ -265,6 +323,15 @@ public class FailoverTextToSpeech {
   public static final String STREAM_VALUE_MEDIA = "media";
   public static final String STREAM_VALUE_RING = "ring";
   public static final String STREAM_VALUE_CALL = "call";
+
+  /** The setting of the volume the caller of a call is said at, "speech" for the speech volume. */
+  public static final String PREF_CALLER_STREAM_KEY = "pref_caller_stream";
+
+  /**
+   * The speech parameter that holds the audio usage of one text, when it isn't the one of SandFly's
+   * speech. {@link #usageForStream} gives the usages.
+   */
+  public static final String SPEECH_PARAM_USAGE = "sandfly_audio_usage";
 
   /** The volumes speech can use, in the order the reading control goes through them. */
   public static final List<String> STREAM_VALUES =
@@ -443,6 +510,32 @@ public class FailoverTextToSpeech {
           });
 
   /**
+   * Looks up the speech parameters of languages for {@link #localeParams}. Each instance runs at
+   * most one lookup for an engine at a time.
+   */
+  private static final ThreadPoolExecutor LOCALE_LOOKUP =
+      new ThreadPoolExecutor(
+          /* corePoolSize= */ 0,
+          /* maximumPoolSize= */ 2,
+          /* keepAliveTime= */ 10,
+          TimeUnit.SECONDS,
+          new SynchronousQueue<>(),
+          runnable -> {
+            Thread thread = new Thread(runnable, "TtsLocaleLookup");
+            thread.setDaemon(true);
+            return thread;
+          });
+
+  /** How long a lookup of languages waits for its connection to the engine. */
+  private static final long LOCALE_CONNECT_TIMEOUT_MS = 10_000;
+
+  /**
+   * The speech parameters of each language text is marked with, sent with its utterances instead
+   * of setting the language on the engine on the main thread.
+   */
+  private final LocaleSpeechParams localeParams;
+
+  /**
    * How long speech plays the usual way after the audio mode changes, such as when a call starts or
    * ends. Engines can say nothing about the first speech after the mode changes for longer than
    * {@link #ENGINE_HANG_MS}.
@@ -603,8 +696,14 @@ public class FailoverTextToSpeech {
   /** Whether Android could not make {@link #sessionEqualizer}. */
   private boolean sessionEqualizerFailed;
 
-  /** Finds the output speech plays on, for the voice effects of each output. */
+  /**
+   * Finds the output speech plays on, for the voice effects of each output. Made last in the
+   * constructor, so that its thread and callbacks aren't left running if an earlier step fails.
+   */
   private final SpeechOutput.Watcher speechOutput;
+
+  /** Whether any voice has separate effects for an output, so that speech checks the output. */
+  private volatile boolean outputEffectsUsed;
   public static final String PREF_SWITCH_LANGUAGES_KEY = "pref_switch_languages";
   public static final String PREF_SWITCH_DIALECTS_KEY = "pref_switch_dialects";
   private static final boolean SWITCH_LANGUAGES_DEFAULT = true;
@@ -633,6 +732,7 @@ public class FailoverTextToSpeech {
             || PREF_SPEECH_STREAM_KEY.equals(key)
             || PREF_ROUTE_FORCED_KEY.equals(key)) {
           applyAudioAttributes();
+          outputRouteChanged();
         } else if (CapturePolicy.PREF_KEEP_OFF_CASTS.equals(key)) {
           CapturePolicy.applyToProcess(FailoverTextToSpeech.this.context, sharedPrefs);
           applyAudioAttributes();
@@ -655,10 +755,12 @@ public class FailoverTextToSpeech {
           readLanguageSwitches(sharedPrefs);
         } else if (SpeechEqualizer.isKey(key)) {
           // Before profile settings, as each profile's equalizer is one of them.
+          outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(sharedPrefs);
           readEqualizer(sharedPrefs);
         } else if (VoiceProfiles.isProfileKey(key)) {
           readVoiceProfile(sharedPrefs);
           updateWarmEngines();
+          outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(sharedPrefs);
           readEqualizer(sharedPrefs);
         } else if (PREF_KEEP_PREVIOUS_ENGINE_KEY.equals(key)) {
           keepPreviousEngine = sharedPrefs.getBoolean(key, false);
@@ -779,6 +881,9 @@ public class FailoverTextToSpeech {
   /** Whether the engine in use was started for settings written by a settings profile. */
   private boolean engineForSettingsProfile;
 
+  /** Whether the engine in use was restarted, as after a failed request, rather than changed. */
+  private boolean engineRestarted;
+
   /** Whether the settings being written now are a settings profile's. */
   private static volatile BooleanSupplier settingsProfileWriting = () -> false;
 
@@ -864,6 +969,13 @@ public class FailoverTextToSpeech {
    */
   public FailoverTextToSpeech(Context context, boolean enableSpeechCache) {
     this.context = context;
+    localeParams =
+        new LocaleSpeechParams(
+            this::connectForLocales,
+            LOCALE_LOOKUP,
+            SystemClock::uptimeMillis,
+            SavedLocaleSpeechParams.of(context),
+            this::likelyLocales);
     ContextCompat.registerReceiver(
         context, mediaStateMonitor, mediaStateMonitor.getFilter(), RECEIVER_EXPORTED);
     if (enableSpeechCache) {
@@ -901,10 +1013,8 @@ public class FailoverTextToSpeech {
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     readEqualizer(prefs);
+    outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
-    speechOutput =
-        new SpeechOutput.Watcher(
-            context, () -> speechUsage(context), mHandler, this::readOutputEffects);
     CapturePolicy.applyToProcess(context, prefs);
     PowerManager power = context.getSystemService(PowerManager.class);
     screenOn = power == null || power.isInteractive();
@@ -921,6 +1031,13 @@ public class FailoverTextToSpeech {
     audioManager = (AudioManager) this.context.getSystemService(Context.AUDIO_SERVICE);
     lastAudioMode = AudioModes.current(audioManager);
     telephonyManager = (TelephonyManager) this.context.getSystemService(Context.TELEPHONY_SERVICE);
+    speechOutput =
+        new SpeechOutput.Watcher(
+            context,
+            () -> speechUsage(context),
+            () -> outputEffectsUsed,
+            mHandler,
+            this::readOutputEffects);
   }
 
   @VisibleForTesting(otherwise = VisibleForTesting.NONE)
@@ -1013,7 +1130,15 @@ public class FailoverTextToSpeech {
    * volume like a call, on the earpiece when no headset is connected.
    */
   public static int speechUsage(Context context) {
-    return switch (speechStream(context)) {
+    return usageForStream(speechStream(context));
+  }
+
+  /** The audio usage of a volume, one of {@link #STREAM_VALUES}; accessibility for any other. */
+  public static int usageForStream(@Nullable String stream) {
+    if (stream == null) {
+      return AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY;
+    }
+    return switch (stream) {
       case STREAM_VALUE_MEDIA -> AudioAttributes.USAGE_MEDIA;
       case STREAM_VALUE_RING -> AudioAttributes.USAGE_NOTIFICATION_RINGTONE;
       case STREAM_VALUE_CALL -> AudioAttributes.USAGE_VOICE_COMMUNICATION;
@@ -1022,12 +1147,94 @@ public class FailoverTextToSpeech {
   }
 
   public static int getSpeechAudioStream(Context context) {
-    return switch (speechStream(context)) {
+    return audioStreamOf(speechStream(context));
+  }
+
+  /** The audio stream of a volume, one of {@link #STREAM_VALUES}; accessibility for any other. */
+  public static int audioStreamOf(@Nullable String stream) {
+    if (stream == null) {
+      return AudioManager.STREAM_ACCESSIBILITY;
+    }
+    return switch (stream) {
       case STREAM_VALUE_MEDIA -> AudioManager.STREAM_MUSIC;
       case STREAM_VALUE_RING -> AudioManager.STREAM_RING;
       case STREAM_VALUE_CALL -> AudioManager.STREAM_VOICE_CALL;
       default -> AudioManager.STREAM_ACCESSIBILITY;
     };
+  }
+
+  /**
+   * The volume the caller of a call is said at, the accessibility, media or ring one, or null for
+   * the speech volume. The call volume is left out: it plays on the earpiece when no headset is
+   * connected. During a call, the caller is said at the speech volume.
+   */
+  public static @Nullable String callerStream(Context context) {
+    String chosen =
+        SharedPreferencesUtils.getSharedPreferences(context)
+            .getString(PREF_CALLER_STREAM_KEY, null);
+    if (chosen == null) {
+      return null;
+    }
+    AudioManager audioManager = context.getSystemService(AudioManager.class);
+    int mode = audioManager == null ? AudioManager.MODE_NORMAL : AudioModes.current(audioManager);
+    return callerStreamFor(chosen, mode);
+  }
+
+  /**
+   * The volume the caller is said at with Caller volume set to {@code chosen} in audio mode {@code
+   * audioMode}, or null for the speech volume: only while no call has the audio mode, as while the
+   * call rings.
+   */
+  @VisibleForTesting
+  static @Nullable String callerStreamFor(@Nullable String chosen, int audioMode) {
+    if (chosen == null || !STREAM_VALUES.contains(chosen) || STREAM_VALUE_CALL.equals(chosen)) {
+      return null;
+    }
+    return audioMode == AudioManager.MODE_NORMAL || audioMode == AudioManager.MODE_RINGTONE
+        ? chosen
+        : null;
+  }
+
+  /** The audio usage a text is said with, if it has one of its own. */
+  private static @Nullable Integer usageOf(@Nullable Bundle bundle) {
+    return parseUsage(bundle == null ? null : bundle.getString(SPEECH_PARAM_USAGE));
+  }
+
+  /** The audio usage a text is said with, if it has one of its own, from the speech params. */
+  @VisibleForTesting
+  static @Nullable Integer usageOf(@Nullable Map<String, String> params) {
+    return parseUsage(params == null ? null : params.get(SPEECH_PARAM_USAGE));
+  }
+
+  private static @Nullable Integer parseUsage(@Nullable String usage) {
+    if (usage == null) {
+      return null;
+    }
+    try {
+      return Integer.valueOf(usage);
+    } catch (NumberFormatException e) {
+      return null;
+    }
+  }
+
+  /**
+   * Speaks with the engine, at the volume of the text if it has one of its own. The engine reads
+   * the audio attributes when it is asked to speak, so they are set for this text and back to
+   * those of SandFly's speech after it.
+   */
+  private int engineSpeak(
+      CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
+    engineRequests.incrementAndGet();
+    @Nullable Integer usage = usageOf(bundle);
+    if (usage == null) {
+      return tts.speak(text, queueMode, bundle, utteranceId);
+    }
+    tts.setAudioAttributes(attributesFor(usage));
+    try {
+      return tts.speak(text, queueMode, bundle, utteranceId);
+    } finally {
+      applyAudioAttributes();
+    }
   }
 
   public static @Nullable String getSelectedEngine(Context context) {
@@ -1148,6 +1355,8 @@ public class FailoverTextToSpeech {
       return;
     }
     text = withSpanTextWritten(utteranceId, text);
+    // For every voice, the emoji and language voices too.
+    speechOutput.speechStarted();
 
     if (utteranceId != null
         && params.containsKey(EmojiSpeech.SPEECH_PARAM_EMOJI)
@@ -1299,6 +1508,7 @@ public class FailoverTextToSpeech {
         text,
         EmojiSpeech.rate() * defaultRate,
         defaultPitch,
+        usageOf(params),
         () ->
             speakNow(
                 text,
@@ -1372,6 +1582,7 @@ public class FailoverTextToSpeech {
         text,
         rateFactor * defaultRate,
         pitchFactor * defaultPitch,
+        usageOf(params),
         () ->
             speakNow(
                 text,
@@ -1679,6 +1890,7 @@ public class FailoverTextToSpeech {
     context.unregisterReceiver(screenReceiver);
     unregisterGoogleTtsFixCallbacks();
     endVoiceListings();
+    localeParams.shutdown();
     mHandler.removeCallbacksAndMessages(null);
 
     resolver.unregisterContentObserver(mSynthObserver);
@@ -1790,20 +2002,25 @@ public class FailoverTextToSpeech {
       boolean changeLocale = false;
       int queueMode = flushGlobalTtsQueue ? SPEECH_FLUSH_ALL : QUEUE_ADD;
       SpeechCacheManager speechCacheManager = usableSpeechCache();
+      LocaleSpeechParams.@Nullable Params languageParams = null;
       if (isLocaleAttached
           && speechCacheManager != null
           && speechCacheManager.hasCache(
               utteranceId, text, locale, queueMode, effectivePitch, effectiveRate)) {
         LogUtils.d(TAG, "cached speech available, don't need to change locale");
-      } else if (isLocaleAttached && !locale.equals(mLastUtteranceLocale)) {
-        localeInUse = attemptSetLanguage(locale);
-        if (localeInUse != null) {
-          mLastUtteranceLocale = locale;
+      } else if (isLocaleAttached) {
+        // The engine's language is left as it is. The utterance carries the language's parameters
+        // instead, once they are known; until then, or if the engine has no voice for it, it is
+        // spoken in the engine's language, as when setting the language failed.
+        if (locale.equals(previousLocale)) {
+          localeInUse = locale;
+        } else {
+          languageParams = ttsEngine == null ? null : localeParams.lookup(ttsEngine, locale);
+          localeInUse = languageParams != null ? locale : null;
+          if (languageParams == null) {
+            LogUtils.d(TAG, "Speaking %s without the parameters of %s", utteranceId, locale);
+          }
         }
-        changeLocale = true;
-      } else if (!isLocaleAttached && (mLastUtteranceLocale != null)) {
-        localeInUse = ensureSupportedLocale();
-        mLastUtteranceLocale = null;
         changeLocale = true;
       }
       int changeLocaleAction = Performance.CHANGE_LOCALE_NONE;
@@ -1837,6 +2054,7 @@ public class FailoverTextToSpeech {
           speak(
               text,
               locale,
+              languageParams,
               params,
               utteranceId,
               effectivePitch,
@@ -1873,6 +2091,7 @@ public class FailoverTextToSpeech {
   private int speak(
       CharSequence text,
       Locale locale,
+      LocaleSpeechParams.@Nullable Params languageParams,
       Map<String, String> params,
       String utteranceId,
       float pitch,
@@ -1887,6 +2106,10 @@ public class FailoverTextToSpeech {
       for (String key : params.keySet()) {
         bundle.putString(key, params.get(key));
       }
+    }
+    if (languageParams != null) {
+      // Overrides the language the engine is set to, for this utterance only.
+      languageParams.putInto(bundle);
     }
 
     bundle.putInt(SpeechParam.PITCH, (int) (pitch * 100));
@@ -1918,7 +2141,6 @@ public class FailoverTextToSpeech {
       locale = getUsedLocale();
     }
 
-    speechOutput.speechStarted();
     return speakWithCacheOrTts(utteranceId, text, queueMode, locale, bundle);
   }
 
@@ -1952,6 +2174,14 @@ public class FailoverTextToSpeech {
     if (sessionEqualizer != null) {
       sessionEqualizer.release();
       sessionEqualizer = null;
+    }
+  }
+
+  /** Finds the output again, as the usage it is found for changed. */
+  @SuppressWarnings("ConstantConditions") // Null while the constructor runs.
+  private void outputRouteChanged() {
+    if (speechOutput != null) {
+      speechOutput.routeChanged();
     }
   }
 
@@ -2260,7 +2490,6 @@ public class FailoverTextToSpeech {
       synchronized (ttsLock) {
         cachedTtsLocale = null;
         unsupportedLocales.clear();
-        mLastUtteranceLocale = null;
         missingVoice = null;
         if (profile == null) {
           // Backtalk default sets only a language, which can fail, so start from the engine's own
@@ -2268,7 +2497,7 @@ public class FailoverTextToSpeech {
           try {
             Voice engineDefault = tts.getDefaultVoice();
             if (engineDefault != null) {
-              tts.setVoice(engineDefault);
+              setEngineVoice(engineDefault);
             }
           } catch (RuntimeException e) {
             // The engine may have stopped.
@@ -2303,14 +2532,13 @@ public class FailoverTextToSpeech {
       return null;
     }
     synchronized (ttsLock) {
-      mLastUtteranceLocale = null;
       cachedTtsLocale = null;
       unsupportedLocales.clear();
       try {
         // Each step is tried in turn, since a voice the engine lists can still fail to be set,
         // and the engine would otherwise keep the voice it had, such as another profile's.
         Voice voice = findVoice(profile.voice());
-        if (voice != null && tts.setVoice(voice) == TextToSpeech.SUCCESS) {
+        if (voice != null && setEngineVoice(voice) == TextToSpeech.SUCCESS) {
           LogUtils.i(TAG, "Voice profile voice: %s", voice.getName());
           clearUnsetProfileVoice();
           cachedTtsLocale = voice.getLocale();
@@ -2325,7 +2553,7 @@ public class FailoverTextToSpeech {
         }
         if (!profile.language().isEmpty()) {
           Locale language = Locale.forLanguageTag(profile.language());
-          if (!isNotAvailableStatus(tts.setLanguage(language))) {
+          if (!isNotAvailableStatus(setEngineLanguage(language))) {
             LogUtils.i(TAG, "Voice profile language: %s", language);
             cachedTtsLocale = language;
             return language;
@@ -2333,7 +2561,7 @@ public class FailoverTextToSpeech {
           LogUtils.w(TAG, "Voice profile language %s is not available", language);
         }
         Voice engineDefault = tts.getDefaultVoice();
-        if (engineDefault != null && tts.setVoice(engineDefault) == TextToSpeech.SUCCESS) {
+        if (engineDefault != null && setEngineVoice(engineDefault) == TextToSpeech.SUCCESS) {
           LogUtils.i(TAG, "Voice profile voice: engine default %s", engineDefault.getName());
           cachedTtsLocale = engineDefault.getLocale();
           return cachedTtsLocale;
@@ -2402,6 +2630,17 @@ public class FailoverTextToSpeech {
   private static boolean isEngineBusy(String engine) {
     synchronized (BUSY_ENGINES) {
       return BUSY_ENGINES.containsKey(engine);
+    }
+  }
+
+  /** Marks {@code engine} busy and returns true, or returns false if it is busy already. */
+  private static boolean markEngineBusyIfFree(String engine) {
+    synchronized (BUSY_ENGINES) {
+      if (BUSY_ENGINES.containsKey(engine)) {
+        return false;
+      }
+      BUSY_ENGINES.put(engine, 1);
+      return true;
     }
   }
 
@@ -2623,6 +2862,13 @@ public class FailoverTextToSpeech {
         partialVoices = null;
         // A language the engine refused may be one it has since installed and now lists.
         unsupportedLocales.clear();
+        Set<String> voiceNames = new HashSet<>();
+        for (Voice voice : voices) {
+          if (voice != null) {
+            voiceNames.add(voice.getName());
+          }
+        }
+        localeParams.onVoicesListed(voiceNames);
         // A missing voice is looked for again only if it has been installed since.
         if (missingVoice != null && findVoice(voices, missingVoice) != null) {
           missingVoice = null;
@@ -2725,17 +2971,7 @@ public class FailoverTextToSpeech {
             suspendQueue.clear();
             for (SpeakRequest speakRequest : suspendQueueCopy) {
               LogUtils.d(TAG, "consume suspend queue speakRequest= %s: ", speakRequest);
-              mHandler.post(
-                  () -> {
-                    if (isReady()) {
-                      attemptSetLanguage(speakRequest.locale);
-                      ttsSpeak(
-                          speakRequest.text,
-                          speakRequest.queueMode,
-                          speakRequest.bundle,
-                          utteranceId);
-                    }
-                  });
+              mHandler.post(() -> speakSuspended(speakRequest));
             }
             mHandler.onUtteranceCompleted(utteranceId, /* success= */ true);
           } else if (state == SpeechCachePlayer.STATE_STOPPED) {
@@ -2745,6 +2981,22 @@ public class FailoverTextToSpeech {
       };
 
   private final List<SpeakRequest> suspendQueue = Collections.synchronizedList(new ArrayList<>());
+
+  /**
+   * Speaks a request that waited for cached speech, under its own utterance ID, so that its own
+   * start and end are reported. One the engine can't take is reported interrupted.
+   */
+  private void speakSuspended(SpeakRequest request) {
+    if (isReady()) {
+      // The bundle carries the parameters of a language the engine isn't set to, so the engine's
+      // language isn't set here, on the main thread.
+      if (ttsSpeak(request.text, request.queueMode, request.bundle, request.utteranceId)
+          == TextToSpeech.SUCCESS) {
+        return;
+      }
+    }
+    utteranceProgressCallback.onStop(request.utteranceId, true);
+  }
 
   /**
    * Speaks the text with cache if possible, otherwiase fallback to {@link
@@ -2782,33 +3034,28 @@ public class FailoverTextToSpeech {
         SpeakRequest speakRequest = new SpeakRequest(locale, text, queueMode, bundle, utteranceId);
         suspendQueue.add(speakRequest);
         return TextToSpeech.SUCCESS;
-      } else {
-        LogUtils.d(
-            TAG,
-            "speaking cache, speak %s now and clean queue size %s: ",
-            utteranceId,
-            suspendQueue.size());
-        notifyInterruptedForSuspendQueue();
-        // speak next speech immediately
-        if (speechCacheManager.speakWithSpeechCachePlayer(
-            utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-          engineRequests.incrementAndGet();
-          tts.speak("", SPEECH_FLUSH_ALL, null);
-          return TextToSpeech.SUCCESS;
-        }
-        LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-        return speakInChunks(text, queueMode, bundle, utteranceId, locale);
       }
-    } else {
-      if (speechCacheManager.speakWithSpeechCachePlayer(
-          utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-        engineRequests.incrementAndGet();
-        tts.speak("", SPEECH_FLUSH_ALL, null);
-        return TextToSpeech.SUCCESS;
-      }
-      LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-      return speakInChunks(text, queueMode, bundle, utteranceId, locale);
+      LogUtils.d(
+          TAG,
+          "speaking cache, speak %s now and clean queue size %s: ",
+          utteranceId,
+          suspendQueue.size());
+      notifyInterruptedForSuspendQueue();
     }
+    if (usageOf(bundle) != null) {
+      // Text with an audio usage of its own, such as the caller of a call, isn't played from the
+      // cache, whose player has the usage of SandFly's speech. It still stops the cached speech.
+      if (queueMode != TextToSpeech.QUEUE_ADD) {
+        speechCacheManager.stopSpeaking();
+      }
+    } else if (speechCacheManager.speakWithSpeechCachePlayer(
+        utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
+      engineRequests.incrementAndGet();
+      tts.speak("", SPEECH_FLUSH_ALL, null);
+      return TextToSpeech.SUCCESS;
+    }
+    LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
+    return speakInChunks(text, queueMode, bundle, utteranceId, locale);
   }
 
   /** Marks the utterance ID of one piece of a split utterance. */
@@ -2847,19 +3094,36 @@ public class FailoverTextToSpeech {
   /**
    * Speaks long text as pieces of a sentence or phrase, so a later utterance can interrupt it
    * quickly. See {@link SpeechChunker}. The pieces report progress as the one original utterance:
-   * see {@link #toOriginal}. The {@link #PREF_SPEAK_IN_PHRASES_KEY} setting turns this off.
+   * see {@link #toOriginal}. The {@link #PREF_SPEAK_IN_PHRASES_KEY} setting turns this off. With
+   * it off, text of {@link TextToSpeech#getMaxSpeechInputLength()} characters or more is still
+   * sent in pieces, as engines reject it. Text can grow past that after {@link
+   * FeedbackProcessingUtils#splitLongText}, as when punctuation names are written in.
    */
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
+    Locale chunkLocale = locale == null ? Locale.getDefault() : locale;
     List<Integer> starts =
-        utteranceId == null || !speaksInPhrases()
-            ? Collections.singletonList(0)
-            : SpeechChunker.chunkStarts(text, locale == null ? Locale.getDefault() : locale);
+        utteranceId != null && speaksInPhrases()
+            ? SpeechChunker.chunkStarts(text, chunkLocale)
+            : SpeechChunker.limitStarts(
+                text, chunkLocale, TextToSpeech.getMaxSpeechInputLength() - 1);
     if (starts.size() <= 1) {
       if (utteranceId != null) {
         progressEstimator.onQueued(utteranceId, text, requestRate, ttsEngine);
       }
       return ttsSpeak(text, queueMode, bundle, utteranceId);
+    }
+    if (utteranceId == null) {
+      for (int i = 0; i < starts.size(); i++) {
+        int end = i == starts.size() - 1 ? text.length() : starts.get(i + 1);
+        int result =
+            ttsSpeak(
+                text.subSequence(starts.get(i), end), i == 0 ? queueMode : QUEUE_ADD, bundle, null);
+        if (result != TextToSpeech.SUCCESS) {
+          return result;
+        }
+      }
+      return TextToSpeech.SUCCESS;
     }
     for (int i = 0; i < starts.size(); i++) {
       int start = starts.get(i);
@@ -2895,10 +3159,9 @@ public class FailoverTextToSpeech {
    */
   private int ttsSpeak(
       CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
-    @Nullable LowLatencyAudio player = lowLatencyPlayer();
+    @Nullable LowLatencyAudio player = lowLatencyPlayer(usageOf(bundle));
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
-      engineRequests.incrementAndGet();
-      return tts.speak(text, queueMode, bundle, utteranceId);
+      return engineSpeak(text, queueMode, bundle, utteranceId);
     }
     watchForEngineHang(queueMode, utteranceId);
     if (queueMode != QUEUE_ADD) {
@@ -2957,15 +3220,13 @@ public class FailoverTextToSpeech {
       // The engine speaks as usual but at no volume, and Backtalk plays the copy of its audio.
       Bundle silent = new Bundle(bundle);
       silent.putFloat(SpeechParam.VOLUME, 0f);
-      engineRequests.incrementAndGet();
-      result = tts.speak(text, queueMode, silent, utteranceId);
+      result = engineSpeak(text, queueMode, silent, utteranceId);
     }
     if (result != TextToSpeech.SUCCESS) {
       stream.discard();
       lowLatencyStreams.remove(utteranceId);
       lowLatencyRequests.remove(utteranceId);
-      engineRequests.incrementAndGet();
-      return tts.speak(text, queueMode, bundle, utteranceId);
+      return engineSpeak(text, queueMode, bundle, utteranceId);
     }
     return result;
   }
@@ -3051,8 +3312,11 @@ public class FailoverTextToSpeech {
     return changedAt != 0 && SystemClock.uptimeMillis() - changedAt < AUDIO_MODE_SETTLE_MS;
   }
 
-  /** The player for speech, or null if speech should play the usual way. */
-  private @Nullable LowLatencyAudio lowLatencyPlayer() {
+  /**
+   * The player for speech, or null if speech should play the usual way. {@code usage} is the audio
+   * usage of one text with a volume of its own, or null for the speech volume.
+   */
+  private @Nullable LowLatencyAudio lowLatencyPlayer(@Nullable Integer usage) {
     if (!lowLatencyAudio
         || LowLatencyAudio.isMicrophoneInUse()
         || inCall()
@@ -3062,12 +3326,12 @@ public class FailoverTextToSpeech {
         || (ttsEngine != null && enginesWithoutFileAudio.contains(ttsEngine))) {
       return null;
     }
-    return LowLatencyAudio.get(context, speechAttributes());
+    return LowLatencyAudio.get(context, speechAttributes(usage));
   }
 
-  private AudioAttributes speechAttributes() {
+  private AudioAttributes speechAttributes(@Nullable Integer usage) {
     return new AudioAttributes.Builder()
-        .setUsage(speechUsage(context))
+        .setUsage(usage != null ? usage : speechUsage(context))
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build();
   }
@@ -3788,8 +4052,7 @@ public class FailoverTextToSpeech {
           }
           for (int i = 0; i < ids.size(); i++) {
             LowLatencyRequest said = requests.get(i);
-            engineRequests.incrementAndGet();
-            tts.speak(said.text(), QUEUE_ADD, said.bundle(), RESPOKEN_ID_PREFIX + ids.get(i));
+            engineSpeak(said.text(), QUEUE_ADD, said.bundle(), RESPOKEN_ID_PREFIX + ids.get(i));
           }
         });
   }
@@ -4177,9 +4440,8 @@ public class FailoverTextToSpeech {
     synchronized (ttsLock) {
       oldVoices = engineVoices;
       cachedTtsLocale = null;
+      setOnEngine = null;
       unsupportedLocales.clear();
-      // An engine kept started may have another language set.
-      mLastUtteranceLocale = null;
       engineVoices = voices;
       if (voices != null) {
         // Voices kept with a started engine are listed again by the first menu a minute later, so
@@ -4194,6 +4456,7 @@ public class FailoverTextToSpeech {
     }
 
     final boolean isSwitchingEngines = (tts != null);
+    @Nullable String engineBefore = ttsEngine;
 
     if (isSwitchingEngines) {
       if (ttsEngine != null && !ttsEngine.equals(engine)) {
@@ -4224,6 +4487,10 @@ public class FailoverTextToSpeech {
     }
 
     updateDefaultLocale();
+    if (ttsEngine != null && !forVoiceProfile) {
+      // A voice profile's engine speaks no text marked with a language.
+      localeParams.prepare(ttsEngine);
+    }
 
     applyAudioAttributes();
 
@@ -4231,6 +4498,7 @@ public class FailoverTextToSpeech {
 
     engineForVoiceProfile = forVoiceProfile;
     engineForSettingsProfile = forSettingsProfile;
+    engineRestarted = isSwitchingEngines && ttsEngine != null && ttsEngine.equals(engineBefore);
     for (FailoverTtsListener mListener : listeners) {
       mListener.onTtsInitialized(isSwitchingEngines, engine);
     }
@@ -4379,15 +4647,17 @@ public class FailoverTextToSpeech {
     if (tts == null) {
       return;
     }
-    int usage = speechUsage(context);
-    tts.setAudioAttributes(
-        CapturePolicy.applyTo(
-                new AudioAttributes.Builder()
-                    .setUsage(usage)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .setFlags(AudioAttributes.FLAG_LOW_LATENCY),
-                SharedPreferencesUtils.getSharedPreferences(context))
-            .build());
+    tts.setAudioAttributes(attributesFor(speechUsage(context)));
+  }
+
+  private AudioAttributes attributesFor(int usage) {
+    return CapturePolicy.applyTo(
+            new AudioAttributes.Builder()
+                .setUsage(usage)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .setFlags(AudioAttributes.FLAG_LOW_LATENCY),
+            SharedPreferencesUtils.getSharedPreferences(context))
+        .build();
   }
 
   private @Nullable String getTargetEngine() {
@@ -4590,6 +4860,11 @@ public class FailoverTextToSpeech {
     return engineForSettingsProfile;
   }
 
+  /** Whether the engine in use is the one before it, restarted, as after a failed request. */
+  public boolean isEngineRestarted() {
+    return engineRestarted;
+  }
+
   /** Sets what tells whether the settings being written now are a settings profile's. */
   public static void setSettingsProfileWriting(BooleanSupplier writing) {
     settingsProfileWriting = writing;
@@ -4666,11 +4941,6 @@ public class FailoverTextToSpeech {
    */
   private @Nullable Locale mDefaultLocale = null;
 
-  /**
-   * The locale specified by the last utterance with {@link #speak(CharSequence, Locale, float,
-   * float, HashMap, int, float, boolean, boolean)}.
-   */
-  private @Nullable Locale mLastUtteranceLocale = null;
 
   // TODO: Replace it with cachedTtsLocale.
   /**
@@ -4685,6 +4955,12 @@ public class FailoverTextToSpeech {
    * to avoid redundant calls and improve performance.
    */
   private @Nullable Locale cachedTtsLocale;
+
+  /**
+   * The {@link Voice} or {@link Locale} last set on {@link #tts}, or null if none was since it
+   * started. Guarded by {@code ttsLock}.
+   */
+  private @Nullable Object setOnEngine;
 
   /**
    * Locales the engine rejected, with the uptime when it did, so that text marked with a language
@@ -4792,20 +5068,141 @@ public class FailoverTextToSpeech {
       return false;
     }
     synchronized (ttsLock) {
-      if (textLocale != null) {
-        Locale actualLocale = attemptSetLanguage(textLocale);
-        if (actualLocale == null) {
+      Bundle synthesisParams = params;
+      if (textLocale != null && !textLocale.equals(getUsedLocale())) {
+        // As for speech: the engine's language is left as it is, so that this thread doesn't hold
+        // ttsLock while the engine answers. Speech isn't kept in another language than its own,
+        // so it is made only once the language's parameters are known.
+        LocaleSpeechParams.@Nullable Params languageParams =
+            ttsEngine == null ? null : localeParams.lookup(ttsEngine, textLocale);
+        if (languageParams == null) {
           return false;
         }
-        mLastUtteranceLocale = actualLocale;
+        synthesisParams = new Bundle(params);
+        languageParams.putInto(synthesisParams);
       }
       // Use getter to override it in testing.
       engineRequests.incrementAndGet();
-      if (getEngineInstance().synthesizeToFile(text, params, file, utteranceId)
+      if (getEngineInstance().synthesizeToFile(text, synthesisParams, file, utteranceId)
           == TextToSpeech.SUCCESS) {
         return true;
       }
       return false;
+    }
+  }
+
+  /**
+   * Connects to {@code engine} for {@link #localeParams}, on its lookup thread, or returns null
+   * while the engine in use doesn't answer or another connection to the engine is open, as
+   * Android sets up an app's engine connections in turn. The engine stays busy until the
+   * connection is closed.
+   */
+  private LocaleSpeechParams.@Nullable Connection connectForLocales(String engine)
+      throws Exception {
+    long quietSince = engineQuietSince;
+    if ((quietSince != 0 && SystemClock.uptimeMillis() - quietSince > ENGINE_QUIET_FOR_LISTING_MS)
+        || !markEngineBusyIfFree(engine)) {
+      return null;
+    }
+    TextToSpeech connection = null;
+    try {
+      CountDownLatch connected = new CountDownLatch(1);
+      AtomicInteger initStatus = new AtomicInteger(TextToSpeech.ERROR);
+      connection =
+          new TextToSpeech(
+              context,
+              status -> {
+                initStatus.set(status);
+                connected.countDown();
+              },
+              engine);
+      if (!connected.await(LOCALE_CONNECT_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+          || initStatus.get() != TextToSpeech.SUCCESS) {
+        throw new IllegalStateException("not connected, status " + initStatus.get());
+      }
+      // A connection falls back to another engine when it can't reach the one asked for.
+      String reached = TextToSpeechCompatUtils.getCurrentEngine(connection);
+      if (reached != null && !engine.equals(reached)) {
+        throw new IllegalStateException("connected to " + reached);
+      }
+    } catch (Throwable t) {
+      closeLocaleConnection(engine, connection);
+      throw t;
+    }
+    TextToSpeech open = connection;
+    return new LocaleSpeechParams.Connection() {
+      private boolean languageSet;
+
+      @Override
+      public LocaleSpeechParams.@Nullable Params resolve(Locale locale) {
+        languageSet = true;
+        // The same calls as setLanguage on the engine in use, on this connection's own settings.
+        if (isNotAvailableStatus(open.setLanguage(locale))) {
+          return null;
+        }
+        return LocaleSpeechParams.Params.of(open.getVoice());
+      }
+
+      @Override
+      public void close() {
+        closeLocaleConnection(engine, open);
+        if (languageSet) {
+          // On the connection in use, after this one is closed, so that it is set last.
+          mHandler.post(() -> setEngineLanguageAgain(engine));
+        }
+      }
+    };
+  }
+
+  /**
+   * The languages text is likely to be marked with, for {@link #localeParams} to look up when an
+   * engine connects: those in Voices by language, the device's languages and the languages of the
+   * enabled keyboards, each also without its country. Called on its lookup thread.
+   */
+  private Collection<Locale> likelyLocales() {
+    Set<Locale> locales = new LinkedHashSet<>();
+    List<Locale> found = new ArrayList<>();
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    for (String tag : LanguageVoices.languages(prefs)) {
+      found.add(Locale.forLanguageTag(tag));
+    }
+    LocaleList system = Resources.getSystem().getConfiguration().getLocales();
+    for (int i = 0; i < system.size(); i++) {
+      found.add(system.get(i));
+    }
+    InputMethodManager keyboards = context.getSystemService(InputMethodManager.class);
+    if (keyboards != null) {
+      for (InputMethodInfo keyboard : keyboards.getEnabledInputMethodList()) {
+        for (InputMethodSubtype subtype :
+            keyboards.getEnabledInputMethodSubtypeList(
+                keyboard, /* allowsImplicitlyEnabledSubtypes= */ true)) {
+          String tag = subtype.getLanguageTag();
+          if (!TextUtils.isEmpty(tag)) {
+            found.add(Locale.forLanguageTag(tag));
+          }
+        }
+      }
+    }
+    for (Locale locale : found) {
+      if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
+        continue;
+      }
+      locales.add(locale);
+      locales.add(new Locale(locale.getLanguage()));
+    }
+    return locales;
+  }
+
+  /** Closes a connection of {@link #connectForLocales}, and marks its engine not busy. */
+  private static void closeLocaleConnection(String engine, @Nullable TextToSpeech connection) {
+    try {
+      if (connection != null) {
+        connection.shutdown();
+      }
+    } catch (Throwable t) {
+      // Closing anyway.
+    } finally {
+      onEngineBusy(engine, /* busy= */ false);
     }
   }
 
@@ -4820,7 +5217,7 @@ public class FailoverTextToSpeech {
           && SystemClock.uptimeMillis() - rejectedAt < UNSUPPORTED_LOCALE_RETRY_MS) {
         return TextToSpeech.LANG_NOT_SUPPORTED;
       }
-      int status = tts.setLanguage(locale);
+      int status = setEngineLanguage(locale);
       LogUtils.d(TAG, "set ttsLocale: %s with status %s", locale, status);
       if (isNotAvailableStatus(status)) {
         unsupportedLocales.put(locale, SystemClock.uptimeMillis());
@@ -4837,7 +5234,6 @@ public class FailoverTextToSpeech {
     dumpLogger.log(" cachedTtsLocale=%s", getUsedLocale());
     dumpLogger.log(" mDefaultLocale=%s", toLanguageTag(mDefaultLocale));
     dumpLogger.log(" mSystemLocale=%s", toLanguageTag(mSystemLocale));
-    dumpLogger.log(" mLastUtteranceLocale=%s", toLanguageTag(mLastUtteranceLocale));
     dumpLogger.log(" getVoice=%s", getTtsVoice());
     if (speechCacheManager != null) {
       speechCacheManager.dumpCachedSpeechInfo(dumpLogger);
@@ -4897,7 +5293,6 @@ public class FailoverTextToSpeech {
     if (tts == null) {
       return null;
     }
-    mLastUtteranceLocale = null;
     final Locale preferredLocale = (mDefaultLocale != null ? mDefaultLocale : mSystemLocale);
     try {
       final int status = setTtsLocale(preferredLocale);

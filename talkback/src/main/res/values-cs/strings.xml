@@ -74,6 +74,15 @@
   <string name="reset_latency_settings_title">Resetovat všechna nastavení prodlev</string>
   <string name="title_pref_single_tap">Aktivovat jedním klepnutím</string>
   <string name="summary_pref_single_tap">Označenou položku aktivovat jedním klepnutím. Rychlejší procházení než dvojitým klepnutím.</string>
+  <string name="summary_pref_single_tap_command">Klepnutí na označenou položku nebo do její blízkosti spustí příkaz dvojitého klepnutí</string>
+  <string name="title_pref_single_tap_distance">Vzdálenost jednoho klepnutí</string>
+  <string name="value_single_tap_distance_on_item">Na položce</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Jedno klepnutí jen v rámci času mezi klepnutími</string>
+  <string name="message_focus_delay_single_tap">Při volbě %1$s se zapne „Aktivovat jedním klepnutím“: klepnutí na označenou položku nebo do její blízkosti spustí příkaz dvojitého klepnutí a dvojité klepnutí nedělá nic.</string>
   <string name="pref_verbosity_title">Míra popisnosti</string>
   <string name="pref_punctuation_title">Vyslovovat interpunkci a symboly</string>
   <string name="title_pref_category_manage_focus_indicator">Indikátor výběru</string>
@@ -633,6 +642,10 @@
   <string name="value_typing_long_press_3000ms">3 sekundy (výchozí)</string>
   <string name="value_typing_long_press_5000ms">5 sekund</string>
   <string name="value_touch_explore_time_out_150ms">0,15 sekundy</string>
+  <string name="value_focus_delay_10ms_no_delay">Bez prodlevy (0,01 sekundy)</string>
+  <string name="value_focus_delay_25ms">0,025 sekundy</string>
+  <string name="value_focus_delay_50ms">0,05 sekundy</string>
+  <string name="value_focus_delay_100ms_default">0,1 sekundy (výchozí)</string>
   <string name="value_touch_explore_time_out_200ms">0,2 sekundy</string>
   <string name="value_touch_explore_time_out_250ms">0,25 sekundy</string>
   <string name="value_touch_explore_time_out_300ms">0,3 sekundy (výchozí)</string>
@@ -2087,6 +2100,7 @@
     <string name="two_finger_angle_gestures_title">2 prsty pod úhlem</string>
     <string name="value_keyboard_phone_keymap">Mapování kláves pro telefon s klávesnicí</string>
     <string name="value_keyboard_phone_single_key_keymap">Jednoklávesové mapování pro telefon</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mapování pro telefon pro jednu ruku</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Otevřít nastavení klávesových zkratek</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Pravý Alt</string>
@@ -2184,6 +2198,7 @@
     </plurals>
     <string name="title_continuous_copy">Souvislé kopírování</string>
     <string name="continuous_copy_save">Uložit</string>
+    <string name="continuous_copy_select_more">Vybrat další</string>
     <string name="continuous_copy_no_focus">Žádná položka nemá fokus</string>
     <string name="clipboard_history_select">Vybrat</string>
     <string name="title_repeat_last_spoken_phrase_slower">Opakovat poslední vyslovenou větu pomaleji</string>
@@ -2853,4 +2868,38 @@
     <string name="title_pref_speech_equalizer_output_separate">Samostatné efekty pro tento výstup</string>
     <string name="document_edge_edit_no_cursor">V tomto poli není kurzor</string>
     <string name="keycombo_record_dialog_keys">Zaznamenávat klávesy Enter, Backspace a Esc</string>
+  <string name="confirm_delete">Smazat</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Smazat <xliff:g id="count" example="1">%d</xliff:g> položku?</item>
+        <item quantity="few">Smazat všechny <xliff:g id="count" example="12">%d</xliff:g> položky?</item>
+        <item quantity="many">Smazat všech <xliff:g id="count" example="12">%d</xliff:g> položky?</item>
+        <item quantity="other">Smazat všech <xliff:g id="count" example="12">%d</xliff:g> položek?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Smazat <xliff:g id="count" example="1">%d</xliff:g> položku?</item>
+        <item quantity="few">Smazat <xliff:g id="count" example="3">%d</xliff:g> položky?</item>
+        <item quantity="many">Smazat <xliff:g id="count" example="3">%d</xliff:g> položky?</item>
+        <item quantity="other">Smazat <xliff:g id="count" example="3">%d</xliff:g> položek?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Tato položka</string>
+  <string name="continuous_copy_check_item_and_below">Tato položka a všechny pod ní</string>
+  <string name="continuous_copy_check_same_type">Všechny položky tohoto typu</string>
+  <string name="continuous_copy_check_scope">Zaškrtávací políčko mění</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Uložit, <xliff:g id="count" example="1">%1$s</xliff:g> znak</item>
+        <item quantity="few">Uložit, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaky</item>
+        <item quantity="many">Uložit, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaku</item>
+        <item quantity="other">Uložit, <xliff:g id="count" example="1,234">%1$s</xliff:g> znaků</item>
+    </plurals>
+  <string name="continuous_copy_selected">Vybráno <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopírování. Dotykem obrazovky ho zastavíte.</string>
+  <string name="continuous_copy_stopped_selected">Kopírování zastaveno, vybráno <xliff:g id="selected" example="15">%1$d</xliff:g> z <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Smazat všechna naučená slova?</string>
+  <string name="shortcut_toggle_speech_dictionary">Zapnout nebo vypnout slovník řeči</string>
+  <string name="speech_dictionary_now_off">Slovník řeči vypnutý</string>
+  <string name="speech_dictionary_now_on">Slovník řeči zapnutý</string>
+  <string name="title_pref_selector_per_app">Pamatovat si ovládání čtení v každé aplikaci</string>
+  <string name="title_pref_speech_dictionary_on">Používat slovník řeči</string>
+  <string name="shortcut_zoom_in">Přiblížit</string>
+  <string name="shortcut_zoom_out">Oddálit</string>
 </resources>

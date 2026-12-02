@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Réinitialiser tous les paramètres de délai</string>
   <string name="title_pref_single_tap">Toucher une fois pour activer</string>
   <string name="summary_pref_single_tap">Touchez une fois un élément mis en évidence pour l\'activer. La navigation est plus rapide que lorsque vous touchez deux fois.</string>
+  <string name="summary_pref_single_tap_command">Un toucher sur l\'élément mis en évidence ou près de celui-ci exécute la commande du double toucher</string>
+  <string name="title_pref_single_tap_distance">Distance du toucher unique</string>
+  <string name="value_single_tap_distance_on_item">Sur l\'élément</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Toucher unique seulement dans le délai entre les touchers</string>
+  <string name="message_focus_delay_single_tap">Avec %1$s, « Toucher une fois pour activer » est activé : un toucher sur l\'élément mis en évidence ou près de celui-ci exécute la commande du double toucher, et le double toucher ne fait rien.</string>
   <string name="pref_verbosity_title">Verbosité</string>
   <string name="pref_punctuation_title">Ponctuation et symboles</string>
   <string name="title_pref_category_manage_focus_indicator">Indicateur de mise en évidence</string>
@@ -1497,6 +1506,10 @@
     <string name="title_pref_low_latency_audio">Audio à faible latence</string>
     <string name="summary_pref_low_latency_audio">Émettre les sons et la parole de SandFly par le chemin audio le plus rapide du téléphone, pour réduire le délai. Désactivez cette option si la parole ou les sons sont saccadés ou déformés.</string>
     <string name="value_focus_delay_150ms_default">0,15 seconde (par défaut)</string>
+    <string name="value_focus_delay_10ms_no_delay">Aucun délai (0,01 seconde)</string>
+    <string name="value_focus_delay_25ms">0,025 seconde</string>
+    <string name="value_focus_delay_50ms">0,05 seconde</string>
+    <string name="value_focus_delay_100ms_default">0,1 seconde (par défaut)</string>
     <string name="value_focus_delay_300ms">0,3 seconde</string>
     <string name="title_pref_lift_to_activate">Soulever le doigt pour activer</string>
     <string name="summary_support_change_lift_to_activate">Modifier où le fait de soulever le doigt active un élément</string>
@@ -2264,6 +2277,7 @@
     <string name="two_finger_angle_gestures_title">Deux doigts en angle</string>
     <string name="value_keyboard_phone_keymap">Mappage du clavier pour téléphone à clavier</string>
     <string name="value_keyboard_phone_single_key_keymap">Mappage à touches uniques pour téléphone à clavier</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Mappage à une main pour téléphone à clavier</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Ouvrir les paramètres des raccourcis clavier</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt droite</string>
@@ -2358,6 +2372,7 @@
     </plurals>
     <string name="title_continuous_copy">Copie continue</string>
     <string name="continuous_copy_save">Enregistrer</string>
+    <string name="continuous_copy_select_more">Sélectionner plus</string>
     <string name="continuous_copy_no_focus">Aucun élément sélectionné</string>
     <string name="clipboard_history_select">Sélectionner</string>
     <string name="title_repeat_last_spoken_phrase_slower">Répéter plus lentement la dernière expression énoncée</string>
@@ -3026,4 +3041,35 @@
     <string name="title_pref_speech_equalizer_output_separate">Effets distincts pour cette sortie</string>
     <string name="document_edge_edit_no_cursor">Aucun curseur dans ce champ</string>
     <string name="keycombo_record_dialog_keys">Enregistrer Entrée, Retour arrière et Échap</string>
+  <string name="confirm_delete">Supprimer</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Supprimer <xliff:g id="count" example="1">%d</xliff:g> élément ?</item>
+        <item quantity="many">Supprimer les <xliff:g id="count" example="12">%d</xliff:g> éléments ?</item>
+        <item quantity="other">Supprimer les <xliff:g id="count" example="12">%d</xliff:g> éléments ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Supprimer <xliff:g id="count" example="1">%d</xliff:g> élément ?</item>
+        <item quantity="many">Supprimer <xliff:g id="count" example="3">%d</xliff:g> éléments ?</item>
+        <item quantity="other">Supprimer <xliff:g id="count" example="3">%d</xliff:g> éléments ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Cet élément</string>
+  <string name="continuous_copy_check_item_and_below">Cet élément et tous ceux en dessous</string>
+  <string name="continuous_copy_check_same_type">Tous les éléments de ce type</string>
+  <string name="continuous_copy_check_scope">La case à cocher modifie</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Enregistrer, <xliff:g id="count" example="1">%1$s</xliff:g> caractère</item>
+        <item quantity="many">Enregistrer, <xliff:g id="count" example="1,234">%1$s</xliff:g> caractères</item>
+        <item quantity="other">Enregistrer, <xliff:g id="count" example="1,234">%1$s</xliff:g> caractères</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> sur <xliff:g id="total" example="17">%2$d</xliff:g> sélectionnés</string>
+  <string name="continuous_copy_started">Copie en cours. Touchez l\'écran pour arrêter.</string>
+  <string name="continuous_copy_stopped_selected">Copie arrêtée, <xliff:g id="selected" example="15">%1$d</xliff:g> sur <xliff:g id="total" example="17">%2$d</xliff:g> sélectionnés</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Supprimer tous les mots appris ?</string>
+  <string name="shortcut_toggle_speech_dictionary">Activer ou désactiver le dictionnaire vocal</string>
+  <string name="speech_dictionary_now_off">Dictionnaire vocal désactivé</string>
+  <string name="speech_dictionary_now_on">Dictionnaire vocal activé</string>
+  <string name="title_pref_selector_per_app">Mémoriser la commande de lecture pour chaque application</string>
+  <string name="title_pref_speech_dictionary_on">Utiliser le dictionnaire vocal</string>
+  <string name="shortcut_zoom_in">Zoom avant</string>
+  <string name="shortcut_zoom_out">Zoom arrière</string>
 </resources>

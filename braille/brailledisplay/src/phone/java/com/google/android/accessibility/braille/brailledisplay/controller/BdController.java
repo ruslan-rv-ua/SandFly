@@ -22,6 +22,7 @@ import static com.google.android.accessibility.braille.brltty.BrailleInputEvent.
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.content.SharedPreferences;
+import com.google.android.accessibility.utils.output.OutputMirror;
 import android.database.ContentObserver;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
@@ -93,6 +94,21 @@ public class BdController implements Controller {
   private BehaviorIme behaviorIme;
   private AlertDialog someBrailleCommandUnavailableDialog;
   private boolean destroyed;
+  private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+  /**
+   * Text from another device under remote control, shown as SandFly shows a node's text. Set as
+   * {@link OutputMirror#getBrailleSink} while a display runs.
+   */
+  private final kotlin.jvm.functions.Function1<CharSequence, kotlin.Unit> brailleSink =
+      text -> {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+          showMirroredText(text);
+        } else {
+          mainHandler.post(() -> showMirroredText(text));
+        }
+        return kotlin.Unit.INSTANCE;
+      };
 
   public BdController(
       Context context,
@@ -110,7 +126,6 @@ public class BdController implements Controller {
             new ImeStatusProvider(),
             translatorManager,
             new CellsContentManagerDotDisplayer());
-
     BehaviorNodeText behaviorNodeText = new BehaviorNodeText();
     BehaviorScreenReader behaviorScreenReaderAction = new BehaviorScreenReader();
     behaviorIme = new BehaviorIme();
@@ -143,6 +158,7 @@ public class BdController implements Controller {
     overlayDisplay.start(displayer.getDeviceProperties().getNumTextCells());
     cellsContentManager.start(displayer.getDeviceProperties().getNumTextCells());
     eventManager.onActivate();
+    OutputMirror.setBrailleSink(brailleSink);
     DisplayKeyCapture.setDisplayActive(true);
     if (isBrailleKeyboardActivated()) {
       getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
@@ -230,6 +246,10 @@ public class BdController implements Controller {
   @Override
   public void onStop() {
     BrailleDisplayLog.v(TAG, "onStop");
+    if (OutputMirror.getBrailleSink() == brailleSink) {
+      OutputMirror.setBrailleSink(null);
+    }
+    mainHandler.removeCallbacksAndMessages(null);
     DisplayKeyCapture.setDisplayActive(false);
     brailleSharedPrefs().unregisterOnSharedPreferenceChangeListener(hideScreenKeyboardListener);
     if (inputMethodObserverRegistered) {
@@ -472,6 +492,14 @@ public class BdController implements Controller {
   /** Whether any keyboard is onscreen. */
   public boolean isOnscreenKeyboardActive() {
     return talkBackForBrailleDisplay.isOnscreenKeyboardActive();
+  }
+
+  private void showMirroredText(CharSequence text) {
+    // A display that stopped after the text was posted shows nothing.
+    if (!destroyed && isDisplayerReady()) {
+      cellsContentManager.setContent(
+          new CellsContent(text), CellsContentConsumer.Reason.NAVIGATE_TO_NEW_NODE);
+    }
   }
 
   private boolean isDisplayerReady() {

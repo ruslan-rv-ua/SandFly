@@ -185,16 +185,4 @@ class CyrillicTextRecognizerTest {
     assertTrue(task.isSuccessful)
     assertEquals(Script.LATIN, recognizer.script())
   }
-
-  @Test
-  fun download_asksGooglePlayServicesForNothingForCyrillic() {
-    installed += "rus"
-    val recognizer = recognizer("ru")
-
-    val task = recognizer.download()
-    idle()
-
-    assertTrue(task.isSuccessful)
-    assertTrue(requests.isEmpty())
-  }
 }

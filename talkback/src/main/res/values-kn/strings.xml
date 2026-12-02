@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">ಎಲ್ಲಾ ವಿಳಂಬ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ರೀಸೆಟ್ ಮಾಡಿ</string>
   <string name="title_pref_single_tap">ಸಕ್ರಿಯಗೊಳಿಸಲು ಸಿಂಗಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ</string>
   <string name="summary_pref_single_tap">ಸಕ್ರಿಯಗೊಳಿಸುವುದಕ್ಕಾಗಿ ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನ ಮೇಲೆ ಒಂದು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ. ಡಬಲ್-ಟ್ಯಾಪ್ ಮಾಡುವುದಕ್ಕಿಂತ ವೇಗವಾದ ನ್ಯಾವಿಗೇಶನ್.</string>
+  <string name="summary_pref_single_tap_command">ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನ ಮೇಲೆ ಅಥವಾ ಅದರ ಹತ್ತಿರ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಡಬಲ್-ಟ್ಯಾಪ್ ಕಮಾಂಡ್ ರನ್ ಆಗುತ್ತದೆ</string>
+  <string name="title_pref_single_tap_distance">ಸಿಂಗಲ್-ಟ್ಯಾಪ್ ದೂರ</string>
+  <string name="value_single_tap_distance_on_item">ಐಟಂನ ಮೇಲೆ</string>
+  <string name="value_single_tap_distance_5mm">0.5 ಸೆಂ.ಮೀ</string>
+  <string name="value_single_tap_distance_10mm">1 ಸೆಂ.ಮೀ</string>
+  <string name="value_single_tap_distance_15mm">1.5 ಸೆಂ.ಮೀ</string>
+  <string name="value_single_tap_distance_20mm">2 ಸೆಂ.ಮೀ</string>
+  <string name="title_pref_single_tap_within_tap_time">ಟ್ಯಾಪ್‌ಗಳ ನಡುವಿನ ಸಮಯದೊಳಗೆ ಮಾತ್ರ ಸಿಂಗಲ್-ಟ್ಯಾಪ್</string>
+  <string name="message_focus_delay_single_tap">%1$s ಆಯ್ಕೆ ಮಾಡಿದಾಗ, “ಸಕ್ರಿಯಗೊಳಿಸಲು ಸಿಂಗಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ” ಆನ್ ಆಗುತ್ತದೆ: ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನ ಮೇಲೆ ಅಥವಾ ಅದರ ಹತ್ತಿರ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಡಬಲ್-ಟ್ಯಾಪ್ ಕಮಾಂಡ್ ರನ್ ಆಗುತ್ತದೆ ಮತ್ತು ಡಬಲ್-ಟ್ಯಾಪ್ ಏನನ್ನೂ ಮಾಡುವುದಿಲ್ಲ.</string>
   <string name="pref_verbosity_title">ಶಬ್ದ ಬಾಹುಳ್ಯ</string>
   <string name="pref_punctuation_title">ವಿರಾಮಚಿಹ್ನೆ ಮತ್ತು ಸಂಕೇತದ ಕುರಿತು ಮಾತನಾಡಿ</string>
   <string name="title_pref_category_manage_focus_indicator">ಫೋಕಸ್ ಸೂಚಕ</string>
@@ -1674,6 +1683,10 @@
     <string name="title_pref_low_latency_audio">ಕಡಿಮೆ ಲೇಟೆನ್ಸಿ ಆಡಿಯೋ</string>
     <string name="summary_pref_low_latency_audio">SandFly ನ ಶಬ್ದಗಳು ಮತ್ತು ಮಾತನ್ನು ಫೋನ್‌ನ ಅತ್ಯಂತ ವೇಗದ ಆಡಿಯೋ ಮಾರ್ಗದ ಮೂಲಕ ಪ್ಲೇ ಮಾಡುತ್ತದೆ, ಇದರಿಂದ ನೀವು ಅವುಗಳನ್ನು ಬೇಗ ಕೇಳುತ್ತೀರಿ. ಮಾತು ಅಥವಾ ಶಬ್ದಗಳು ತುಂಡಾದರೆ ಅಥವಾ ತಪ್ಪಾಗಿ ಕೇಳಿಸಿದರೆ ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
     <string name="value_focus_delay_150ms_default">0.15 ಸೆಕೆಂಡುಗಳು (ಡೀಫಾಲ್ಟ್)</string>
+    <string name="value_focus_delay_10ms_no_delay">ವಿಳಂಬವಿಲ್ಲ (0.01 ಸೆಕೆಂಡ್‌ಗಳು)</string>
+    <string name="value_focus_delay_25ms">0.025 ಸೆಕೆಂಡ್‌ಗಳು</string>
+    <string name="value_focus_delay_50ms">0.05 ಸೆಕೆಂಡ್‌ಗಳು</string>
+    <string name="value_focus_delay_100ms_default">0.1 ಸೆಕೆಂಡುಗಳು (ಡೀಫಾಲ್ಟ್)</string>
     <string name="value_focus_delay_300ms">0.3 ಸೆಕೆಂಡುಗಳು</string>
     <string name="title_pref_lift_to_activate">ಸಕ್ರಿಯಗೊಳಿಸಲು ಮೇಲಕ್ಕೆತ್ತಿ</string>
     <string name="summary_support_change_lift_to_activate">ನಿಮ್ಮ ಬೆರಳನ್ನು ಎತ್ತುವುದು ಐಟಂ ಅನ್ನು ಎಲ್ಲಿ ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಬದಲಾಯಿಸಿ</string>
@@ -2260,6 +2273,7 @@
     <string name="two_finger_angle_gestures_title">ಎರಡು ಬೆರಳಿನ ಕೋನ</string>
     <string name="value_keyboard_phone_keymap">ಕೀಬೋರ್ಡ್ ಫೋನ್ ಕೀಮ್ಯಾಪ್</string>
     <string name="value_keyboard_phone_single_key_keymap">ಕೀಬೋರ್ಡ್ ಫೋನ್ ಏಕ-ಕೀ ಕೀಮ್ಯಾಪ್</string>
+    <string name="value_keyboard_phone_one_handed_keymap">ಕೀಬೋರ್ಡ್ ಫೋನ್ ಒಂದು-ಕೈ ಕೀಮ್ಯಾಪ್</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">ಬಲ Alt</string>
@@ -2351,6 +2365,7 @@
     </plurals>
     <string name="title_continuous_copy">ನಿರಂತರ ನಕಲು</string>
     <string name="continuous_copy_save">ಉಳಿಸಿ</string>
+    <string name="continuous_copy_select_more">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="continuous_copy_no_focus">ಯಾವುದೇ ಐಟಂ ಫೋಕಸ್ ಹೊಂದಿಲ್ಲ</string>
     <string name="clipboard_history_select">ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="title_repeat_last_spoken_phrase_slower">ಕೊನೆಯದಾಗಿ ಮಾತನಾಡಿದ ಪದವನ್ನು ನಿಧಾನವಾಗಿ ಪುನರಾವರ್ತಿಸಿ</string>
@@ -3016,4 +3031,32 @@
     <string name="title_pref_speech_equalizer_output_separate">ಈ ಔಟ್‌ಪುಟ್‌ಗೆ ಪ್ರತ್ಯೇಕ ಪರಿಣಾಮಗಳು</string>
     <string name="document_edge_edit_no_cursor">ಈ ಫೀಲ್ಡ್‌ನಲ್ಲಿ ಕರ್ಸರ್ ಇಲ್ಲ</string>
     <string name="keycombo_record_dialog_keys">ಎಂಟರ್, ಬ್ಯಾಕ್‍ಸ್ಪೇಸ್ ಮತ್ತು ಎಸ್ಕೇಪ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+  <string name="confirm_delete">ಅಳಿಸಿ</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಐಟಂ ಅಳಿಸಬೇಕೇ?</item>
+        <item quantity="other">ಎಲ್ಲಾ <xliff:g id="count" example="12">%d</xliff:g> ಐಟಂಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಐಟಂ ಅಳಿಸಬೇಕೇ?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ಐಟಂಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">ಈ ಐಟಂ</string>
+  <string name="continuous_copy_check_item_and_below">ಈ ಐಟಂ ಮತ್ತು ಕೆಳಗಿನ ಎಲ್ಲವೂ</string>
+  <string name="continuous_copy_check_same_type">ಈ ಪ್ರಕಾರದ ಎಲ್ಲಾ ಐಟಂಗಳು</string>
+  <string name="continuous_copy_check_scope">ಚೆಕ್ ಬಾಕ್ಸ್ ಬದಲಾಯಿಸುವುದು</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ಉಳಿಸಿ, <xliff:g id="count" example="1">%1$s</xliff:g> ಅಕ್ಷರ</item>
+        <item quantity="other">ಉಳಿಸಿ, <xliff:g id="count" example="1,234">%1$s</xliff:g> ಅಕ್ಷರಗಳು</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> ರಲ್ಲಿ <xliff:g id="selected" example="15">%1$d</xliff:g> ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+  <string name="continuous_copy_started">ನಕಲಿಸಲಾಗುತ್ತಿದೆ. ನಿಲ್ಲಿಸಲು ಸ್ಕ್ರೀನ್ ಸ್ಪರ್ಶಿಸಿ.</string>
+  <string name="continuous_copy_stopped_selected">ನಕಲಿಸುವಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ, <xliff:g id="total" example="17">%2$d</xliff:g> ರಲ್ಲಿ <xliff:g id="selected" example="15">%1$d</xliff:g> ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">ಕಲಿತ ಎಲ್ಲಾ ಪದಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</string>
+  <string name="shortcut_toggle_speech_dictionary">ಮಾತಿನ ನಿಘಂಟು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
+  <string name="speech_dictionary_now_off">ಮಾತಿನ ನಿಘಂಟು ಆಫ್</string>
+  <string name="speech_dictionary_now_on">ಮಾತಿನ ನಿಘಂಟು ಆನ್</string>
+  <string name="title_pref_selector_per_app">ಪ್ರತಿ ಆ್ಯಪ್‌ನಲ್ಲಿ ಓದುವಿಕೆ ನಿಯಂತ್ರಣವನ್ನು ನೆನಪಿಡಿ</string>
+  <string name="title_pref_speech_dictionary_on">ಮಾತಿನ ನಿಘಂಟು ಬಳಸಿ</string>
+  <string name="shortcut_zoom_in">ಝೂಮ್ ಇನ್ ಮಾಡಿ</string>
+  <string name="shortcut_zoom_out">ಝೂಮ್ ಔಟ್ ಮಾಡಿ</string>
 </resources>

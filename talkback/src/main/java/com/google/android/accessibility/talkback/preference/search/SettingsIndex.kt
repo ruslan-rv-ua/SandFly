@@ -40,8 +40,8 @@ import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
 import com.google.android.accessibility.talkback.actor.gemini.AiProviderPreferences
 import com.google.android.accessibility.talkback.commands.CommandFragment
-import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.commands.CommandMenuFragment
+import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.commands.CommandsFragment
 import com.google.android.accessibility.talkback.distribution.Distribution
 import com.google.android.accessibility.talkback.eventprocessor.OneUiVolumeKeys
@@ -51,6 +51,8 @@ import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.keyboard.KeypadKeys
 import com.google.android.accessibility.talkback.keyboard.MuteKey
+import com.google.android.accessibility.talkback.keyboard.SpellDictionaries
+import com.google.android.accessibility.talkback.keyboard.SpellingSettings
 import com.google.android.accessibility.talkback.notificationlist.NotificationList
 import com.google.android.accessibility.talkback.notifications.NotificationXmlFragment
 import com.google.android.accessibility.talkback.notifications.SpokenSchedules
@@ -74,8 +76,8 @@ import com.google.android.accessibility.utils.PreferenceSettingsUtils
 import com.google.android.accessibility.utils.SettingsUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor
-import com.google.android.accessibility.utils.output.CapturePolicy
 import com.google.android.accessibility.utils.ocr.TesseractRecognizer
+import com.google.android.accessibility.utils.output.CapturePolicy
 import com.google.android.accessibility.utils.output.HapticPatternParser
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.ExecutionException
@@ -341,6 +343,8 @@ object SettingsIndex {
     if (visited.add(fragment)) {
       xmlOf(fragment)?.let { queue += Screen(fragment, it, listOf(title), Bundle()) }
     }
+    val remoteTitle = features.remoteTitle(context) ?: return
+    entries += Entry(remoteTitle, null, emptyList(), root, Bundle(), "pref_sandfly_remote_screen")
   }
 
   /**
@@ -461,6 +465,11 @@ object SettingsIndex {
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_held_keys_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_double_press_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_double_space_period_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_braille_input_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_braille_presses_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_braille_keys_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_ueb_contractions_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_abbreviations_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_speak_password_characters_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_autocorrect_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_suggestions_key)
@@ -473,6 +482,26 @@ object SettingsIndex {
     hideIf(
       !physicalKeyboard || wear || tv,
       R.string.pref_sandfly_keyboard_delete_learned_words_key,
+    )
+    // Spelling applies to the braille and handwriting keyboards and proofreading too.
+    hideIf(wear || tv, R.string.pref_sandfly_keyboard_spell_checker_key)
+    hideIf(wear || tv, R.string.pref_sandfly_keyboard_spell_language_key)
+    // As TypingFragment shows them: with the downloaded dictionary chosen, Download dictionary
+    // until it is downloaded, then Delete dictionary.
+    val spellPrefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val spellLanguage = SpellingSettings.language(context, spellPrefs)
+    val dictionaryChosen =
+      SpellingSettings.checker(context, spellPrefs) == SpellingSettings.Checker.DICTIONARY &&
+        spellLanguage != null
+    val dictionaryDownloaded =
+      dictionaryChosen && SpellDictionaries.isComplete(context, spellLanguage!!)
+    hideIf(
+      wear || tv || !dictionaryChosen || dictionaryDownloaded,
+      R.string.pref_sandfly_keyboard_download_dictionary_key,
+    )
+    hideIf(
+      wear || tv || !dictionaryDownloaded,
+      R.string.pref_sandfly_keyboard_delete_dictionary_key,
     )
     hideIf(!physicalKeyboard || !KeypadKeys.isAvailable(), R.string.pref_keypad_letter_keys_key)
 
@@ -539,6 +568,10 @@ object SettingsIndex {
     hideIf(
       SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP !in proCommands,
       R.string.pref_show_context_menu_screen_recognition_app_setting_key,
+    )
+    hideIf(
+      SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS !in proCommands,
+      R.string.pref_show_context_menu_remote_control_setting_key,
     )
 
     // DeveloperPrefFragment. The version is shown there, or as the screen's subtitle.

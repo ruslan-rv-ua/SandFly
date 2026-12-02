@@ -37,9 +37,12 @@ import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.labeling.LabelBackup
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
 import com.google.android.accessibility.talkback.migration.MigrationFiles
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerStore
 import com.google.android.accessibility.talkback.quicksettings.SystemTiles
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
+import com.google.android.accessibility.talkback.account.SandflyAccount
+import com.google.android.accessibility.talkback.soundthemes.SoundThemeOrigins
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.talkback.soundthemes.StagedTheme
 import com.google.android.accessibility.talkback.utils.FileReplace
@@ -103,7 +106,16 @@ object SettingsBackup {
   @VisibleForTesting const val PRO_PREFS = "sandfly_ai"
 
   private val SKIPPED_FILES =
-    setOf(MigrationFiles.STATE_PREFS, PRO_PREFS, AppShortcutActions.LISTED_PREFS, NotUnderstoodPhrases.PREFS)
+    setOf(
+      MigrationFiles.STATE_PREFS,
+      PRO_PREFS,
+      AppShortcutActions.LISTED_PREFS,
+      NotUnderstoodPhrases.PREFS,
+      // The SandFly account sign-in, and where this phone's sound themes came from.
+      SandflyAccount.PREFS,
+      SoundThemeOrigins.PREFS,
+      PlaceMarkerStore.FILE,
+    )
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */
   private val LIBRARY_PREFIXES = listOf("com.google.", "androidx.", "WebView", "Firebase")
@@ -906,8 +918,11 @@ object SettingsBackup {
       is Long -> JSONObject().put("type", "long").put("value", value)
       is Float -> JSONObject().put("type", "float").put("value", value.toString())
       is String -> JSONObject().put("type", "string").put("value", value)
+      // Sorted, so that the same set always gives the same text.
       is Set<*> ->
-        JSONObject().put("type", "set").put("value", JSONArray(value.map { it.toString() }))
+        JSONObject()
+          .put("type", "set")
+          .put("value", JSONArray(value.map { it.toString() }.sorted()))
       else -> null
     }
 

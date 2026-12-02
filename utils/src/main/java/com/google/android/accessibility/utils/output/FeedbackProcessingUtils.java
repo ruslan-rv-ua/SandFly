@@ -51,6 +51,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -147,8 +148,59 @@ public class FeedbackProcessingUtils {
       aggressiveChunking(feedbackItem, aggressiveChunking);
     }
     splitLongText(feedbackItem);
+    if (feedbackItem.hasFlag(FeedbackItem.FLAG_CAPITAL_LETTERS_APART)) {
+      splitAtCapitalLetters(feedbackItem);
+    }
 
     return feedbackItem;
+  }
+
+  /**
+   * Splits each fragment of {@code item} where a {@link CapitalLetterSpan} starts or ends, so that
+   * each marked capital letter is a fragment of its own, and the pitch or sound for capital letters
+   * comes with it alone.
+   */
+  @VisibleForTesting
+  static void splitAtCapitalLetters(FeedbackItem item) {
+    for (int i = 0; i < item.getFragments().size(); i++) {
+      FeedbackFragment fragment = item.getFragments().get(i);
+      if (!(fragment.getText() instanceof Spanned text)) {
+        continue;
+      }
+      TreeSet<Integer> cuts = new TreeSet<>();
+      for (CapitalLetterSpan span : text.getSpans(0, text.length(), CapitalLetterSpan.class)) {
+        for (int cut : new int[] {text.getSpanStart(span), text.getSpanEnd(span)}) {
+          if (cut > 0 && cut < text.length()) {
+            cuts.add(cut);
+          }
+        }
+      }
+      if (cuts.isEmpty()) {
+        continue;
+      }
+      cuts.add(text.length());
+      item.removeFragment(fragment);
+      int start = 0;
+      int position = i;
+      for (int end : cuts) {
+        CharSequence part = text.subSequence(start, end);
+        // The sounds and vibrations of the fragment come with its first piece.
+        FeedbackFragment piece =
+            (start == 0)
+                ? new FeedbackFragment(
+                    part,
+                    fragment.getEarcons(),
+                    fragment.getHaptics(),
+                    fragment.getSpeechParams(),
+                    fragment.getNonSpeechParams())
+                : new FeedbackFragment(part, fragment.getSpeechParams());
+        piece.setLocale(fragment.getLocale());
+        piece.setStartIndexInFeedbackItem(fragment.getStartIndexInFeedbackItem() + start);
+        item.addFragmentAtPosition(piece, position++);
+        start = end;
+      }
+      i = position - 1;
+    }
   }
 
   /**
@@ -445,6 +497,9 @@ public class FeedbackProcessingUtils {
         continue;
       }
       Spannable spannable = LanguageSwitch.markSpokenLanguages((Spannable) fragmentText);
+      // SandFly: the text is split where a link starts and ends, so a link that starts or ends
+      // inside a word would split the word (GitHub #337).
+      spannable = linksOnWholeWords(spannable);
       if (spannable != fragmentText) {
         fragmentText = spannable;
         fragment.setText(spannable);
@@ -580,6 +635,49 @@ public class FeedbackProcessingUtils {
       i++;
       item.addFragmentAtPosition(sound, i);
     }
+  }
+
+  /**
+   * SandFly: Returns {@code text} with each link that starts or ends inside a word widened to the
+   * whole word, in a copy, or {@code text} itself when no link does. Apps such as Gmail set links
+   * whose ends fall inside words, such as "ko|rzystać", and a link is spoken as a fragment of its
+   * own, with a sound and a different pitch.
+   */
+  @VisibleForTesting
+  static Spannable linksOnWholeWords(Spannable text) {
+    ClickableSpan[] links = text.getSpans(0, text.length(), BASE_CLICKABLE_SPAN);
+    if (links.length == 0) {
+      return text;
+    }
+    @Nullable BreakIterator words = null;
+    @Nullable Spannable copy = null;
+    for (ClickableSpan link : links) {
+      int start = text.getSpanStart(link);
+      int end = text.getSpanEnd(link);
+      if (start < 0 || end <= start) {
+        continue;
+      }
+      if (words == null) {
+        words = BreakIterator.getWordInstance();
+        words.setText(text.toString());
+      }
+      int wordStart = words.isBoundary(start) ? start : words.preceding(start);
+      int wordEnd = words.isBoundary(end) ? end : words.following(end);
+      if (wordStart == BreakIterator.DONE) {
+        wordStart = start;
+      }
+      if (wordEnd == BreakIterator.DONE) {
+        wordEnd = end;
+      }
+      if (wordStart == start && wordEnd == end) {
+        continue;
+      }
+      if (copy == null) {
+        copy = new SpannableString(text);
+      }
+      copy.setSpan(link, wordStart, wordEnd, text.getSpanFlags(link));
+    }
+    return (copy == null) ? text : copy;
   }
 
   private static CharSequence removeUnnecessarySpansForTts(CharSequence fragmentText) {

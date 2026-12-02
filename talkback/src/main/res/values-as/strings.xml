@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">বিলম্বতাৰ আটাইবোৰ ছেটিং ৰিছেট কৰক</string>
   <string name="title_pref_single_tap">সক্ৰিয় কৰিবলৈ এবাৰ টিপক</string>
   <string name="summary_pref_single_tap">সক্ৰিয় কৰিবৰ বাবে ফ’কাছত থকা এটা বস্তুত এবাৰ টিপক। দুবাৰ টিপাতকৈ দ্ৰুত নেভিগেশ্বন।</string>
+  <string name="summary_pref_single_tap_command">ফ’কাছত থকা বস্তুটোত বা ইয়াৰ ওচৰত টিপিলে দুবাৰ টিপাৰ কমাণ্ডটো চলে</string>
+  <string name="title_pref_single_tap_distance">এবাৰ টিপাৰ দূৰত্ব</string>
+  <string name="value_single_tap_distance_on_item">বস্তুটোত</string>
+  <string name="value_single_tap_distance_5mm">০.৫ ছেমি</string>
+  <string name="value_single_tap_distance_10mm">১ ছেমি</string>
+  <string name="value_single_tap_distance_15mm">১.৫ ছেমি</string>
+  <string name="value_single_tap_distance_20mm">২ ছেমি</string>
+  <string name="title_pref_single_tap_within_tap_time">কেৱল টিপাৰ মাজৰ সময়ৰ ভিতৰত এবাৰ টিপা</string>
+  <string name="message_focus_delay_single_tap">%1$s বাছনি কৰিলে “সক্ৰিয় কৰিবলৈ এবাৰ টিপক” অন হয়: ফ’কাছত থকা বস্তুটোত বা ইয়াৰ ওচৰত টিপিলে দুবাৰ টিপাৰ কমাণ্ডটো চলে, আৰু দুবাৰ টিপিলে একো নহয়।</string>
   <string name="pref_verbosity_title">শব্দৰ বাহুল্যতা</string>
   <string name="pref_punctuation_title">যতিচিহ্ন আৰু চিহ্ন উচ্চাৰণ কৰক</string>
   <string name="title_pref_category_manage_focus_indicator">ফ’কাছৰ সূচক</string>
@@ -1493,6 +1502,10 @@
     <string name="title_pref_low_latency_audio">কম বিলম্বতাৰ অডিঅ’</string>
     <string name="summary_pref_low_latency_audio">SandFlyৰ ধ্বনি আৰু কথন ফ’নটোৰ আটাইতকৈ দ্ৰুত অডিঅ’ পথেৰে বজাওক, যাতে সেইবোৰ সোনকালে শুনা যায়। কথন বা ধ্বনি ভাঙি গ’লে বা ভুল শুনা গ’লে এইটো অফ কৰক।</string>
     <string name="value_focus_delay_150ms_default">০.১৫ ছেকেণ্ড (ডিফ’ল্ট)</string>
+    <string name="value_focus_delay_10ms_no_delay">কোনো বিলম্ব নাই (০.০১ ছেকেণ্ড)</string>
+    <string name="value_focus_delay_25ms">০.০২৫ ছেকেণ্ড</string>
+    <string name="value_focus_delay_50ms">০.০৫ ছেকেণ্ড</string>
+    <string name="value_focus_delay_100ms_default">০.১ ছেকেণ্ড (ডিফ’ল্ট)</string>
     <string name="value_focus_delay_300ms">০.৩ ছেকেণ্ড</string>
     <string name="title_pref_lift_to_activate">সক্ৰিয় কৰিবলৈ আঙুলি উঠাওক</string>
     <string name="summary_support_change_lift_to_activate">আঙুলি উঠালে ক’ত বস্তু সক্ৰিয় হয় সলনি কৰক</string>
@@ -2256,6 +2269,7 @@
     <string name="two_finger_angle_gestures_title">২ টা আঙুলিৰে কোণ সৃষ্টি কৰি কৰা নিৰ্দেশ</string>
     <string name="value_keyboard_phone_keymap">কীব’ৰ্ড ফ’নৰ কীমেপ</string>
     <string name="value_keyboard_phone_single_key_keymap">কীব’ৰ্ড ফ’নৰ একক-কী কীমেপ</string>
+    <string name="value_keyboard_phone_one_handed_keymap">কীব’ৰ্ড ফ’নৰ এখন হাতৰ কীমেপ</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">কীব’ৰ্ডৰ শ্বৰ্টকাটৰ ছেটিং খোলক</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">সোঁফালৰ Alt</string>
@@ -2347,6 +2361,7 @@
     </plurals>
     <string name="title_continuous_copy">অবিৰত প্ৰতিলিপি</string>
     <string name="continuous_copy_save">ছেভ কৰক</string>
+    <string name="continuous_copy_select_more">অধিক বাছনি কৰক</string>
     <string name="continuous_copy_no_focus">কোনো বস্তুত ফ’কাছ নাই</string>
     <string name="clipboard_history_select">বাছনি কৰক</string>
     <string name="title_repeat_last_spoken_phrase_slower">অন্তিম কথিত বাক্যাংশ লাহে লাহে পুনৰাবৃত্তি কৰক</string>
@@ -3012,4 +3027,32 @@
     <string name="title_pref_speech_equalizer_output_separate">এই আউটপুটৰ বাবে পৃথক প্ৰভাৱ</string>
     <string name="document_edge_edit_no_cursor">এই ক্ষেত্ৰত কোনো কাৰ্ছৰ নাই</string>
     <string name="keycombo_record_dialog_keys">এণ্টাৰ, বেকস্পেচ আৰু এস্কেপ ৰেকৰ্ড কৰক</string>
+  <string name="confirm_delete">মচক</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> টা বস্তু মচিবনে?</item>
+        <item quantity="other">আটাইকেইটা <xliff:g id="count" example="12">%d</xliff:g> টা বস্তু মচিবনে?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> টা বস্তু মচিবনে?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> টা বস্তু মচিবনে?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">এই বস্তুটো</string>
+  <string name="continuous_copy_check_item_and_below">এই বস্তুটো আৰু তলৰ আটাইবোৰ</string>
+  <string name="continuous_copy_check_same_type">এই প্ৰকাৰৰ আটাইবোৰ বস্তু</string>
+  <string name="continuous_copy_check_scope">চ্চেক বাকচে সলনি কৰে</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">ছেভ কৰক, <xliff:g id="count" example="1">%1$s</xliff:g> টা বৰ্ণ</item>
+        <item quantity="other">ছেভ কৰক, <xliff:g id="count" example="1,234">%1$s</xliff:g> টা বৰ্ণ</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> টাৰ ভিতৰত <xliff:g id="selected" example="15">%1$d</xliff:g> টা বাছনি কৰা হৈছে</string>
+  <string name="continuous_copy_started">প্ৰতিলিপি কৰি থকা হৈছে। বন্ধ কৰিবলৈ স্ক্ৰীনখন স্পৰ্শ কৰক।</string>
+  <string name="continuous_copy_stopped_selected">প্ৰতিলিপি বন্ধ হ’ল, <xliff:g id="total" example="17">%2$d</xliff:g> টাৰ ভিতৰত <xliff:g id="selected" example="15">%1$d</xliff:g> টা বাছনি কৰা হৈছে</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">আটাইবোৰ শিকা শব্দ মচিবনে?</string>
+  <string name="shortcut_toggle_speech_dictionary">কথনৰ অভিধান অন অথবা অফ কৰক</string>
+  <string name="speech_dictionary_now_off">কথনৰ অভিধান অফ</string>
+  <string name="speech_dictionary_now_on">কথনৰ অভিধান অন</string>
+  <string name="title_pref_selector_per_app">প্ৰতিটো এপত পঢ়া নিয়ন্ত্ৰণ মনত ৰাখক</string>
+  <string name="title_pref_speech_dictionary_on">কথনৰ অভিধান ব্যৱহাৰ কৰক</string>
+  <string name="shortcut_zoom_in">জুম ইন কৰক</string>
+  <string name="shortcut_zoom_out">জুম আউট কৰক</string>
 </resources>

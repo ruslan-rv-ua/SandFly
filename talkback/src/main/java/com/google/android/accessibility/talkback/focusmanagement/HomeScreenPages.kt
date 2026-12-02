@@ -68,7 +68,9 @@ object HomeScreenPages {
     return coversWindow(node) ||
       AccessibilityNodeInfoUtils.hasMatchingDescendant(
         node,
-        Filter.node { it.isVisibleToUser && AccessibilityNodeInfoUtils.isAccessibilityFocusable(it) },
+        Filter.node {
+          it.isVisibleToUser && AccessibilityNodeInfoUtils.isAccessibilityFocusable(it)
+        },
       )
   }
 
@@ -94,6 +96,34 @@ object HomeScreenPages {
   @JvmStatic
   fun isLauncherPackage(context: Context, packageName: CharSequence?): Boolean =
     packageName != null && packageName.toString() in launchersInUse(context)
+
+  /**
+   * Whether [packageName] is a home app's: one that [isLauncherPackage] takes, or the package the
+   * home intent resolves to, whatever priority its home activity has.
+   */
+  @JvmStatic
+  fun isHomeAppPackage(context: Context, packageName: CharSequence?): Boolean =
+    isHomeApp(packageName, launchersInUse(context), homePackage(context))
+
+  /**
+   * Whether [packageName] is among [launchers] or is [resolvedHome], the package the home intent
+   * resolves to. Android's app chooser is never a home app.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun isHomeApp(
+    packageName: CharSequence?,
+    launchers: Set<String>,
+    resolvedHome: String?,
+  ): Boolean {
+    val name = packageName?.toString() ?: return false
+    if (name == ANDROID_PACKAGE) return false
+    return name in launchers || name == resolvedHome
+  }
+
+  /** The home apps [isLauncherPackage] takes, for logs. */
+  @JvmStatic
+  fun launcherPackages(context: Context): Set<String> = launchersInUse(context)
 
   private fun launchersInUse(context: Context): Set<String> {
     val now = SystemClock.uptimeMillis()

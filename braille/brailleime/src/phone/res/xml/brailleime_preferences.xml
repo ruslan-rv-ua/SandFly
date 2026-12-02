@@ -12,6 +12,10 @@
         android:title="@string/review_all_gestures_title" />
 
     <Preference
+        android:key="@string/pref_brailleime_one_handed_gestures"
+        android:title="@string/one_handed_gestures_title" />
+
+    <Preference
         android:key="@string/pref_brailleime_translator_codes_preferred"
         android:summary="%s"
         android:title="@string/preferred_languages_title" />
@@ -37,10 +41,24 @@
         android:title="@string/context_menu_layout_selection"
         android:summary="%s" />
 
+    <ListPreference
+        android:key="@string/pref_brailleime_orientation_lock_screen_away_setting"
+        android:persistent="false"
+        android:title="@string/title_pref_orientation_lock_screen_away" />
+
+    <ListPreference
+        android:key="@string/pref_brailleime_orientation_lock_tabletop_setting"
+        android:persistent="false"
+        android:title="@string/title_pref_orientation_lock_tabletop" />
+
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_accumulate_mode"
         android:summary="@string/summary_pref_accumulate_presses"
         android:title="@string/title_pref_accumulate_presses" />
+
+    <SwitchPreferenceCompat
+        android:key="@string/pref_brailleime_one_dot_at_a_time"
+        android:title="@string/title_pref_one_dot_at_a_time" />
 
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_quick_calibration"
@@ -77,6 +95,11 @@
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_keep_open_after_sending"
         android:title="@string/title_pref_keep_open_after_sending" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="@string/pref_brailleime_announce_field_suggestions"
+        android:title="@string/title_pref_announce_field_suggestions" />
 
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_return_to_previous_keyboard"

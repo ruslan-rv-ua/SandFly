@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Barcha kechikish sozlamalarini asliga qaytarish</string>
   <string name="title_pref_single_tap">Faollashtirish uchun bir marta bosing</string>
   <string name="summary_pref_single_tap">Fokusdagi elementni faollashtirish uchun ustiga bir marta bosing. Ikki marta teginishdan koʻra tezroq navigatsiya.</string>
+  <string name="summary_pref_single_tap_command">Fokusdagi element ustiga yoki yoniga teginish ikki marta teginish buyrugʻini bajaradi</string>
+  <string name="title_pref_single_tap_distance">Bir marta teginish masofasi</string>
+  <string name="value_single_tap_distance_on_item">Element ustida</string>
+  <string name="value_single_tap_distance_5mm">0,5 sm</string>
+  <string name="value_single_tap_distance_10mm">1 sm</string>
+  <string name="value_single_tap_distance_15mm">1,5 sm</string>
+  <string name="value_single_tap_distance_20mm">2 sm</string>
+  <string name="title_pref_single_tap_within_tap_time">Bir marta teginish faqat bosishlar orasidagi vaqt ichida</string>
+  <string name="message_focus_delay_single_tap">%1$s tanlanganda «Faollashtirish uchun bir marta bosing» yoqiladi: fokusdagi element ustiga yoki yoniga teginish ikki marta teginish buyrugʻini bajaradi, ikki marta teginish esa hech narsa qilmaydi.</string>
   <string name="pref_verbosity_title">Tafsilotlar</string>
   <string name="pref_punctuation_title">Tinish belgilari va maxsus belgilarni aytish</string>
   <string name="title_pref_category_manage_focus_indicator">Fokus koʻrsatkichi</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Kam kechikishli audio</string>
     <string name="summary_pref_low_latency_audio">SandFly tovushlari va nutqini telefonning eng tez audio yoʻli orqali ijro etadi, shunda ularni tezroq eshitasiz. Nutq yoki tovushlar uzilib qolsa yoki notoʻgʻri eshitilsa, uni oʻchiring.</string>
     <string name="value_focus_delay_150ms_default">0,15 soniya (standart)</string>
+    <string name="value_focus_delay_10ms_no_delay">Kechikishsiz (0.01 soniya)</string>
+    <string name="value_focus_delay_25ms">0.025 soniya</string>
+    <string name="value_focus_delay_50ms">0.05 soniya</string>
+    <string name="value_focus_delay_100ms_default">0,1 soniya (standart)</string>
     <string name="value_focus_delay_300ms">0,3 soniya</string>
     <string name="title_pref_lift_to_activate">Faollashtirish uchun koʻtaring</string>
     <string name="summary_support_change_lift_to_activate">Barmoqni koʻtarganda element qayerda faollashishini oʻzgartirish</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">2 barmoq bilan burchakdagi ishoralar</string>
     <string name="value_keyboard_phone_keymap">Klaviaturali telefon tugma xaritasi</string>
     <string name="value_keyboard_phone_single_key_keymap">Klaviaturali telefon bitta tugmali xaritasi</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Klaviaturali telefon bir qo‘l xaritasi</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Tezkor tugmalar sozlamalarini ochish</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Oʻng Alt</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Uzluksiz nusxalash</string>
     <string name="continuous_copy_save">Saqlash</string>
+    <string name="continuous_copy_select_more">Yana tanlash</string>
     <string name="continuous_copy_no_focus">Hech bir element fokusda emas</string>
     <string name="clipboard_history_select">Tanlash</string>
     <string name="title_repeat_last_spoken_phrase_slower">Oxirgi iborani sekinroq takrorlash</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Bu chiqish uchun alohida effektlar</string>
     <string name="document_edge_edit_no_cursor">Bu maydonda kursor yoʻq</string>
     <string name="keycombo_record_dialog_keys">Enter, Backspace va Esc tugmalarini yozib olish</string>
+  <string name="confirm_delete">Oʻchirish</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ta element oʻchirilsinmi?</item>
+        <item quantity="other">Barcha <xliff:g id="count" example="12">%d</xliff:g> ta element oʻchirilsinmi?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ta element oʻchirilsinmi?</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ta element oʻchirilsinmi?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Shu element</string>
+  <string name="continuous_copy_check_item_and_below">Shu element va pastdagi barchasi</string>
+  <string name="continuous_copy_check_same_type">Shu turdagi barcha elementlar</string>
+  <string name="continuous_copy_check_scope">Belgilash katakchasi oʻzgartiradi</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Saqlash, <xliff:g id="count" example="1">%1$s</xliff:g> ta belgi</item>
+        <item quantity="other">Saqlash, <xliff:g id="count" example="1,234">%1$s</xliff:g> ta belgi</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="total" example="17">%2$d</xliff:g> tadan <xliff:g id="selected" example="15">%1$d</xliff:g> tasi tanlandi</string>
+  <string name="continuous_copy_started">Nusxalanmoqda. Toʻxtatish uchun ekranga teging.</string>
+  <string name="continuous_copy_stopped_selected">Nusxalash toʻxtatildi, <xliff:g id="total" example="17">%2$d</xliff:g> tadan <xliff:g id="selected" example="15">%1$d</xliff:g> tasi tanlandi</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Barcha oʻrganilgan soʻzlar oʻchirilsinmi?</string>
+  <string name="shortcut_toggle_speech_dictionary">Nutq lugʻatini yoqish yoki oʻchirish</string>
+  <string name="speech_dictionary_now_off">Nutq lugʻati oʻchiq</string>
+  <string name="speech_dictionary_now_on">Nutq lugʻati yoniq</string>
+  <string name="title_pref_selector_per_app">Har bir ilovada oʻqish boshqaruvini eslab qolish</string>
+  <string name="title_pref_speech_dictionary_on">Nutq lugʻatidan foydalanish</string>
+  <string name="shortcut_zoom_in">Kattalashtirish</string>
+  <string name="shortcut_zoom_out">Kichiklashtirish</string>
 </resources>

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Setha kabusha wonke amasethingi okubambezeleka</string>
   <string name="title_pref_single_tap">Thepha kanye ukuze usebenzise</string>
   <string name="summary_pref_single_tap">Thepha kanye entweni okugxilwe kuyo ukuze wenze kusebenze. Ukufuna okusheshayo kunokuthepha kabili.</string>
+  <string name="summary_pref_single_tap_command">Ukuthepha entweni okugxilwe kuyo noma eduze kwayo kusebenzisa umyalo wokuthepha kabili</string>
+  <string name="title_pref_single_tap_distance">Ibanga lokuthepha kanye</string>
+  <string name="value_single_tap_distance_on_item">Entweni</string>
+  <string name="value_single_tap_distance_5mm">0.5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1.5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Ukuthepha kanye ngaphakathi kwesikhathi phakathi kokuthepha kuphela</string>
+  <string name="message_focus_delay_single_tap">Uma ukhetha %1$s, okuthi “Thepha kanye ukuze usebenzise” kuyavuleka: ukuthepha entweni okugxilwe kuyo noma eduze kwayo kusebenzisa umyalo wokuthepha kabili, futhi ukuthepha kabili akwenzi lutho.</string>
   <string name="pref_verbosity_title">I-Verbosity</string>
   <string name="pref_punctuation_title">Khuluma izimpawu zokuloba nezimpawu</string>
   <string name="title_pref_category_manage_focus_indicator">Inkomba yokugxila</string>
@@ -1563,7 +1572,7 @@
     <string name="dialog_message_screen_overview_promotion">Isithombe-skrini sithunyelwa ku-Gemini API ye-Google ukuze sichazwe, okuthatha imizuzwana embalwa. Uma i-AI ekudivayisi ivuliwe, sichazwa kule foni esikhundleni salokho futhi asithunyelwa.\n\nNgokhiye we-API wamahhala, i-Google ingagcina ekutholayo, ikusebenzisele ukuthuthukisa imikhiqizo yayo, futhi ivumele abantu bakubuyekeze. I-AI ekhiqizayo isesesigabeni sokuhlolwa, ngakho izokwenza amaphutha. Kusebenza i-<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
     <string name="shortcut_title_open_app">Vula uhlelo lokusebenza</string>
     <string name="shortcut_open_app">Vula <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
-    <string name="shortcut_scroll_to_top">Skrolela phezulu</string>
+    <string name="shortcut_scroll_to_top">Skrolela esiqalweni</string>
     <string name="shortcut_write_reading_control">Bhala uhlamvu lwesilawuli sokufunda</string>
     <string name="title_pref_reading_control_letters">Izinhlamvu ze-alfabhethi ezibhalwe ngesandla</string>
     <string name="reading_control_letter_none">Lutho</string>
@@ -1611,7 +1620,7 @@
     <string name="handwriting_alternative"><xliff:g id="text" example="Hello">%1$s</xliff:g>, <xliff:g id="index" example="2">%2$d</xliff:g> kwangu-<xliff:g id="count" example="5">%3$d</xliff:g></string>
     <string name="handwriting_empty">Umbhalo ongenalutho</string>
     <string name="handwriting_not_available">Ukuqaphela ukubhala ngesandla akutholakali kule divayisi</string>
-    <string name="shortcut_scroll_to_bottom">Skrolela phansi</string>
+    <string name="shortcut_scroll_to_bottom">Skrolela ekugcineni</string>
     <string name="shortcut_refresh">Vuselela</string>
     <string name="shortcut_system_notifications">Iphaneli yezaziso zesistimu</string>
     <string name="shortcut_system_quick_settings">Amasethingi asheshayo esistimu</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Umsindo wokubambezeleka okuphansi</string>
     <string name="summary_pref_low_latency_audio">Idlala imisindo nenkulumo ye-SandFly ngendlela yomsindo esheshayo kakhulu yefoni, ukuze uyizwe ngokushesha. Yivale uma inkulumo noma imisindo iqhekeka noma izwakala ingalungile.</string>
     <string name="value_focus_delay_150ms_default">0.15 amasekhondi (okuzenzakalelayo)</string>
+    <string name="value_focus_delay_10ms_no_delay">Akukho ukubambezeleka (imizuzwana engu-0.01)</string>
+    <string name="value_focus_delay_25ms">Imizuzwana engu-0.025</string>
+    <string name="value_focus_delay_50ms">Imizuzwana engu-0.05</string>
+    <string name="value_focus_delay_100ms_default">0.1 amasekhondi (okuzenzakalelayo)</string>
     <string name="value_focus_delay_300ms">0.3 imizuzwana</string>
     <string name="title_pref_lift_to_activate">Phakamisa ukuze uvule</string>
     <string name="summary_support_change_lift_to_activate">Shintsha lapho ukuphakamisa umunwe wakho kwenza into isebenze</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">i-engeli yeminwe emi-2</string>
     <string name="value_keyboard_phone_keymap">Imephu yokhiye yefoni enekhibhodi</string>
     <string name="value_keyboard_phone_single_key_keymap">Imephu yokhiye abalodwa yefoni enekhibhodi</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Imephu yokhiye yesandla esisodwa yefoni enekhibhodi</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Vula amasethingi ezinqamuleli zekhibhodi</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt kwesokudla</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Ukukopisha okuqhubekayo</string>
     <string name="continuous_copy_save">Londoloza</string>
+    <string name="continuous_copy_select_more">Khetha okwengeziwe</string>
     <string name="continuous_copy_no_focus">Ayikho into egxilisiwe</string>
     <string name="clipboard_history_select">Khetha</string>
     <string name="title_repeat_last_spoken_phrase_slower">Phinda umshwana okhulunyiwe wokugcina kancane</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Imiphumela ehlukile yalokhu okukhiphayo</string>
     <string name="document_edge_edit_no_cursor">Ayikho ikhesa kule nkambu</string>
     <string name="keycombo_record_dialog_keys">Rekhoda i-Enter, i-Backspace ne-Esc</string>
+  <string name="confirm_delete">Susa</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Susa into engu-<xliff:g id="count" example="1">%d</xliff:g>?</item>
+        <item quantity="other">Susa zonke izinto ezingu-<xliff:g id="count" example="12">%d</xliff:g>?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Susa into engu-<xliff:g id="count" example="1">%d</xliff:g>?</item>
+        <item quantity="other">Susa izinto ezingu-<xliff:g id="count" example="3">%d</xliff:g>?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Le nto</string>
+  <string name="continuous_copy_check_item_and_below">Le nto nazo zonke ezingezansi</string>
+  <string name="continuous_copy_check_same_type">Zonke izinto zalolu hlobo</string>
+  <string name="continuous_copy_check_scope">Ibhokisi lokuhlola lishintsha</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Londoloza, uhlamvu olu-<xliff:g id="count" example="1">%1$s</xliff:g></item>
+        <item quantity="other">Londoloza, izinhlamvu ezingu-<xliff:g id="count" example="1,234">%1$s</xliff:g></item>
+    </plurals>
+  <string name="continuous_copy_selected">Kukhethwe <xliff:g id="selected" example="15">%1$d</xliff:g> kwezingu-<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Iyakopisha. Thinta isikrini ukuze umise.</string>
+  <string name="continuous_copy_stopped_selected">Ukukopisha kumisiwe, kukhethwe <xliff:g id="selected" example="15">%1$d</xliff:g> kwezingu-<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Susa wonke amagama afundiwe?</string>
+  <string name="shortcut_toggle_speech_dictionary">Vula noma vala isichazamazwi sokukhuluma</string>
+  <string name="speech_dictionary_now_off">Isichazamazwi sokukhuluma sivaliwe</string>
+  <string name="speech_dictionary_now_on">Isichazamazwi sokukhuluma sivuliwe</string>
+  <string name="title_pref_selector_per_app">Khumbula isilawuli sokufunda kuhlelo lokusebenza ngalunye</string>
+  <string name="title_pref_speech_dictionary_on">Sebenzisa isichazamazwi sokukhuluma</string>
+  <string name="shortcut_zoom_in">Sondeza</string>
+  <string name="shortcut_zoom_out">Hlehlisa</string>
 </resources>

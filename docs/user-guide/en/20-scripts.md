@@ -24,6 +24,7 @@ The **Scripts** screen also has:
 - **New script from code**: installs a script that you enter as code. See [](#scripts-code).
 - **Build a script with SandFly Pro**: SandFly Pro writes a script from your description. See [](#scripts-builder-pro).
 - **Import script**: installs a script file. See [](#scripts-install).
+- **SandFly directory**: scripts that SandFly users uploaded. See [](#scripts-directory).
 - **Script sources**: lists the places to find scripts. See [](#scripts-sources).
 - **Update scripts automatically** and **Check for updates**. See [](#scripts-updates).
 - **Add the example script**: installs a script that says the name of each app you switch to, as a script to start from. It is shown until you install it.
@@ -54,12 +55,49 @@ To add a source:
 
 Select a source to list its scripts. Select a script to download it and open the install dialog. If the list can't be loaded, select **Try again**. **Remove source** removes the source from the list; scripts installed from it stay installed.
 
+#### SandFly directory {#scripts-directory}
+
+The SandFly directory holds scripts, sound themes and SandFly items such as macros that SandFly users upload; for items, see [](#profiles-item-directory). **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them, their rating and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
+
+Select a script, then:
+
+- **Install**: downloads the script and opens the install dialog.
+- **Reviews**: lists its reviews; see [](#scripts-directory-reviews).
+- **Report**: sends a reason to SandFly's developer, such as malware or content that doesn't belong in the directory.
+
+To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. Uploads need a SandFly account; without one signed in, SandFly asks you to sign in first. See [](#sandfly-account).
+
+A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
+
+Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads and rating; select one, then **Reviews** to read its reviews, or **Delete** to delete it from the directory. Installed copies stay installed. **Review notifications** lists the notifications of the account signed in; see [](#scripts-directory-reviews).
+
+SandFly's developer can sign scripts in the directory, remove uploads and ban accounts from uploading. A banned account still works for Settings sync. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
+
+#### Reviews in the SandFly directory {#scripts-directory-reviews}
+
+Every script, sound theme and item in the SandFly directory can be rated from 1 to 5 stars and reviewed. The lists show each upload's average rating and number of reviews. **Reviews** lists the reviews of an upload, newest first, each with its rating, author, date, the version reviewed and the uploader's response.
+
+- **Write a review**: choose a **Rating** and enter a **Review text**, which can be empty. Reviews need a SandFly account; one review per account and upload. Your own uploads can't be reviewed. Once written, **Your review** is listed first.
+- Select a review to open it. Select the review again for **Edit review** and **Delete review** (your own), **Respond** (the uploader of the item), or **Report**. Under **Response**, the uploader edits or deletes their response, and others report it.
+- Every edit is kept. **Review revisions** and **Response revisions** list every version of a review or response, with its date and rating; versions SandFly's developer wrote say **edited by SandFly**.
+- Deleting your review or response deletes its earlier versions too. A deleted review's response is deleted with it.
+
+SandFly's developer can edit and delete reviews and responses, and delete their earlier versions. A review or response deleted by SandFly is shown to its author as **Removed by SandFly** with the reason, and can't be edited or written again.
+
+**Review notifications**, under **Uploads**, lists:
+
+- new and edited reviews of your uploads;
+- new and edited responses to your reviews;
+- changes SandFly's developer made to your reviews and responses, with the reason.
+
+Select a notification to open the review. While SandFly is on and an account is signed in, SandFly checks for new notifications every hour and shows each as an Android notification in the **SandFly directory** channel; more than 5 at once are shown as one. Notifications from before the account signed in on this phone are listed but not shown. Opening **Review notifications** marks them read.
+
 #### Review a script before installing {#scripts-install-dialog}
 
 Before SandFly installs a script, the install dialog shows:
 
-- Where the script came from: a file, a link, a script source, or **Included with SandFly.**
-- Whether SandFly signed the script. SandFly signs the scripts in its own repository. A signed script shows **Signed by SandFly.** wherever it came from. Other scripts show **Not signed by SandFly.** A signed script that was changed after signing shows that the signature doesn't match. The author named in a script is whatever its writer put there; only the signature shows that a script comes from SandFly.
+- Where the script came from: a file, a link, a script source, the SandFly directory, or **Included with SandFly.**
+- Whether SandFly signed the script. SandFly signs the scripts in its own repository, and the scripts in the SandFly directory that SandFly's developer checked. A signed script shows **Signed by SandFly.** wherever it came from. Other scripts show **Not signed by SandFly.** A signed script that was changed after signing shows that the signature doesn't match. The author named in a script is whatever its writer put there; only the signature shows that a script comes from SandFly.
 - **It can:** the permissions that the script needs. Permissions marked "Allow only for trusted scripts" give the script access to sensitive data or to all of SandFly. See [](#scripts-permissions).
 - **It adds:** the commands the script adds, with their gestures, keys, SandFly menu items and reading controls.
 
@@ -71,7 +109,9 @@ Importing a script that is already installed updates it, and keeps its data and 
 
 SandFly checks the installed scripts for newer versions in their sources once a day. To check now, go to **Scripts** > **Check for updates**.
 
-With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository installs without asking only if SandFly signed it. **Update scripts automatically** is on by default.
+With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository or the SandFly directory installs without asking only if SandFly signed it, and then may have another author.
+
+Scripts installed from the SandFly repository update from the SandFly directory once it has a script with the same ID that SandFly signed. The scripts SandFly published are maintained there by other people. **Update scripts automatically** is on by default.
 
 Other newer versions are listed under **Updates** on the **Scripts** screen. Select one to open the install dialog.
 
@@ -86,6 +126,7 @@ Go to **Scripts** and select the script. Its page has:
 - **Edit code**: changes the code of the script. It is not shown for scripts made in the script builder. See [](#scripts-code).
 - **Edit in script builder**, for a script made in the script builder, or **Copy to script builder** for other scripts. See [](#scripts-builder-manage).
 - **Change with SandFly Pro**: shown for a script made in the script builder, with SandFly Pro. See [](#scripts-builder-pro).
+- **Share**: sends the script file to another app through the Android share sheet: a `.lua` file, or a `.zip` file for a script of several files. The file installs with **Import script**.
 - **Compatibility**: shown when the script was made for a different version of SandFly.
 - **Open homepage**: opens the web page of the script, after you confirm the address.
 - **Settings**: the settings of the script, if it has any. A command setting opens the list of commands used for gestures, with its search, and with the script's own choices first.
@@ -93,7 +134,7 @@ Go to **Scripts** and select the script. Its page has:
 - **Commands**: the commands of the script and their gestures and keys. See [](#scripts-commands).
 - **Run earlier** and **Run later**: the order of scripts that change the same speech. App scripts run first.
 - **Log**: the output and errors of the script since SandFly started. See [](#scripts-log).
-- **Clear stored data**: deletes the data that the script saved.
+- **Clear stored data**: deletes the data that the script saved, after you confirm.
 - **Remove**: deletes the script, with its code, data and settings, after you confirm.
 
 #### View and edit the code of a script {#scripts-code}

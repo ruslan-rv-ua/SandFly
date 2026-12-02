@@ -8,13 +8,16 @@ Standaard focust het aanraken van een item dit en leest SandFly het voor, en act
 
 #### Focusvertraging {#touch-focus-delay}
 
-**Aanraking** > **Focusvertraging** stelt in hoe lang de vinger op een item rust voordat SandFly het focust en voorleest, van 0,15 tot 2 seconden. De standaardwaarde is 0,15 seconden. Een kortere vertraging laat SandFly eerder spreken na het aanraken van het scherm. Heeft Android 13 of hoger nodig.
+**Aanraking** > **Focusvertraging** stelt in hoe lang de vinger op een item rust voordat SandFly het focust en voorleest, van **Geen vertraging** (0,01 seconde) tot 2 seconden. De standaardwaarde is 0,1 seconde. Een kortere vertraging laat SandFly eerder spreken na het aanraken van het scherm. Een veeg die binnen de vertraging begint te bewegen, blijft een veeg; bij 0,05 seconde of minder telt een beweging van 0,4 mm binnen de vertraging al. Deze korte vertragingen zijn nooit korter dan de tijd die het aanraakscherm nodig heeft om te melden dat de vinger van een veeg beweegt; SandFly leert die uit de vegen die het herkent, en op sommige telefoons is dat ongeveer 0,05 seconde. Bij een vertraging korter dan 0,1 seconde gaat **Tik 1 keer om te activeren** aan, na een waarschuwing, omdat de eerste tik van een dubbeltik het item onder de vinger al zou focussen. Heeft Android 13 of hoger nodig.
 
 **Focusvertraging** is ook een leesinstelling, standaard uit; zie [](#commands).
 
 #### Tik 1 keer om te activeren {#touch-single-tap}
 
-Met **Aanraking** > **Tik 1 keer om te activeren** aan, activeert een enkele tik op het gefocuste item dit, zonder dubbeltikken. Dit staat standaard uit. Dit heeft verkennen via aanraking nodig, en staat niet op tv's.
+Met **Aanraking** > **Tik 1 keer om te activeren** aan, voert een enkele tik op of vlak bij het gefocuste item het dubbeltikcommando uit, en doet een dubbeltik niets. Een vinger die daar zo lang als de lang-indruktijd van Android stil blijft, voert het commando van dubbeltikken en vasthouden uit. Een tweede tik binnen **Tijd tussen tikken met één vinger** na de eerste doet niets, zodat een dubbeltik uit gewoonte het commando één keer uitvoert. Een tik ergens anders wordt voorgelezen zodra de vinger loslaat, zonder op een tweede tik te wachten. Dit staat standaard uit. Dit heeft verkennen via aanraking nodig, en staat niet op tv's.
+
+- **Afstand voor enkele tik**: hoe ver van het gefocuste item een tik nog telt: **Op het item**, 0,5 cm, 1 cm, 1,5 cm of 2 cm. De standaardwaarde is 0,5 cm. Rond een item dat meer dan de helft van het scherm beslaat, tellen alleen tikken op het item. Een tik op een ander item binnen de afstand, of op een bedieningselement in het gefocuste item, focust dat item. Alleen een item dat je zelf hebt gefocust telt, niet een item dat SandFly of de app focuste, zoals het eerste item van een nieuw scherm, en alleen zolang het nog hetzelfde item toont.
+- **Enkele tik alleen binnen de tijd tussen tikken**: een tik telt alleen binnen **Tijd tussen tikken met één vinger** na de aanraking ervoor; een latere tik focust het item onder de vinger. Dit staat standaard uit.
 
 #### Optillen om te activeren {#touch-lift-to-activate}
 

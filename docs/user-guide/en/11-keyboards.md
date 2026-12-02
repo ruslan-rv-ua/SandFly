@@ -32,7 +32,7 @@ A keymap is a set of keyboard shortcuts. SandFly has these keymaps:
 - **NVDA keymap**: the laptop layout of NVDA, which needs no number pad, with the SandFly key as the NVDA key. Its SandFly key is Insert, Numpad Insert or Meta, Insert by default.
 - **JAWS keymap**: the desktop keystrokes of JAWS, with its laptop keys for clicks and cursors, with the SandFly key as the JAWS key. Its SandFly key is Insert, Numpad Insert or Meta, Insert by default.
 - **Orca keymap**: the laptop layout of Orca, with the SandFly key as the Orca modifier. Its SandFly key is Insert, Numpad Insert, Meta or Alt, Insert by default.
-- **Keyboard phone keymap** and **Keyboard phone single-key keymap**: for phones with a built-in keyboard that has no Ctrl, Meta or arrow keys. See [](#keyboards-phones).
+- **Keyboard phone keymap**, **Keyboard phone single-key keymap** and **Keyboard phone one-handed keymap**: for phones with a built-in keyboard that has no Ctrl, Meta or arrow keys. See [](#keyboards-phones).
 - **BlackBerry keymap**: keys similar to those of the BlackBerry 10 Screen Reader, for keyboard phones. BlackBerry mode chooses it on keyboard phones. See [](#keyboards-phones) and [](#profiles-blackberry-mode).
 - Keymaps that you make. See [](#keyboards-custom-keymaps).
 
@@ -78,8 +78,10 @@ While a keymap that you made is in use, **Keyboard shortcuts** also has:
 
 - **Export to file**: saves the keymap in use, with its shortcuts and SandFly key, to a file that you choose.
 - **Import from file**: adds a keymap from a file.
+- **Upload to the SandFly directory**: uploads the keymap in use, with the macros its shortcuts run.
+- **SandFly directory**: keymaps that SandFly users uploaded.
 
-These aren't available on watches. For the file format, see [](#api-item-files).
+These aren't available on watches. For uploads and installs, see [](#profiles-item-directory). For the file format, see [](#api-item-files).
 
 #### Reset a keymap {#keyboards-reset-keymap}
 
@@ -90,7 +92,7 @@ These aren't available on watches. For the file format, see [](#api-item-files).
 **Keyboard shortcuts** in SandFly settings has:
 
 - **Search**: finds a command or an arrow key by its name or its keys, and opens its shortcut.
-- **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
+- **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Upload to the SandFly directory**, **SandFly directory**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
 - **Arrow key navigation**: in keymaps that have it. See [](#keyboards-arrow-keys).
@@ -132,7 +134,7 @@ Select **Only while editing** in the shortcut dialog for a shortcut that works o
 
 #### Shortcuts that work only in browse mode {#keyboards-in-browse-mode}
 
-In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is pressed without the SandFly key. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode".
+In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is a key pressed without the SandFly key, once or held down. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode" or "B held in browse mode".
 
 #### Presses in keyboard phone keymaps {#keyboards-presses}
 
@@ -154,13 +156,15 @@ To record these, press the keys the same way in the shortcut dialog. In these ke
 3. Under **Keyboard shortcuts**, select **Add keyboard shortcut**, press the keys, and select **Save**.
 4. Choose a category, then a command, or choose **Unassigned**.
 
-**Add keyboard shortcut** is available only while SandFly is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app.
+**Add keyboard shortcut** is available only while SandFly is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app, after you confirm when there is more than one.
 
 The same screen has the gestures of each app. For gestures in apps, see [](#gestures).
 
+**Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run, and **SandFly directory** lists those that SandFly users uploaded. See [](#profiles-item-directory).
+
 ### Find a keyboard shortcut {#keyboards-shortcut-list}
 
-**Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is SandFly key + Shift + / in the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, SandFly key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key keymap.
+**Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is SandFly key + Shift + / in the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, SandFly key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key and one-handed keymaps.
 
 **Keyboard shortcuts** > **Search** finds a command by its name or keys in settings. For the default shortcuts of every keymap, see [](#appendix-keyboard-shortcuts).
 
@@ -196,10 +200,11 @@ The default shortcut of **Turn browse mode on or off** is:
 | JAWS keymap | SandFly key + Z |
 | Orca keymap | SandFly key + A |
 | Keyboard phone single-key keymap | SandFly key pressed twice; SandFly key + Q with Alt as the SandFly key |
+| Keyboard phone one-handed keymap | SandFly key held |
 
 SandFly plays a sound or says "Browse mode on" or "Browse mode off".
 
-In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the SandFly keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The SandFly key with one of these letters runs its shortcut outside browse mode, such as SandFly key + B for the bottom of the screen and SandFly key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. See [](#keyboards-phones).
+In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the SandFly keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The SandFly key with one of these letters runs its shortcut outside browse mode, such as SandFly key + B for the bottom of the screen and SandFly key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. The keyboard phone one-handed keymap has the same letters, held down instead of Shift + the letter to move back, such as B held for the previous button; to run a letter's shortcut outside browse mode, turn browse mode off. See [](#keyboards-phones).
 
 Two settings in **Navigation** change when browse mode is on:
 
@@ -317,6 +322,7 @@ The default shortcuts are:
 | Orca keymap | SandFly key + Backspace | SandFly key + Shift + A | SandFly key + Shift + ; |
 | Keyboard phone keymap | SandFly key + P | SandFly key + Shift + Q | SandFly key + Shift + P |
 | Keyboard phone single-key keymap | SandFly key + P | Shift + Q | SandFly key + Shift + P |
+| Keyboard phone one-handed keymap | P | Q held | SandFly key + P |
 
 These commands are in the **Activation** category. A script can also have SandFly pass every key to its app; turning SandFly keyboard input on again ends that. See [](#scripts).
 
@@ -327,28 +333,29 @@ These commands are in the **Activation** category. A script can also have SandFl
 - Hold the keys down: the touch goes down and stays down while you hold them. Releasing the last key of the shortcut, such as V, lifts it; the SandFly key can be released first. SandFly says nothing.
 - Press and release the keys within half a second: the touch stays down without the keys. SandFly says "Touch held". To lift it, press the shortcut again, Back or Escape. SandFly says "Touch lifted".
 
-The default shortcut is SandFly key + V in the keyboard phone keymaps; other keymaps have none. While a touch is held, other keys work as usual, and touch is passed through to the app over the whole screen. The touch lifts after 10 minutes, when the item is no longer on the screen, and when SandFly is suspended. Another touch sent to the screen, such as **Activate with a tap**, cancels it.
+The default shortcut is SandFly key + V in the keyboard phone, single-key and BlackBerry keymaps, and V in the keyboard phone one-handed keymap; other keymaps have none. While a touch is held, other keys work as usual, and touch is passed through to the app over the whole screen. The touch lifts after 10 minutes, when the item is no longer on the screen, and when SandFly is suspended. Another touch sent to the screen, such as **Activate with a tap**, cancels it.
 
 The command is in the **Activation** category, so you can also assign it to a gesture or add it to the SandFly menu; run that way, the touch stays down until you run the command again or press Back or Escape. It needs Android 11 or later; before that, and when the item isn't on the screen, SandFly says "Not available". When no item has focus, SandFly says "No item has focus".
 
 ### Keyboard phones {#keyboards-phones}
 
-Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt and often Sym, but no Ctrl, Meta or arrow keys: the Unihertz Titan phones, the BlackBerry KEYone, KEY2 and KEY2 LE, and Zinwa phones such as the Q25. SandFly recognizes these phones and uses the **Keyboard phone keymap** on them. You can choose either keymap for keyboard phones on any phone.
+Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt and often Sym, but no Ctrl, Meta or arrow keys: the Unihertz Titan phones, the BlackBerry KEYone, KEY2 and KEY2 LE, and Zinwa phones such as the Q25. SandFly recognizes these phones and uses the **Keyboard phone keymap** on them. You can choose any keymap for keyboard phones on any phone.
 
 - **Keyboard phone keymap**: the most used shortcuts are presses of keys that typing doesn't use, and work anywhere, text fields too. The SandFly key pressed alone moves to the next item, and Shift + the SandFly key to the previous item. Enter activates the item that SandFly focus moved to. Alt pressed twice plays or pauses media and answers calls. Alt + Shift held selects the next reading control. The other shortcuts are the SandFly key with a letter, such as SandFly key + J, I and K for reading controls, and T and B for the top and bottom of the screen.
 - **BlackBerry keymap**: the keyboard phone keymap with keys similar to those of the BlackBerry 10 Screen Reader for an external keyboard, with the SandFly key in place of Ctrl. SandFly key + A reads from the top, and SandFly key + Shift + A from the focused item. SandFly key + Enter speaks the focused item. SandFly key + S pauses speech, and SandFly key + Shift + S hides or shows the screen. SandFly key + . says the title of the screen. SandFly key + Shift + T starts Quick Tasks; see [](#gestures-quick-tasks). The arrow keys, such as those of the Zinwa Q25 trackpad, move by the navigation setting with Right and Left, and choose the next and previous navigation setting with Up and Down. Shortcuts of the keyboard phone keymap on those keys move: long press to SandFly key + Shift + Enter, **Search on screen** to SandFly key + Shift + Space, **Open SandFly settings** to SandFly key + Shift + O, and **Describe image** to SandFly key + Z.
 - **Keyboard phone single-key keymap**: single keys run commands, such as Space for the next item and Shift + Space for the previous item, H for the next heading, and J, L, I and K for reading controls. Single keys work outside text fields being edited. The SandFly key with any of these keys does the same anywhere, text fields too, so SandFly key + Space moves out of a text field. Shift + Z locks or unlocks touch. The SandFly key pressed twice turns browse mode on or off. In browse mode, letters move by element as in the SandFly keymap, such as B to the next button and K to the next link, and the SandFly key with a letter runs its shortcut outside browse mode, such as SandFly key + T for the top of the screen. See [](#keyboards-browse-mode).
+- **Keyboard phone one-handed keymap**: for using the phone with one hand. Every shortcut is one key: pressed, pressed twice or held down for half a second, never two keys together. The keys are those of the keyboard phone single-key keymap, and a key held down does what Shift with the key does there, such as H for the next heading and H held for the previous heading, Del for Back and Del held for Home, and Enter held for a long press. Space moves to the next item. The SandFly key pressed twice moves to the previous item anywhere, text fields too, so it moves out of a text field. With Alt as the SandFly key, Space held moves to the previous item instead. The SandFly key held turns browse mode on or off. Z held locks or unlocks touch. Only **Turn SandFly keyboard input on or off**, SandFly key + P, and the SandFly keyboard commands in text fields need two keys. Single keys and keys held work outside text fields being edited.
 
-In all three keymaps:
+In all four keymaps:
 
 - Enter, pressed after SandFly focus moved to an item, activates that item. After you type, Enter goes to the app, so that it sends a message. Where SandFly focus is on the text field being edited, Enter goes to the app. On a text field that SandFly focus moved to, Enter activates the field, even where it has input focus.
 - The commands that need browse mode in other keymaps work without it.
 - Arrow key navigation is on by default. A press of a trackpad that sends Enter, such as on the Zinwa Q25, activates the item.
 - With Alt as the SandFly key, Alt with a letter types its digit or symbol in a text field being edited.
 - Shortcuts with Sym, Fn or Ctrl work in text fields too.
-- SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, and Shift + Z in the keyboard phone single-key keymap. See [](#touch).
-- SandFly key + V holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
-- SandFly key + Y spells the password field being edited. See [](#keyboards-passwords).
+- SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, Shift + Z in the keyboard phone single-key keymap, and Z held in the keyboard phone one-handed keymap. See [](#touch).
+- SandFly key + V, and V in the keyboard phone one-handed keymap, holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
+- SandFly key + Y spells the password field being edited, and SandFly key + C turns editing mode on or off. With Alt as the SandFly key, these are SandFly key + Shift + Space and SandFly key + Shift + Enter. See [](#keyboards-passwords) and [](#keyboards-editing-mode).
 
 For the full list of shortcuts, see [](#appendix-keyboard-shortcuts).
 
@@ -373,6 +380,8 @@ With Sym as the SandFly key, the symbol layer of the keyboard isn't available fr
 - **Held keys type**: what a key held down types with the SandFly keyboard.
 - **Double-press characters**: what a key pressed twice types with the SandFly keyboard. See [](#keyboards-double-press).
 - **Double space types a period**: with the SandFly keyboard, Space pressed twice after a word types a period and a space. Off by default.
+- **Braille input**, **Braille key presses** and **Braille keys**: with the SandFly keyboard, six keys type braille cells. **Braille input** is off by default. See [](#keyboards-braille-input).
+- **UEB contractions** and **Abbreviations**: with the SandFly keyboard, Space or Enter after an abbreviation types the text it stands for, such as today for td. **UEB contractions** is off by default. See [](#keyboards-abbreviations).
 - **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the SandFly keyboard. **Auto-correct** and **Word suggestions** are off by default. See [](#keyboards-word-suggestions).
 - **Speak password characters**: with the SandFly keyboard, in password fields, SandFly says each character typed, deleted or passed over instead of "bullet". Off by default. See [](#keyboards-passwords).
 - **Android physical keyboard settings**: opens the physical keyboard settings of Android, such as the keyboard layout.
@@ -385,6 +394,8 @@ The SandFly keyboard is an input method for physical keyboards. It shows no keys
 - Held keys that type the Alt character of the key or its capital letter.
 - Shift pressed and released before a key, which types that key with Shift, as on BlackBerry keyboards. Shift pressed and released again before the key cancels it.
 - Double presses that type other characters, such as G G for ğ, and a period for Space pressed twice.
+- Abbreviations, including the Unified English Braille contractions, such as td for today.
+- Braille input with six keys of the keyboard.
 - Emoji search and a symbol list.
 - Editing mode, in which single keys move the cursor and select, copy, cut and paste.
 - Auto-correct and word suggestions.
@@ -421,6 +432,42 @@ With **Double space types a period** on, Space pressed twice after a letter or d
 
 Double presses don't apply in password fields.
 
+#### Braille input {#keyboards-braille-input}
+
+With **Typing** > **Physical keyboard** > **Braille input** on, six keys of the physical keyboard are braille keys, and the SandFly keyboard types braille with them. The cells go through the braille table and grade of the braille keyboard, so contracted braille works as on the screen. See [](#braille-keyboard-languages). Braille input is off by default.
+
+**Braille keys** sets which keys are the dots:
+
+- **Perkins layout: F D S J K L**, the default: F, D and S are dots 1, 2 and 3, and J, K and L are dots 4, 5 and 6, as on a Perkins brailler. A and semicolon are dots 7 and 8. With **One key at a time**, one hand can type with these keys too.
+- **Left hand: Q W E A S D**: Q, W and E are dots 1, 2 and 3, and A, S and D are dots 4, 5 and 6.
+- **Right hand: Y U I H J K**: Y, U and I are dots 1, 2 and 3, and H, J and K are dots 4, 5 and 6.
+
+The keys are those of a US keyboard, whatever layout the keyboard types.
+
+**Braille key presses** sets how a cell is typed:
+
+- **Keys together**, the default: press the keys of a cell together. The cell is typed when the last of them is released.
+- **One key at a time**: each braille key adds its dot to the cell, and SandFly says the dots, such as "dots 1 4". A key pressed again takes its dot away. Space types the cell; Space with no dots types a space. Backspace clears the cell, and SandFly says "No dots". Keyboards that don't register several keys at once, as on some keyboard phones, type braille this way.
+
+Space types a space, and Backspace and Delete delete. Enter and other keys finish the word typed in braille and then do what they do, so Enter still sends a message or starts a new line. Letter keys that aren't braille keys type their letters. Keys with Shift, Alt, Ctrl or another modifier go to the app and SandFly as without braille input.
+
+**Turn braille input on or off**, in the **Text editing** category of commands, turns the setting on or off, and SandFly says "Braille input on" or "Braille input off". It has no default shortcut; assign it in **Keyboard shortcuts**.
+
+Cells and words are spoken as **Braille keyboard echo** sets. See [](#typing-keyboard-echo). Braille input applies in text fields, not in number, phone and date fields.
+
+#### Abbreviations {#keyboards-abbreviations}
+
+With the SandFly keyboard, Space or Enter after an abbreviation puts the text it stands for in its place, and SandFly says the text. Punctuation can come between: td. followed by Space types "today. ".
+
+- **Typing** > **Physical keyboard** > **UEB contractions**, off by default: the Unified English Braille contractions, typed with the letters of their cells. These are the alphabetic wordsigns, such as b for but, c for can and x for it; ch for child, sh for shall, th for this, wh for which, ou for out, st for still and en for enough; and the shortforms, such as td for today, abv for above and brl for braille. A contraction cell within a shortform is typed as its letters: sch for such, shd for should, themvs for themselves. Contractions with cells that aren't letters, such as dots 5-6 + n for -ation, can't be typed. The shortforms bet, ben and alt are left out, as they are words of their own.
+- **Typing** > **Physical keyboard** > **Abbreviations** lists abbreviations you add. **Add an abbreviation** adds one: enter 1 to 32 letters in **Abbreviation**, and up to 500 characters on one line in **Text**. Select one for **Edit** or **Remove**. Your abbreviations come before the UEB contractions. To keep a contraction from expanding, add it with itself as its text, such as st for st.
+
+An abbreviation typed in lowercase expands as it is. One typed with a capital first letter expands only at the start of a sentence, with a capital: B for But. Abbreviations typed in capitals, such as TD, stay as typed. An abbreviation expands only after a space, an opening quote or bracket, or at the start of the text, so e.g. and 4th stay as typed. Wordsigns and shortforms take 's, 'd, 'll, 're and 've: y'll for you'll, x's for it's.
+
+To undo an expansion, press Backspace straight after it. The abbreviation comes back as typed, with the space, and SandFly says "td, expansion undone".
+
+With **Speak suggestion** on, the keyboard says the text of an abbreviation while you type it. **Auto-correct** leaves abbreviations as typed. Abbreviations aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
+
 #### Search emoji and choose symbols {#keyboards-emoji}
 
 **Search emoji** and **Choose a symbol** open a list in the text field being edited:
@@ -430,9 +477,9 @@ Double presses don't apply in password fields.
 3. Press the arrow keys, or Tab and Shift + Tab, to move through the matches. SandFly reads each match with its position, such as "1 of 5".
 4. Press Enter to type the character.
 
-Backspace deletes the last letter typed, and closes the list when nothing is typed. Back or Escape closes the list. If the SandFly keyboard isn't in use in a text field, the commands say "Needs the SandFly keyboard in a text field".
+Alt + Space switches between emoji search and the symbol list. Backspace deletes the last letter typed, and closes the list when nothing is typed. Back or Escape closes the list. If the SandFly keyboard isn't in use in a text field, the commands say "Needs the SandFly keyboard in a text field".
 
-In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose a symbol** is Alt + Space while editing. On the Zinwa Q25, Alt + Space opens the symbol list too. In other keymaps, you can assign them in **Keyboard shortcuts**, in the **Text editing** category.
+In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose a symbol** is Alt + Space while editing. On the Zinwa Q25, Alt + Space opens the symbol list too. Where the SandFly key is Alt, SandFly key + O types a character in a text field; press Alt + Space, then Alt + Space again for emoji search. In other keymaps, you can assign them in **Keyboard shortcuts**, in the **Text editing** category.
 
 #### Editing mode {#keyboards-editing-mode}
 
@@ -451,13 +498,13 @@ In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose
 - Delete keys delete.
 - Enter, Escape or Back turns editing mode off.
 
-Other keys that type do nothing in editing mode. In a password field, R says "Not read in password fields", and C copies without saying the text. Editing mode needs the SandFly keyboard. In the keyboard phone keymaps, its shortcut is SandFly key + C.
+Other keys that type do nothing in editing mode. In a password field, R says "Not read in password fields", and C copies without saying the text. Editing mode needs the SandFly keyboard. In the keyboard phone keymaps, its shortcut is SandFly key + C, or SandFly key + Shift + Enter with Alt as the SandFly key.
 
 #### Auto-correct and word suggestions {#keyboards-word-suggestions}
 
 The SandFly keyboard can correct the word you type and suggest words for it. Both are off by default, in **Typing** > **Physical keyboard**:
 
-- **Auto-correct**: when you type Space, punctuation or Enter after a misspelled word, the correction goes in its place, and SandFly says it, such as "receive, corrected". Words that start with a capital in the middle of a sentence, words with capitals after the first letter, and words typed in capitals are left as typed. English i, im and dont become I, I'm and don't.
+- **Auto-correct**: when you type Space, punctuation or Enter after a misspelled word, the correction goes in its place, and SandFly says it, such as "receive, corrected". Words that start with a capital in the middle of a sentence, words with capitals after the first letter, and words typed in capitals are left as typed. Words spelled right, such as gestures and swipes, are left as typed. English i, im and dont become I, I'm and don't.
 - **Word suggestions**: while you type a word, Up Arrow and Down Arrow go through corrections and longer words that start with what you typed, such as "keyboard, 1 of 8" for "keyb". On the Zinwa Q25, the trackpad sends these keys. Enter, or a trackpad click, types the suggestion with a space; Space or punctuation types it followed by that character. Back or Escape closes the list and keeps the word as typed. Any other key closes the list and does what it does, so Backspace deletes a letter and a letter types. While no word is being typed, after Space, punctuation or a cursor move, Up Arrow and Down Arrow move in the text as before.
 
 **Speak suggestion**: while you type a word, the keyboard says, at a lower pitch, the correction that Space would type, such as "receive, correction", or else the first word suggestion, such as "keyboard" for "keyboa". Type on to keep the word, press Down Arrow for other suggestions, or Space to take the correction. The next key stops it. Choose when it is said:
@@ -474,9 +521,11 @@ A trackpad swipe sends two or more arrow presses; in the list, presses in the sa
 
 To undo a correction, press Backspace straight after it. SandFly says the word as you typed it, such as "recieve, correction undone", and the word is never corrected again.
 
-Words you type and choose rank higher in suggestions. These learned words, and the words whose correction you undid, are kept on the phone only, for each language. **Delete learned words** deletes them. Nothing is learned in password fields or in fields that turn off learning, such as private browsing.
+Words you type and choose rank higher in suggestions. These learned words, and the words whose correction you undid, are kept on the phone only, for each language. **Delete learned words** deletes them after you confirm. Nothing is learned in password fields or in fields that turn off learning, such as private browsing.
 
 **Word list language** sets the language of the words: **System language**, the default, or one of English (US), English (UK), German, Spanish, French, Portuguese (Brazil), Portuguese (Portugal), Hungarian, Turkish, Russian, Ukrainian and Arabic, each listed by its own name, such as Deutsch. Without a word list for the system language, nothing is corrected or suggested until you choose one. Corrections take the keys of your keyboard layout into account: a letter typed for the key next to it is corrected first. A letter typed without its accent, such as fur for für, is corrected too.
+
+**Typing** > **Spelling** has the spell checker settings, which apply to the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard, with or without a physical keyboard. **Spell checker** sets what decides whether a word is spelled right: **Android spell checker**, the default, which is the spell checker chosen in Android's settings, such as Gboard's; **Downloaded dictionary**, a Hunspell dictionary of 0.5 to 9 MB that you download in SandFly; or **Off**, where only the word list decides. Most Android spell checkers accept every word typed with another keyboard: Gboard's checks only while Gboard is the current keyboard, and Samsung's accepts every word. SandFly checks this with a made-up word and doesn't use such a checker; the word list decides instead. **Spell checker language** sets the language checked: **Word list language**, the default, or one of the word list languages, such as English (UK) on a phone set to English (US). With **Downloaded dictionary**, choose **Download dictionary**, which shows the language and size before it downloads; until then, spelling isn't checked. With the dictionary comes a context model of the language, 1 to 2 MB, which ranks corrections by the word before them, whichever spell checker is chosen. **Delete dictionary** deletes both. With **Downloaded dictionary**, the dictionary also finds misspelled words for the **Proofread** reading control, typo hints and the suggestions menu, also in the braille keyboard, and the handwriting keyboard puts a word spelled right first among its readings; otherwise they use Android's spell checker or none, as before. Nothing is downloaded otherwise.
 
 Auto-correct and word suggestions aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
@@ -495,7 +544,7 @@ Android gives screen readers only bullets for the text of a password field, so S
 
 Text pasted or filled in, a cleared field, a selection and moves over more than one character are spoken as before, with bullets.
 
-**Spell the password field**, in the **Text editing** category of commands, spells the whole text of the password field being edited, each character with its position, such as "1 capital P, 2 a, 3 at, 4 1". Capital letters are always said as "capital". It works whether **Speak password characters** is on or off. In a text field that isn't a password field, it says "Not a password field"; without the SandFly keyboard in a text field, "Needs the SandFly keyboard in a text field". In the keyboard phone keymaps, its shortcut is SandFly key + Y. In other keymaps, assign it in **Keyboard shortcuts**. You can also assign it to a gesture or add it to the SandFly menu.
+**Spell the password field**, in the **Text editing** category of commands, spells the whole text of the password field being edited, each character with its position, such as "1 capital P, 2 a, 3 at, 4 1". Capital letters are always said as "capital". It works whether **Speak password characters** is on or off. In a text field that isn't a password field, it says "Not a password field"; without the SandFly keyboard in a text field, "Needs the SandFly keyboard in a text field". In the keyboard phone keymaps, its shortcut is SandFly key + Y, or SandFly key + Shift + Space with Alt as the SandFly key. In other keymaps, assign it in **Keyboard shortcuts**. You can also assign it to a gesture or add it to the SandFly menu.
 
 Password characters are spoken only in these two ways. They aren't kept for **Repeat last spoken phrase**, **Spell last spoken phrase**, **Copy last spoken phrase** or **Speech history**, and SandFly logs only how many characters a field has.
 

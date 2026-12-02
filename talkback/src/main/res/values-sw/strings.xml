@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Badilisha mipangilio yote ya muda wa kusubiri</string>
   <string name="title_pref_single_tap">Gusa mara moja ili uanze kutumia</string>
   <string name="summary_pref_single_tap">Gusa mara moja kipengee unacholenga ili ukifungue. Usogezaji wa haraka zaidi ukilinganishwa na kugusa mara mbili.</string>
+  <string name="summary_pref_single_tap_command">Kugusa kipengee unacholenga au karibu nacho hutekeleza amri ya kugusa mara mbili</string>
+  <string name="title_pref_single_tap_distance">Umbali wa kugusa mara moja</string>
+  <string name="value_single_tap_distance_on_item">Kwenye kipengee</string>
+  <string name="value_single_tap_distance_5mm">Sentimita 0.5</string>
+  <string name="value_single_tap_distance_10mm">Sentimita 1</string>
+  <string name="value_single_tap_distance_15mm">Sentimita 1.5</string>
+  <string name="value_single_tap_distance_20mm">Sentimita 2</string>
+  <string name="title_pref_single_tap_within_tap_time">Kugusa mara moja tu ndani ya muda kati ya kugusa</string>
+  <string name="message_focus_delay_single_tap">Ukichagua %1$s, “Gusa mara moja ili uanze kutumia” huwashwa: kugusa kipengee unacholenga au karibu nacho hutekeleza amri ya kugusa mara mbili, na kugusa mara mbili hakufanyi chochote.</string>
   <string name="pref_verbosity_title">Maneno mengi</string>
   <string name="pref_punctuation_title">Tamka uakifishaji na ishara</string>
   <string name="title_pref_category_manage_focus_indicator">Kiashiria cha umakini</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Sauti yenye muda mfupi wa kusubiri</string>
     <string name="summary_pref_low_latency_audio">Hucheza sauti na matamshi ya SandFly kupitia njia ya sauti yenye kasi zaidi ya simu, ili uyasikie mapema. Zima ikiwa matamshi au sauti zinakatika au zinasikika vibaya.</string>
     <string name="value_focus_delay_150ms_default">Sekunde 0.15 (chaguo-msingi)</string>
+    <string name="value_focus_delay_10ms_no_delay">Bila kuchelewa (sekunde 0.01)</string>
+    <string name="value_focus_delay_25ms">Sekunde 0.025</string>
+    <string name="value_focus_delay_50ms">Sekunde 0.05</string>
+    <string name="value_focus_delay_100ms_default">Sekunde 0.1 (chaguo-msingi)</string>
     <string name="value_focus_delay_300ms">Sekunde 0.3</string>
     <string name="title_pref_lift_to_activate">Inua ili kuamilisha</string>
     <string name="summary_support_change_lift_to_activate">Badilisha mahali ambapo kuinua kidole chako kunawezesha kipengee</string>
@@ -2259,6 +2272,7 @@
     <string name="two_finger_angle_gestures_title">Ishara za pembe za vidole viwili</string>
     <string name="value_keyboard_phone_keymap">Ramani ya vitufe ya simu ya kibodi</string>
     <string name="value_keyboard_phone_single_key_keymap">Ramani ya vitufe moja ya simu ya kibodi</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Ramani ya vitufe ya mkono mmoja ya simu ya kibodi</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Fungua mipangilio ya mikato ya kibodi</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt ya kulia</string>
@@ -2350,6 +2364,7 @@
     </plurals>
     <string name="title_continuous_copy">Kunakili mfululizo</string>
     <string name="continuous_copy_save">Hifadhi</string>
+    <string name="continuous_copy_select_more">Chagua zaidi</string>
     <string name="continuous_copy_no_focus">Hakuna kipengee kilichoangaziwa</string>
     <string name="clipboard_history_select">Chagua</string>
     <string name="title_repeat_last_spoken_phrase_slower">Rudia kauli ya mwisho iliyotamkwa polepole zaidi</string>
@@ -3015,4 +3030,32 @@
     <string name="title_pref_speech_equalizer_output_separate">Madoido tofauti kwa kifaa hiki</string>
     <string name="document_edge_edit_no_cursor">Hakuna kiteuzi katika sehemu hii</string>
     <string name="keycombo_record_dialog_keys">Rekodi Enter, Backspace na Esc</string>
+  <string name="confirm_delete">Futa</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Futa kipengee <xliff:g id="count" example="1">%d</xliff:g>?</item>
+        <item quantity="other">Futa vipengee vyote <xliff:g id="count" example="12">%d</xliff:g>?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Futa kipengee <xliff:g id="count" example="1">%d</xliff:g>?</item>
+        <item quantity="other">Futa vipengee <xliff:g id="count" example="3">%d</xliff:g>?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Kipengee hiki</string>
+  <string name="continuous_copy_check_item_and_below">Kipengee hiki na vyote vilivyo chini yake</string>
+  <string name="continuous_copy_check_same_type">Vipengee vyote vya aina hii</string>
+  <string name="continuous_copy_check_scope">Kisanduku cha kuteua hubadilisha</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Hifadhi, herufi <xliff:g id="count" example="1">%1$s</xliff:g></item>
+        <item quantity="other">Hifadhi, herufi <xliff:g id="count" example="1,234">%1$s</xliff:g></item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> kati ya <xliff:g id="total" example="17">%2$d</xliff:g> vimechaguliwa</string>
+  <string name="continuous_copy_started">Inanakili. Gusa skrini ili kusimamisha.</string>
+  <string name="continuous_copy_stopped_selected">Kunakili kumesimamishwa, <xliff:g id="selected" example="15">%1$d</xliff:g> kati ya <xliff:g id="total" example="17">%2$d</xliff:g> vimechaguliwa</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Futa maneno yote yaliyojifunzwa?</string>
+  <string name="shortcut_toggle_speech_dictionary">Washa au zima kamusi ya usemi</string>
+  <string name="speech_dictionary_now_off">Kamusi ya usemi imezimwa</string>
+  <string name="speech_dictionary_now_on">Kamusi ya usemi imewashwa</string>
+  <string name="title_pref_selector_per_app">Kumbuka kidhibiti cha kusoma katika kila programu</string>
+  <string name="title_pref_speech_dictionary_on">Tumia kamusi ya usemi</string>
+  <string name="shortcut_zoom_in">Kuza</string>
+  <string name="shortcut_zoom_out">Punguza</string>
 </resources>

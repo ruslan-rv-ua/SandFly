@@ -29,6 +29,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import android.text.InputFilter
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 import androidx.activity.result.ActivityResultLauncher
@@ -37,11 +38,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+import androidx.preference.PreferenceViewHolder
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
 import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
 import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.IOException
@@ -50,9 +52,9 @@ import java.util.concurrent.Executors
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
 
 /**
- * The installed sound themes, with the one in use, the settings of the theme in use, and ways to
- * install more. Themes are installed by [SoundThemeInstallActivity], which also opens theme files
- * shared with Backtalk from other apps.
+ * The installed sound themes, each with a screen of its own ([SoundThemeFragment]) and actions, and
+ * ways to install more. Themes are installed by [SoundThemeInstallActivity], which also opens theme
+ * files shared with SandFly from other apps.
  */
 class SoundThemesFragment : TalkbackBaseFragment() {
   private lateinit var prefs: SharedPreferences
@@ -73,28 +75,13 @@ class SoundThemesFragment : TalkbackBaseFragment() {
       if (uri != null && id != null) export(id, uri)
     }
 
-  // Saves the theme's own settings to the theme in use as soon as they change.
-  private val settingsListener =
-    SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-      if (
-        key == ControlSoundsSettings.PREF_ON ||
-          key == ControlSoundsSettings.PREF_3D ||
-          key == ControlSoundsSettings.PREF_SPEAK_ROLES
-      ) {
-        SoundThemes.saveSettings(requireContext(), prefs)
-      }
-    }
-
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_sound_themes)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
     prefs = SharedPreferencesUtils.getSharedPreferences(context)
     exporting = savedInstanceState?.getString(STATE_EXPORTING)
-    // The control sounds and 3D audio switches save to Backtalk's settings, which are in device
-    // protected storage. Without this they would save to a second settings file in credential
-    // protected storage, which the service moves over the real one when it starts, losing every
-    // other setting.
+    // Like every settings screen, so that nothing is ever saved outside SandFly's settings.
     preferenceManager.setStorageDeviceProtected()
     preferenceScreen = preferenceManager.createPreferenceScreen(context)
   }
@@ -103,12 +90,6 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     super.onResume()
     // A theme may have been installed from another app meanwhile.
     rebuild()
-    prefs.registerOnSharedPreferenceChangeListener(settingsListener)
-  }
-
-  override fun onPause() {
-    super.onPause()
-    prefs.unregisterOnSharedPreferenceChangeListener(settingsListener)
   }
 
   override fun onSaveInstanceState(outState: Bundle) {
@@ -132,14 +113,8 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     val installed = category(context, getString(R.string.sound_themes_installed_category))
     screen.addPreference(installed)
     for (theme in SoundThemes.installed(context)) {
-      installed.addPreference(
-        action(context, nameOf(context, theme), summaryOf(context, theme, theme.id == active.id)) {
-          showChoices(theme)
-        }
-      )
+      installed.addPreference(themeRow(context, theme, theme.id == active.id))
     }
-
-    addSettings(context, screen, active)
 
     val install = category(context, getString(R.string.sound_themes_install_category))
     screen.addPreference(install)
@@ -161,6 +136,16 @@ class SoundThemesFragment : TalkbackBaseFragment() {
         askForLink()
       }
     )
+    SoundThemeSourcesScreen.directory?.let { directory ->
+      install.addPreference(
+        AccessibilitySuitePreference(context).apply {
+          title = getString(R.string.sandfly_directory)
+          fragment = directory.name
+          isPersistent = false
+          isIconSpaceReserved = false
+        }
+      )
+    }
     SoundThemeSourcesScreen.screen?.let { sources ->
       install.addPreference(
         AccessibilitySuitePreference(context).apply {
@@ -172,6 +157,61 @@ class SoundThemesFragment : TalkbackBaseFragment() {
         }
       )
     }
+    if (SoundThemeSourcesScreen.UPDATES) addUpdates(context, screen)
+  }
+
+  private var checking = false
+
+  /** Automatic updates, Check for updates, and the updates that wait for the user. */
+  private fun addUpdates(context: Context, screen: PreferenceScreen) {
+    val updates = category(context, getString(R.string.sound_themes_updates_category))
+    screen.addPreference(updates)
+    updates.addPreference(
+      AccessibilitySuiteSwitchPreference(context).apply {
+        title = getString(R.string.sound_themes_auto_update)
+        isPersistent = false
+        isIconSpaceReserved = false
+        isChecked = SoundThemeOrigins.isAutomatic(context)
+        setOnPreferenceChangeListener { _, value ->
+          SoundThemeOrigins.setAutomatic(context, value as Boolean)
+          true
+        }
+      }
+    )
+    updates.addPreference(
+      action(
+        context,
+        getString(if (checking) R.string.scripts_checking_updates else R.string.scripts_check_updates),
+        null,
+      ) {
+        checkForUpdates()
+      }
+    )
+    for (update in SoundThemeSourcesScreen.available(context)) {
+      updates.addPreference(
+        action(context, getString(R.string.script_update_available, update.name, update.version), null) {
+          startActivity(SoundThemeInstallActivity.linkIntent(context, update.url, update.origin, update.tag))
+        }
+      )
+    }
+  }
+
+  private fun checkForUpdates() {
+    if (checking) return
+    val context = requireContext()
+    checking = true
+    val started =
+      SoundThemeSourcesScreen.check(context) { message ->
+        checking = false
+        if (!isAdded) return@check
+        rebuild()
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+      }
+    if (!started) {
+      checking = false
+      Toast.makeText(context, R.string.scripts_checking_updates, Toast.LENGTH_LONG).show()
+    }
+    rebuild()
   }
 
   private fun createTheme() {
@@ -181,6 +221,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     val description =
       form.field(R.string.theme_create_description, SoundThemeManifest.MAX_TEXT_LENGTH, true)
     val author = form.field(R.string.theme_create_author, SoundThemeManifest.MAX_NAME_LENGTH)
+    val version = form.field(R.string.sound_theme_version, SoundThemeManifest.MAX_VERSION_LENGTH)
     val website = form.field(R.string.theme_create_website, SoundThemeManifest.MAX_TEXT_LENGTH).apply {
       inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
     }
@@ -204,6 +245,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
           name = title,
           description = description.text.toString().trim().ifEmpty { null },
           author = author.text.toString().trim().ifEmpty { null },
+          version = version.text.toString().trim().ifEmpty { null },
           website = website.text.toString().trim().ifEmpty { null },
         )
         val app = context.applicationContext
@@ -246,100 +288,75 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     name.requestFocus()
   }
 
-  /** The settings each theme has its own of, for the theme in use. */
-  private fun addSettings(context: Context, screen: PreferenceScreen, active: SoundTheme) {
-    val settings =
-      category(context, getString(R.string.sound_theme_settings_category, nameOf(context, active)))
-    screen.addPreference(settings)
-    settings.addPreference(
-      AccessibilitySuiteSwitchPreference(context).apply {
-        key = ControlSoundsSettings.PREF_ON
-        setDefaultValue(false)
-        setTitle(R.string.title_pref_control_sounds)
-        isIconSpaceReserved = false
-      }
-    )
-    settings.addPreference(
-      AccessibilitySuiteListPreference(context).apply {
-        key = ControlSoundsSettings.PREF_3D
-        setDefaultValue(ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES)
-        setTitle(R.string.title_pref_control_sounds_3d)
-        setDialogTitle(R.string.title_pref_control_sounds_3d)
-        setEntries(R.array.pref_control_sounds_3d_entries)
-        setEntryValues(R.array.pref_control_sounds_3d_values)
-        summary = "%s"
-        isIconSpaceReserved = false
-      }
-    )
-    settings.addPreference(
-      AccessibilitySuiteSwitchPreference(context).apply {
-        key = ControlSoundsSettings.PREF_SPEAK_ROLES
-        setDefaultValue(ControlSoundsSettings.speakRolesDefault(active.id))
-        setTitle(R.string.title_pref_control_sounds_speak_roles)
-        isIconSpaceReserved = false
-      }
-    )
-    // Placed sounds and the kind of control only matter with control sounds on.
-    for (key in listOf(ControlSoundsSettings.PREF_3D, ControlSoundsSettings.PREF_SPEAK_ROLES)) {
-      settings.findPreference<Preference>(key)?.dependency = ControlSoundsSettings.PREF_ON
-    }
-    settings.addPreference(
-      AccessibilitySuitePreference(context).apply {
-        fragment = ThemeSoundsFragment::class.java.name
-        key = "pref_sound_theme_sounds"
-        setTitle(R.string.title_pref_theme_sounds)
-        setSummary(R.string.summary_pref_theme_sounds)
-        isPersistent = false
-        isIconSpaceReserved = false
-      }
-    )
-  }
-
-  private fun showChoices(theme: SoundTheme) {
-    val context = requireContext()
-    val inUse = theme.id == SoundThemes.activeId(prefs)
-    val choices = ArrayList<Pair<Int, () -> Unit>>()
+  /**
+   * The row of [theme], which opens its screen. Its actions use the theme, open its sounds, save it
+   * as a file, and remove it.
+   */
+  private fun themeRow(context: Context, theme: SoundTheme, inUse: Boolean): Preference {
+    val actions = ArrayList<Pair<String, () -> Unit>>()
     if (!inUse) {
-      choices +=
-        R.string.sound_theme_use to
+      actions +=
+        getString(R.string.sound_theme_use) to
           {
             SoundThemes.activate(context, prefs, theme.id)
             rebuild()
           }
     }
-    choices += R.string.sound_theme_about to { showAbout(theme) }
-    choices +=
-      R.string.sound_theme_export to
+    actions +=
+      getString(R.string.title_pref_theme_sounds) to
+        {
+          open(ThemeSoundsFragment::class.java.name, ThemeSoundsFragment.ARG_THEME, theme.id)
+        }
+    actions +=
+      getString(R.string.sound_theme_export) to
         {
           exporting = theme.id
           launch { exportFile.launch("${nameOf(context, theme)}.zip") }
         }
     if (!theme.isBuiltIn) {
-      choices += R.string.sound_theme_remove to { confirmRemove(theme) }
+      actions += getString(R.string.sound_theme_remove) to { confirmRemove(this, prefs, theme) { rebuild() } }
     }
-    AlertDialog.Builder(context)
-      .setTitle(nameOf(context, theme))
-      .setItems(choices.map { getString(it.first) }.toTypedArray()) { _, which ->
-        choices[which].second()
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    return ThemeRow(context, actions).apply {
+      title = nameOf(context, theme)
+      summary = summaryOf(context, theme, inUse)
+      fragment = SoundThemeFragment::class.java.name
+      extras.putString(SoundThemeFragment.ARG_THEME, theme.id)
+      isPersistent = false
+      isIconSpaceReserved = false
+    }
   }
 
-  private fun showAbout(theme: SoundTheme) {
-    showMessage(describe(requireContext(), theme.manifest, SoundThemes.soundFiles(theme).size))
+  private fun open(fragment: String, argument: String, value: String) {
+    onPreferenceTreeClick(
+      Preference(requireContext()).apply {
+        this.fragment = fragment
+        extras.putString(argument, value)
+      }
+    )
   }
 
-  private fun confirmRemove(theme: SoundTheme) {
-    val context = requireContext()
-    AlertDialog.Builder(context)
-      .setMessage(getString(R.string.sound_theme_remove_confirm, nameOf(context, theme)))
-      .setPositiveButton(R.string.sound_theme_remove_button) { _, _ ->
-        SoundThemes.delete(context, prefs, theme.id)
-        rebuild()
+  /** A theme's row, with [actions] in its actions menu. */
+  private class ThemeRow(context: Context, private val actions: List<Pair<String, () -> Unit>>) :
+    AccessibilitySuitePreference(context) {
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+      super.onBindViewHolder(holder)
+      // Rows are reused for other themes, so every bind replaces all the actions.
+      for ((index, id) in ACTION_IDS.withIndex()) {
+        val action = actions.getOrNull(index)
+        if (action == null) {
+          ViewCompat.removeAccessibilityAction(holder.itemView, id)
+        } else {
+          ViewCompat.replaceAccessibilityAction(
+            holder.itemView,
+            AccessibilityActionCompat(id, action.first),
+            action.first,
+          ) { _, _ ->
+            action.second()
+            true
+          }
+        }
       }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    }
   }
 
   private fun askForLink() {
@@ -423,6 +440,13 @@ class SoundThemesFragment : TalkbackBaseFragment() {
 
   companion object {
     private const val STATE_EXPORTING = "exporting"
+    private val ACTION_IDS =
+      listOf(
+        R.id.accessibility_custom_action_0,
+        R.id.accessibility_custom_action_1,
+        R.id.accessibility_custom_action_2,
+        R.id.accessibility_custom_action_3,
+      )
     private const val MIME_ZIP = "application/zip"
 
     // File managers do not all call ZIP files by the same type.
@@ -452,6 +476,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     fun describe(context: Context, manifest: SoundThemeManifest, soundCount: Int): String {
       val lines = ArrayList<String>()
       manifest.author?.let { lines += context.getString(R.string.sound_theme_by, it) }
+      manifest.version?.let { lines += context.getString(R.string.sound_theme_version_value, it) }
       manifest.description?.let { lines += it }
       val vibrations = manifest.vibrations.size
       lines +=

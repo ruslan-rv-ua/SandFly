@@ -16,7 +16,7 @@ An item can be a button, a line of text, a list row, a picture or anything else 
 
 Touch the screen and move your finger. SandFly focuses and reads the item under your finger. When your finger moves over an empty part of the screen, SandFly plays a sound.
 
-SandFly waits a short time after you touch the screen, to tell a gesture from a touch, before it focuses the item under your finger. To change this wait, go to **Touch** > **Focus delay**. The default is 0.15 seconds. Touch settings are described in [](#touch).
+SandFly waits a short time after you touch the screen, to tell a gesture from a touch, before it focuses the item under your finger. To change this wait, go to **Touch** > **Focus delay**. The default is 0.1 seconds. Touch settings are described in [](#touch).
 
 - Touching between the icons of the home screen doesn't read the page, such as "Home screen 1 of 2". Swiping still reaches it.
 - A picture-in-picture window, such as a video that plays over the home screen, is one item, named after the app and "picture in picture". The controls in the window are actions of that item. Touch still reaches each control.
@@ -74,6 +74,7 @@ A reading control sets what a swipe up or swipe down does. Most reading controls
 - To select the first reading control of the list in use, assign a gesture or keyboard shortcut to **First reading control**. It has none by default.
 - To move by the selected reading control, swipe down to go forward and swipe up to go back. These are the **Move reading control down or forward** and **Move reading control up or backward** commands.
 - On reading controls that change a value, such as **Adjust slider**, **Adjust value** and **Speech rate**, the direction of the swipe sets the change, whichever of the two commands the swipe runs: a swipe up or right increases the value, a swipe down or left decreases it. This applies to straight swipes with one to four fingers. With a right-to-left language, a swipe left increases the value and a swipe right decreases it. With other gestures, keyboard shortcuts and braille display commands, **Move reading control up or backward** increases the value and **Move reading control down or forward** decreases it.
+- The **Scroll** reading control also follows the direction of a straight swipe: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward and a swipe right scrolls back. With other gestures, keyboard shortcuts and braille display commands, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back.
 
 SandFly reads the name of each reading control as you select it. Swiping right and left moves by item, whichever reading control is selected, except with **Rows and columns** in a table.
 
@@ -106,8 +107,9 @@ These reading controls move to the next or previous item of one kind. Swipe down
 - **Windows**: other windows on the screen, such as the volume controls or the navigation bar. Not in the list by default.
 - **Containers**: out of the current container to the next or previous one. Containers are lists, grids, scroll views, toolbars, tab bars, navigation bars, search bars and panes. A bar inside a bar, such as a search bar in a toolbar, counts as one. Going back moves to the start of the previous container, except on web pages. Not in the list by default.
 - **Vertical navigation**: the item below or above. See [](#reading-vertical).
+- **Place markers**: the items you marked on the screen. See [](#reading-place-markers). Not in the list by default.
 - **Screen search**: the results of the last screen search. See [](#reading-search).
-- **Scroll**: scrolls the list forward when you swipe down and back when you swipe up. When a list doesn't respond to scrolling, SandFly sends a swipe to the list instead. Not in the list by default.
+- **Scroll**: scrolls the list forward when you swipe up or right and back when you swipe down or left. When a list doesn't respond to scrolling, SandFly sends a swipe to the list instead. Not in the list by default.
 
 The reading controls under **Element navigation** and **Heading levels** on the **Reading controls** screen, such as **Landmarks**, **Buttons**, **Edit fields**, **Lists** and **Tables**, move by the elements of web pages, and also work in apps. See [](#web).
 
@@ -154,7 +156,9 @@ Swiping right and left scrolls lists by itself when the next item is off screen.
 - To scroll back, swipe left then right. This is **Scroll back**. At the top of a list, **Scroll back** pulls the list down, which refreshes it in most apps. Pulling needs Android 13 or later.
 - To scroll the app directly, drag two fingers on the screen, as you would drag one finger without SandFly.
 
-In the default gesture layout, two-finger swipes go to the app and scroll it. With **Gestures** > **Handle two-finger swipes in SandFly** on, as in the VoiceOver gesture layout, two-finger swipes run commands instead: by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, which move the content in the direction of the swipe. Where no item on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. These four commands need Android 11 or later, and aren't on watches.
+In the default gesture layout, two-finger swipes go to the app and scroll it. With **Gestures** > **Handle two-finger swipes in SandFly** on, as in the VoiceOver gesture layout, two-finger swipes run commands instead: by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, which move the content in the direction of the swipe. They change sliders, number pickers, date pickers and time pickers only when these have focus. Where no item on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. These four commands need Android 11 or later, and aren't on watches.
+
+In a PDF view that offers no scroll actions, such as the PDF viewer of Google Drive and other apps that use the Android PDF viewer library, **Scroll forward**, **Scroll back**, **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right** send a one-finger swipe over the PDF view instead: up for **Scroll forward** and **Scroll up**, down for **Scroll back** and **Scroll down**, and left or right for **Scroll left** and **Scroll right**. The swipe goes over most of the view, so the document moves by most of a screen. This needs Android 13 or later.
 
 On a phone, if a two-finger scroll moves the focused item out of view, SandFly can move focus to a visible item in the same list. When you run **Scroll forward** or **Scroll back** from a list item, focus moves with the list.
 
@@ -164,6 +168,7 @@ These commands, in the **Scrolling** category, have no gesture by default:
 
 - **Scroll to top** and **Scroll to bottom** scroll the list that has focus to its start or end, a page at a time, and then focus its first or last item. A touch, gesture or key stops them. Not on watches.
 - **Refresh** scrolls the list to its top and pulls it down. It needs Android 13 or later.
+- **Zoom in** and **Zoom out** spread two fingers apart or pinch them together on the focused item, or on the middle of the screen without focus, as on maps, photos and some home screens. The fingers move along the longer side of the item, at least 3 cm apart and within the screen. They need Android 11 or later.
 
 While you scroll with two fingers, SandFly plays the scroll sound and a light vibration for each item that scrolls past. The pitch of the scroll sound rises from the top of the list to the bottom. Scrolls that SandFly makes to reach the next item make no sound. For sound and vibration settings, see [](#sound).
 
@@ -210,6 +215,48 @@ Whether SandFly reads row and column numbers and column headers with each cell i
 The **Vertical navigation** reading control moves to the item below when you swipe down and the item above when you swipe up. It passes over the other items of the same row, such as the buttons beside the title of a video or the name of a file, and stays in the column of the focused item: from a key on a keypad, it moves to the key below or above. In a list, it stays in the list, and scrolls the list a page when there is no row below or above on the screen. At the end of the list, or outside a list, it moves to the item below or above on the screen, and plays the end sound when there is none.
 
 The **Move to item below** and **Move to item above** commands make the same moves from a gesture or keyboard shortcut, without the reading control. **Move to item on the left** and **Move to item on the right** move to the nearest item on the screen in that direction. None of them has a gesture by default.
+
+#### Place markers {#reading-place-markers}
+
+A place marker marks an item on a screen that you want to come back to, such as a heading on a web page, the message field of a chat, or one message. Each screen of an app has its own markers, numbered 1 to 10. A screen is an app's activity, so in some apps, such as WhatsApp, all chats share one set of 10 markers. On a web page in a browser, each page has its own.
+
+The commands are in the **Place markers** category. None has a gesture or keyboard shortcut by default.
+
+- **Set marker** marks the focused item with the first free number. When all 10 are used, it moves the marker you used longest ago and says which item it was on. On an item that already has a marker, it says its number.
+- **Set marker 1** to **Set marker 10** mark the focused item with that number. A marker that had the number moves to this item, and an item that had another marker gets the new number.
+- **Go to marker 1** to **Go to marker 10** move to the marker with that number.
+- **Next marker** and **Previous marker** move to the next or previous marker on the screen. In a list, they scroll to a marker further down or up when the list numbers its rows.
+- **Return from marker** moves back to the item you were on before you jumped to a marker. See [](#reading-place-markers-return).
+- **Delete marker** deletes the marker of the focused item, and **Delete all markers on this screen** deletes the screen's markers.
+- **Manage place markers** lists the markers of every screen, to delete them. See [](#reading-place-markers-manage).
+
+The **Place markers** reading control moves to the next marker when you swipe down and the previous one when you swipe up, in the order of the screen, and plays the end sound when there is no other. Turn it on in **Reading controls**.
+
+Markers are kept when the app or the phone restarts. SandFly finds a marker's item again by its place on the screen and its text, so it is found after the screen turns or the phone unfolds, and after a web page loads again, as long as the item and the items around it are the same. When the item is in a list and isn't on the screen, SandFly scrolls the list to it. A list that can jump to a row jumps to the row the item was at. Otherwise SandFly scrolls a page at a time, playing a quiet sound for each page, at most 10 pages from where the list was: toward the item's row when the list numbers its rows, and up and then down when it doesn't. SandFly doesn't page toward a row more than 10 pages away, and doesn't scroll at all for a row past the end of the list. Touch the screen or press a key to stop. When the item isn't there, SandFly says that the marker isn't found, takes the list back to where it was, and leaves the marker and focus as they were. Focus moves only to an item that one node matches: a message with the same text in another chat isn't taken for the marked one, and when two items match equally, neither is focused.
+
+Markers keep the text of the items they mark, but not what is typed in text fields or anything of password fields. They aren't included in settings backups or settings profiles, and can't be used while the phone is locked. Right after SandFly starts, an app's screen is known only once the app changes windows, and in a browser a page is known only when the address bar shows its address. Until then, SandFly says **Screen unknown** when you set or delete a marker.
+
+#### Manage place markers {#reading-place-markers-manage}
+
+**Place markers**, in SandFly settings, lists the screens that have markers. The **Manage place markers** command, in the **Place markers** category, opens the same list with the screen it was run on first, named **This screen**. The other screens follow, the one used most recently first. Each screen shows the name of its app, the name of the screen and its number of markers. The name of the screen is the title of its window, or of the page in a browser, when a marker was last set on it. Without a title, it is the name of the app's screen, such as **Conversation**, or **Page** in a browser.
+
+- Double-tap a screen to list its markers, with the number and the text of each. A marker on an item without text shows its role, such as **Button**.
+- Double-tap a marker and choose **Delete marker** to delete it. **Delete marker** is also in the **Actions** of each marker.
+- **Delete all markers on this screen** deletes the markers of a screen, after you confirm when it has more than one. It is at the end of the screen's markers and in the **Actions** of each screen in the list.
+- **Delete all markers**, at the end of the list, deletes the markers of every screen after you confirm.
+
+The list can't be opened while the phone is locked.
+
+#### Return from marker {#reading-place-markers-return}
+
+**Return from marker**, in the **Place markers** category, moves back to the item you were on when you jumped to a marker with **Go to marker**, **Next marker**, **Previous marker** or the **Place markers** reading control: the position to return to.
+
+- Jumping on from the marker to another keeps the position to return to, so **Return from marker** takes you back to where you started.
+- Returning makes the item you leave the position to return to, so running the command again takes you back to the marker.
+- There is one position to return to, on the screen of the last jump. On another screen, SandFly says **No position to return to on this screen**.
+- SandFly finds the position to return to like a marker, scrolling a list to it. When it isn't there, SandFly says **Position to return to not found** and leaves focus where it is.
+
+The position to return to isn't saved, and is forgotten when SandFly turns off.
 
 ### Focus when the screen changes {#reading-screen-changes}
 

@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Iš naujo nustatyti visus delsos nustatymus</string>
   <string name="title_pref_single_tap">Suaktyvinimas vienu palietimu</string>
   <string name="summary_pref_single_tap">Palieskite vieną kartą paryškintą elementą, kad suaktyvintumėte. Spartesnis naršymas, nei dukart palietus.</string>
+  <string name="summary_pref_single_tap_command">Palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda</string>
+  <string name="title_pref_single_tap_distance">Vieno palietimo atstumas</string>
+  <string name="value_single_tap_distance_on_item">Ant elemento</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Vienas palietimas tik per laiką tarp paspaudimų</string>
+  <string name="message_focus_delay_single_tap">Kai pasirinkta %1$s, įjungiamas „Suaktyvinimas vienu palietimu“: palietus paryškintą elementą ar šalia jo vykdoma dukart palietimo komanda, o dukart palietus nieko nevyksta.</string>
   <string name="pref_verbosity_title">Daugiažodiškumas</string>
   <string name="pref_punctuation_title">Ištarti skyrybos ženklus ir simbolius</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusavimo indikatorius</string>
@@ -1681,6 +1690,10 @@
     <string name="title_pref_low_latency_audio">Mažos delsos garsas</string>
     <string name="summary_pref_low_latency_audio">Leidžia SandFly garsus ir kalbą greičiausiu telefono garso keliu, kad juos išgirstumėte anksčiau. Išjunkite, jei kalba ar garsai trūkinėja arba skamba netinkamai.</string>
     <string name="value_focus_delay_150ms_default">0,15 sekundės (numatytasis)</string>
+    <string name="value_focus_delay_10ms_no_delay">Be delsos (0,01 sek.)</string>
+    <string name="value_focus_delay_25ms">0,025 sek.</string>
+    <string name="value_focus_delay_50ms">0,05 sek.</string>
+    <string name="value_focus_delay_100ms_default">0,1 sekundės (numatytasis)</string>
     <string name="value_focus_delay_300ms">0,3 sekundės</string>
     <string name="title_pref_lift_to_activate">Pakelkite, kad suaktyvintumėte</string>
     <string name="summary_support_change_lift_to_activate">Keisti, kur pakėlus pirštą suaktyvinamas elementas</string>
@@ -2271,6 +2284,7 @@
     <string name="two_finger_angle_gestures_title">Du pirštai kampu</string>
     <string name="value_keyboard_phone_keymap">Klaviatūrinio telefono klavišų schema</string>
     <string name="value_keyboard_phone_single_key_keymap">Klaviatūrinio telefono vieno klavišo schema</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Klaviatūrinio telefono vienos rankos schema</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Atidaryti sparčiųjų klavišų nustatymus</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Dešinysis Alt</string>
@@ -2368,6 +2382,7 @@
     </plurals>
     <string name="title_continuous_copy">Nepertraukiamas kopijavimas</string>
     <string name="continuous_copy_save">Išsaugoti</string>
+    <string name="continuous_copy_select_more">Pasirinkti daugiau</string>
     <string name="continuous_copy_no_focus">Nė vienas elementas neturi fokusavimo</string>
     <string name="clipboard_history_select">Pasirinkti</string>
     <string name="title_repeat_last_spoken_phrase_slower">Pakartoti paskutinę ištartą frazę lėčiau</string>
@@ -3039,4 +3054,38 @@
     <string name="title_pref_speech_equalizer_output_separate">Atskiri efektai šiai išvesčiai</string>
     <string name="document_edge_edit_no_cursor">Šiame lauke nėra žymeklio</string>
     <string name="keycombo_record_dialog_keys">Įrašyti Enter, Naikinimo klavišą ir Esc</string>
+  <string name="confirm_delete">Ištrinti</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="one">Ištrinti <xliff:g id="count" example="1">%d</xliff:g> elementą?</item>
+        <item quantity="few">Ištrinti visus <xliff:g id="count" example="12">%d</xliff:g> elementus?</item>
+        <item quantity="many">Ištrinti visus <xliff:g id="count" example="12">%d</xliff:g> elemento?</item>
+        <item quantity="other">Ištrinti visus <xliff:g id="count" example="12">%d</xliff:g> elementų?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="one">Ištrinti <xliff:g id="count" example="1">%d</xliff:g> elementą?</item>
+        <item quantity="few">Ištrinti <xliff:g id="count" example="3">%d</xliff:g> elementus?</item>
+        <item quantity="many">Ištrinti <xliff:g id="count" example="3">%d</xliff:g> elemento?</item>
+        <item quantity="other">Ištrinti <xliff:g id="count" example="3">%d</xliff:g> elementų?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Šis elementas</string>
+  <string name="continuous_copy_check_item_and_below">Šis elementas ir visi žemiau esantys</string>
+  <string name="continuous_copy_check_same_type">Visi šio tipo elementai</string>
+  <string name="continuous_copy_check_scope">Žymimasis laukelis keičia</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="one">Išsaugoti, <xliff:g id="count" example="1">%1$s</xliff:g> simbolis</item>
+        <item quantity="few">Išsaugoti, <xliff:g id="count" example="1,234">%1$s</xliff:g> simboliai</item>
+        <item quantity="many">Išsaugoti, <xliff:g id="count" example="1,234">%1$s</xliff:g> simbolio</item>
+        <item quantity="other">Išsaugoti, <xliff:g id="count" example="1,234">%1$s</xliff:g> simbolių</item>
+    </plurals>
+  <string name="continuous_copy_selected">Pasirinkta <xliff:g id="selected" example="15">%1$d</xliff:g> iš <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Kopijuojama. Palieskite ekraną, kad sustabdytumėte.</string>
+  <string name="continuous_copy_stopped_selected">Kopijavimas sustabdytas, pasirinkta <xliff:g id="selected" example="15">%1$d</xliff:g> iš <xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Ištrinti visus išmoktus žodžius?</string>
+  <string name="shortcut_toggle_speech_dictionary">Įjungti arba išjungti kalbos žodyną</string>
+  <string name="speech_dictionary_now_off">Kalbos žodynas išjungtas</string>
+  <string name="speech_dictionary_now_on">Kalbos žodynas įjungtas</string>
+  <string name="title_pref_selector_per_app">Įsiminti skaitymo valdiklį kiekvienoje programoje</string>
+  <string name="title_pref_speech_dictionary_on">Naudoti kalbos žodyną</string>
+  <string name="shortcut_zoom_in">Artinti</string>
+  <string name="shortcut_zoom_out">Tolinti</string>
 </resources>

@@ -2659,10 +2659,14 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     BRAILLE_APP_NAME(R.string.shortcut_value_braille_app_name, R.string.shortcut_braille_app_name),
     SCROLL_TO_BOTTOM(R.string.shortcut_value_scroll_to_bottom, R.string.shortcut_scroll_to_bottom),
     REFRESH(R.string.shortcut_value_refresh, R.string.shortcut_refresh),
+    ZOOM_IN(R.string.shortcut_value_zoom_in, R.string.shortcut_zoom_in),
+    ZOOM_OUT(R.string.shortcut_value_zoom_out, R.string.shortcut_zoom_out),
     TOGGLE_BROWSE_MODE(
         R.string.shortcut_value_toggle_browse_mode, R.string.keycombo_menu_other_toggle_browse_mode),
     TOGGLE_ARROW_KEY_NAV(R.string.shortcut_value_toggle_arrow_key_nav, R.string.arrow_key_nav_toggle),
     TOGGLE_TOUCH_LOCK(R.string.shortcut_value_toggle_touch_lock, R.string.shortcut_toggle_touch_lock),
+    TOGGLE_EXPLORE_BY_TOUCH(
+        R.string.shortcut_value_toggle_explore_by_touch, R.string.shortcut_toggle_explore_by_touch),
     QUICK_TASKS(R.string.shortcut_value_quick_tasks, R.string.shortcut_quick_tasks),
     TOGGLE_BLACKBERRY_MODE(
         R.string.shortcut_value_toggle_blackberry_mode, R.string.shortcut_toggle_blackberry_mode),
@@ -2672,6 +2676,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_toggle_editing_mode, R.string.shortcut_toggle_editing_mode),
     SPELL_PASSWORD_FIELD(
         R.string.shortcut_value_spell_password_field, R.string.shortcut_spell_password_field),
+    TOGGLE_BRAILLE_INPUT(
+        R.string.shortcut_value_toggle_braille_input, R.string.shortcut_toggle_braille_input),
     NEXT_WORD_SUGGESTION(
         R.string.shortcut_value_next_word_suggestion, R.string.shortcut_next_word_suggestion),
     PREVIOUS_WORD_SUGGESTION(
@@ -2751,6 +2757,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_next_gesture_profile, R.string.shortcut_next_gesture_profile),
     APP_GESTURES_FOR_APP(
         R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app),
+    LIST_GESTURES(R.string.shortcut_value_list_gestures, R.string.shortcut_list_gestures),
+    LIST_APP_GESTURES(
+        R.string.shortcut_value_list_app_gestures, R.string.shortcut_list_app_gestures),
     SETTINGS_PROFILES(
         R.string.shortcut_value_settings_profiles, R.string.shortcut_settings_profiles),
     PREVIOUS_SETTINGS_PROFILE(
@@ -2856,6 +2865,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     VOICE_COMMANDS(R.string.shortcut_value_voice_commands, R.string.shortcut_voice_commands),
     SCREEN_SEARCH(R.string.shortcut_value_screen_search, R.string.title_show_screen_search),
     SHOW_HIDE_SCREEN(R.string.shortcut_value_show_hide_screen, R.string.title_show_hide_screen),
+    TOGGLE_KEEP_SCREEN_ON(
+        R.string.shortcut_value_toggle_keep_screen_on, R.string.shortcut_toggle_keep_screen_on),
     PAUSE_BACKTALK(R.string.shortcut_value_pause_backtalk, R.string.title_pause_backtalk),
     PASS_THROUGH_NEXT_GESTURE(
         R.string.shortcut_value_pass_through_next_gesture, R.string.shortcut_pass_through_next),
@@ -3493,6 +3504,23 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
       }
     }
     fingerprintGestureIdToActionKey = newFingerPrintGestureIdToActionKey;
+  }
+
+  /**
+   * Returns the preference keys of the gestures that Handle two-finger swipes in SandFly leaves
+   * to the app while off: the two-finger swipes and the two-finger angle gestures.
+   */
+  public static java.util.Set<String> twoFingerSwipeKeys(Context context) {
+    java.util.Set<String> keys = new java.util.HashSet<>();
+    for (TalkBackGesture gesture : TalkBackGesture.values()) {
+      // Fingerprint gesture IDs are numbered apart from the others.
+      if (gesture.gestureType != FINGERPRINT
+          && (isTwoFingerSwipe(gesture)
+              || GestureConfiguration.isTwoFingerAngle(gesture.gestureId))) {
+        keys.add(context.getString(gesture.keyId));
+      }
+    }
+    return keys;
   }
 
   private static boolean isTwoFingerSwipe(TalkBackGesture gesture) {

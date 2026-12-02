@@ -77,6 +77,33 @@
         android:key="@string/pref_sandfly_keyboard_double_space_period_key"
         android:title="@string/title_pref_sandfly_keyboard_double_space_period" />
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_sandfly_keyboard_braille_input_default"
+        android:key="@string/pref_sandfly_keyboard_braille_input_key"
+        android:title="@string/title_pref_sandfly_keyboard_braille_input" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_braille_presses_default"
+        android:entries="@array/pref_sandfly_keyboard_braille_presses_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_braille_presses_values"
+        android:key="@string/pref_sandfly_keyboard_braille_presses_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_braille_presses" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_braille_keys_default"
+        android:entries="@array/pref_sandfly_keyboard_braille_keys_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_braille_keys_values"
+        android:key="@string/pref_sandfly_keyboard_braille_keys_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_braille_keys" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_sandfly_keyboard_ueb_contractions_default"
+        android:key="@string/pref_sandfly_keyboard_ueb_contractions_key"
+        android:title="@string/title_pref_sandfly_keyboard_ueb_contractions" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.keyboard.AbbreviationsFragment"
+        android:key="@string/pref_sandfly_keyboard_abbreviations_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_abbreviations" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_sandfly_keyboard_autocorrect_default"
         android:key="@string/pref_sandfly_keyboard_autocorrect_key"
         android:title="@string/title_pref_sandfly_keyboard_autocorrect" />
@@ -114,6 +141,32 @@
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:key="@string/pref_physical_keyboard_key"
         android:title="@string/title_pref_system_physical_keyboard" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_typing_category_spelling"
+      android:title="@string/title_pref_category_spelling">
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_spell_checker_default"
+        android:entries="@array/pref_sandfly_keyboard_spell_checker_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_spell_checker_values"
+        android:key="@string/pref_sandfly_keyboard_spell_checker_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_spell_checker" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="@string/pref_sandfly_keyboard_spell_language_default"
+        android:entries="@array/pref_sandfly_keyboard_spell_language_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_spell_language_values"
+        android:key="@string/pref_sandfly_keyboard_spell_language_key"
+        android:summary="%s"
+        android:title="@string/title_pref_sandfly_keyboard_spell_language" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_sandfly_keyboard_download_dictionary_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_download_dictionary" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="@string/pref_sandfly_keyboard_delete_dictionary_key"
+        android:persistent="false"
+        android:title="@string/title_pref_sandfly_keyboard_delete_dictionary" />
   </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_typing_category_other"

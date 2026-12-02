@@ -84,6 +84,11 @@ public class AccessibilityFocusMonitor {
     return getAccessibilityFocus(useInputFocusIfEmpty, /* requireEditable= */ true);
   }
 
+  /** Returns the last accessibility focus action SandFly performed, or null. */
+  public @Nullable FocusActionRecord getLastFocusActionRecord() {
+    return (history == null) ? null : history.getLastFocusActionRecord();
+  }
+
   /** Return true if currently there's a focused node on screen. */
   public boolean hasAccessibilityFocus(boolean useInputFocusIfEmpty) {
     return getAccessibilityFocus(useInputFocusIfEmpty) != null;
@@ -246,5 +251,20 @@ public class AccessibilityFocusMonitor {
       return node;
     }
     return getEditingNodeFromFocusedKeyboard(node);
+  }
+
+  /**
+   * The text field that editing commands act on: the one from {@link #getNodeForEditingActions},
+   * or else the text field with input focus, or else the first text field of the active window in
+   * reading order. Focus doesn't move.
+   */
+  public @Nullable AccessibilityNodeInfoCompat getTextFieldForEditingCommands(
+      @Nullable AccessibilityNodeInfoCompat node) {
+    @Nullable AccessibilityNodeInfoCompat field = getNodeForEditingActions(node);
+    if (field != null) {
+      return field;
+    }
+    return EditCommandField.find(
+        getInputFocus(), () -> AccessibilityServiceCompatUtils.getRootInActiveWindow(service));
   }
 }

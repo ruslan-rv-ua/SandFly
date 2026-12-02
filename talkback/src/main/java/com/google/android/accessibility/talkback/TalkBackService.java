@@ -28,12 +28,6 @@ import static com.google.android.accessibility.talkback.TalkBackServiceDumpHelpe
 import static com.google.android.accessibility.talkback.TalkBackServiceDumpHelperKt.getConditionDefaultVerboseOnly;
 import static com.google.android.accessibility.talkback.TalkBackServiceDumpHelperKt.getConditionGivenArgs;
 import static com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.GESTURE_SPLIT_TAP;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_ROLE_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_NAME_STATE_ROLE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_STATE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_ROLE_NAME_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_ROLE_NAME_STATE_POSITION;
-import static com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DESC_ORDER_STATE_NAME_ROLE_POSITION;
 import static com.google.android.accessibility.talkback.dynamicfeature.ModuleDownloadPrompter.Requester.ONBOARDING;
 import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.ICON_LABEL;
 import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
@@ -64,6 +58,7 @@ import android.accessibilityservice.FingerprintGestureController;
 import android.accessibilityservice.FingerprintGestureController.FingerprintGestureCallback;
 import android.accessibilityservice.TouchInteractionController;
 import android.annotation.SuppressLint;
+import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.ClipboardManager;
@@ -73,6 +68,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.media.AudioManager;
@@ -167,6 +163,7 @@ import com.google.android.accessibility.talkback.braille.TalkBackForBrailleDispl
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeImpl;
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeImpl.TalkBackPrivateMethodProvider;
 import com.google.android.accessibility.talkback.commands.RemovedCommands;
+import com.google.android.accessibility.talkback.calls.CallNotifications;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
 import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
@@ -178,7 +175,7 @@ import com.google.android.accessibility.talkback.compositor.EventFilter;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.compositor.ItemTypes;
 import com.google.android.accessibility.talkback.compositor.PreparedFocusSpeech;
-import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionOrder;
+import com.google.android.accessibility.talkback.compositor.roledescription.ItemDetailsOrder;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.controller.TelevisionNavigationController;
 import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings;
@@ -231,6 +228,7 @@ import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.gesture.KeyboardExploration;
 import com.google.android.accessibility.talkback.gesture.KeyboardHover;
 import com.google.android.accessibility.talkback.gesture.PowerCommands;
+import com.google.android.accessibility.talkback.gesture.QuickTasks;
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches;
 import com.google.android.accessibility.talkback.gesture.TextTraversalTracker;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
@@ -300,12 +298,14 @@ import com.google.android.accessibility.talkback.pause.PauseController;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.talkback.quicksettings.SystemPanelClicker;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
+import com.google.android.accessibility.talkback.scripting.DirectoryInbox;
 import com.google.android.accessibility.talkback.scripting.ScriptHost;
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory;
 import com.google.android.accessibility.talkback.scripting.ScriptServices;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.SelectorEventNotifier;
+import com.google.android.accessibility.talkback.sandflyai.ProHooks;
 import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.distribution.Distribution;
@@ -354,6 +354,7 @@ import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
+import com.google.android.accessibility.utils.AudioModes;
 import com.google.android.accessibility.utils.BuildVersionUtils;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FocusFinder;
@@ -386,8 +387,10 @@ import com.google.android.accessibility.utils.input.HiddenFieldEcho;
 import com.google.android.accessibility.utils.input.NonmodalAlertEventInterpreter;
 import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
 import com.google.android.accessibility.utils.input.SelectionEventInterpreter;
+import com.google.android.accessibility.utils.input.SpokenTyping;
 import com.google.android.accessibility.utils.input.TextCursorTracker;
 import com.google.android.accessibility.utils.input.TextEventFilter;
+import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
 import com.google.android.accessibility.utils.input.TextEventHistory;
 import com.google.android.accessibility.utils.input.TextEventInterpreter;
@@ -399,6 +402,7 @@ import com.google.android.accessibility.utils.monitor.DisplayMonitor;
 import com.google.android.accessibility.utils.monitor.HeadphoneStateMonitor;
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
 import com.google.android.accessibility.utils.monitor.InputModeTracker;
+import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.monitor.SpeechStateMonitor;
 import com.google.android.accessibility.utils.monitor.TouchMonitor;
 import com.google.android.accessibility.utils.output.ActorStateProvider;
@@ -869,6 +873,12 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** The system feature if the device supports touch screen */
   private boolean supportsTouchScreen = true;
 
+  /**
+   * Whether the Turn explore by touch on or off command turned touch exploration off. It stays off
+   * until the command runs again or SandFly starts again; the setting doesn't change.
+   */
+  private boolean touchExplorationOffByCommand = false;
+
   /** Feature flag from P/H experimentation framework, for using service gesture detection. */
   private boolean gestureDetectionFeatureFlag = true;
 
@@ -942,6 +952,9 @@ public class TalkBackService extends AccessibilityServiceCompat
   private DisplayMonitor displayMonitor;
   private ProcessorEventQueue processorEventQueue;
   private ProcessorPhoneticLetters processorPhoneticLetters;
+
+  /** Characters the braille keyboard said as it typed them, so the app's report isn't echoed. */
+  private final SpokenTyping brailleKeyboardSpokenTyping = new SpokenTyping();
 
   private BrailleDisplay brailleDisplay;
   private BrailleImeForTalkBackProvider brailleImeForTalkBackProvider;
@@ -1105,12 +1118,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     // First, while Android may still be connected to SandFly.
     boolean touchHandlingReleased = releaseTouchHandling();
     TurnOffLog.record(this, lastWindowPackage, touchHandlingReleased);
-    final long turningOffTime = System.currentTimeMillis();
+    final long turningOffTime = SystemClock.uptimeMillis();
     cancelContinuousCopy();
     interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
     storeTalkBackUserUsage();
     if (pipeline != null) {
       pipeline.onUnbind(calculateFinalAnnouncementVolume(), disableTalkBackCompleteAction);
+    } else {
+      // Nothing can say the last speech before the pipeline exists.
+      disableTalkBackCompleteAction.run(SpeechController.STATUS_NOT_SPOKEN);
     }
     if (gestureShortcutMapping != null) {
       gestureShortcutMapping.onUnbind();
@@ -1119,16 +1135,15 @@ public class TalkBackService extends AccessibilityServiceCompat
       ringerModeAndScreenMonitor.stopMonitoring(this);
       ringerModeAndScreenMonitor.clearListeners();
     }
-    while (true) {
-      synchronized (disableTalkBackCompleteAction) {
+    synchronized (disableTalkBackCompleteAction) {
+      // Checked before waiting: the last speech can end before this, as it does at once while
+      // SandFly is paused, and waiting would then miss its notification.
+      while (!disableTalkBackCompleteAction.isDone
+          && SystemClock.uptimeMillis() - turningOffTime <= TURN_OFF_TIMEOUT_MS) {
         try {
           disableTalkBackCompleteAction.wait(TURN_OFF_WAIT_PERIOD_MS);
         } catch (InterruptedException e) {
           // Do nothing
-        }
-        if (System.currentTimeMillis() - turningOffTime > TURN_OFF_TIMEOUT_MS
-            || disableTalkBackCompleteAction.isDone) {
-          break;
         }
       }
     }
@@ -1145,6 +1160,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
     AppGestures.setFrontAppRefresh(null);
     AppGestures.setSystemUiActive(null);
+    QuickTasks.setTwoFingerSwipesListener(null);
     if (userInterface != null) {
       userInterface.unregisterAllListeners();
     }
@@ -1214,6 +1230,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (speechController != null) {
       speechController.setCommandVoice(null);
       speechController.setPopupVoice(null);
+      speechController.setCallerVoice(null);
     }
     NotificationReader.detach();
     if (callerAnnouncer != null) {
@@ -1263,6 +1280,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     Distribution.onServiceDestroyed();
     ReportInbox.stopFollowing();
+    DirectoryInbox.stopFollowing();
     ExitAfterTurnOff.schedule(getApplication());
     ShizukuGrants.onServiceDestroyed();
     ScreenElements.detach();
@@ -1453,6 +1471,29 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
+    ProHooks.onAccessibilityEvent(event);
+    // Before anything that drops the event or reads the cached root.
+    if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+        || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      setRootDirty(true);
+    }
+    if ((event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+            || event.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED)
+        && FeatureSupport.supportGestureDetection()) {
+      // Touches read the window list again, such as to find the keyboard.
+      for (int i = 0; i < displayIdToTouchInteractionMonitors.size(); i++) {
+        displayIdToTouchInteractionMonitors.valueAt(i).onWindowsChanged();
+      }
+    }
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
+        && FeatureSupport.supportGestureDetection()) {
+      // The focused item may have moved, so single taps go by where it is once it is focused
+      // again.
+      for (int i = 0; i < displayIdToTouchInteractionMonitors.size(); i++) {
+        displayIdToTouchInteractionMonitors.valueAt(i).onContentMoved();
+      }
+    }
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
     // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
@@ -1462,6 +1503,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     if (talkBackForBrailleIme != null && talkBackForBrailleIme.isTouchOfOverlayKeyboard(event)) {
       return;
+    }
+    if (talkBackForBrailleIme != null) {
+      talkBackForBrailleIme.onAccessibilityEvent(event);
     }
     // The quick settings panel is using the system's quick settings for the user, who doesn't need
     // to hear them open and close. Notifications that arrive meanwhile are still read.
@@ -1606,6 +1650,9 @@ public class TalkBackService extends AccessibilityServiceCompat
         || eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       RecentUserInput.mark();
     }
+    if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END && voiceActionMonitor != null) {
+      voiceActionMonitor.onTouchInteractionEnd();
+    }
     // A touch while touch is locked does nothing, so it doesn't end a mute or stop speech either.
     boolean touchLocked = TouchLock.isLocked();
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START && !touchLocked) {
@@ -1615,6 +1662,10 @@ public class TalkBackService extends AccessibilityServiceCompat
         && gestureController != null
         && !touchLocked) {
       gestureController.onUserInputStarted();
+      // A touch stops a place marker search where it is.
+      if (selectorController != null) {
+        selectorController.cancelPlaceMarkers();
+      }
     }
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       // TODO: Could move the logic of TOUCH_INTERACTION related event handling out of
@@ -1668,6 +1719,14 @@ public class TalkBackService extends AccessibilityServiceCompat
             touchInteractionMonitor.onGboardHoverEntered(event);
           }
         }
+      }
+    } else if (eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT
+        && isTouchInteracting
+        && FeatureSupport.supportGestureDetection()) {
+      TouchInteractionMonitor touchInteractionMonitor =
+          displayIdToTouchInteractionMonitors.get(event.getDisplayId());
+      if (touchInteractionMonitor != null) {
+        touchInteractionMonitor.onGboardAnnouncement(event);
       }
     }
 
@@ -1952,8 +2011,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (volumeKeyCommands != null) {
       volumeKeyCommands.onKeyEventSeen(keyEvent);
     }
-    // Both volume keys unlock touch, whatever else is going on.
+    // Both volume keys unlock touch, whatever else is going on, SandFly Pro's remote control too.
     if (TouchLock.onKeyEvent(keyEvent)) {
+      ProHooks.onKeyTakenBefore(keyEvent);
+      return true;
+    }
+    if (ProHooks.interceptKey(keyEvent)) {
       return true;
     }
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
@@ -1963,6 +2026,11 @@ public class TalkBackService extends AccessibilityServiceCompat
       // Repeats of a held key, such as the one that started the collection, don't end it.
       if (keyEvent.getRepeatCount() == 0) {
         stopContinuousCopy();
+        // A key pressed stops a place marker search where it is; the repeats of a held key, such as
+        // the one of the shortcut that started it, don't.
+        if (selectorController != null) {
+          selectorController.cancelPlaceMarkers();
+        }
         if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && focuser != null) {
           focuser.onBack();
         }
@@ -2029,7 +2097,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     // asks.
     if (volumeKeyCommands != null
         && volumeKeyCommands.onKeyEvent(
-            keyEvent, () -> volumeKeyCommandsOffReason(triggerModifierPressed, keyCode))) {
+            keyEvent,
+            duringCall ->
+                volumeKeyCommandsOffReason(triggerModifierPressed, keyCode, duringCall))) {
       return true;
     }
     if (useDeferredVolumeKeyNow(keyEvent)) {
@@ -2159,11 +2229,15 @@ public class TalkBackService extends AccessibilityServiceCompat
    * Returns null when double, triple and long presses of the volume key {@code keyCode} run their
    * commands now, and otherwise why they don't. They run as for {@link #canUseVolumeKeyPresses},
    * and also while an always-on display shows the lock screen. While a call rings, only a key with
-   * Answer call, End call or Say caller among its presses' commands is counted.
+   * Answer call, End call or Say caller among its presses' commands is counted. {@code duringCall}
+   * presses, during a call with Volume key commands during calls on, are counted during a phone
+   * call.
    */
-  private @Nullable String volumeKeyCommandsOffReason(boolean triggerModifierPressed, int keyCode) {
+  private @Nullable String volumeKeyCommandsOffReason(
+      boolean triggerModifierPressed, int keyCode, boolean duringCall) {
     String reason =
-        volumeKeysTakenOffReason(triggerModifierPressed, isRingingCallAnsweredBy(keyCode));
+        volumeKeysTakenOffReason(
+            triggerModifierPressed, duringCall || isRingingCallAnsweredBy(keyCode));
     if (reason != null) {
       return reason;
     }
@@ -2191,20 +2265,20 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   private boolean canTakeVolumeKeys(boolean triggerModifierPressed) {
-    return canTakeVolumeKeys(triggerModifierPressed, /* whileRinging= */ false);
+    return canTakeVolumeKeys(triggerModifierPressed, /* duringPhoneCall= */ false);
   }
 
   /**
-   * Returns whether SandFly may keep volume key presses from Android now. {@code whileRinging}
-   * allows it while a call rings, though not during a call.
+   * Returns whether SandFly may keep volume key presses from Android now. {@code duringPhoneCall}
+   * allows it while a phone call rings or goes on.
    */
-  private boolean canTakeVolumeKeys(boolean triggerModifierPressed, boolean whileRinging) {
-    return volumeKeysTakenOffReason(triggerModifierPressed, whileRinging) == null;
+  private boolean canTakeVolumeKeys(boolean triggerModifierPressed, boolean duringPhoneCall) {
+    return volumeKeysTakenOffReason(triggerModifierPressed, duringPhoneCall) == null;
   }
 
   /** Why {@link #canTakeVolumeKeys} is false, or null when it is true. */
   private @Nullable String volumeKeysTakenOffReason(
-      boolean triggerModifierPressed, boolean whileRinging) {
+      boolean triggerModifierPressed, boolean duringPhoneCall) {
     if (!isServiceActive()) {
       return "service not active";
     }
@@ -2225,10 +2299,27 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (pipeline.getActorState().getContinuousRead().isActive()) {
       return "continuous reading";
     }
-    if (!whileRinging && isPhoneCallActive()) {
+    if (!duringPhoneCall && isPhoneCallActive()) {
       return "phone call, state " + voiceActionMonitor.getCurrentCallState();
     }
+    if (!duringPhoneCall && isPhoneCallAudioModeWithoutCallState()) {
+      return "phone call audio mode";
+    }
     return null;
+  }
+
+  /**
+   * Whether the audio mode is a phone call's while the call state can't be read, without the phone
+   * permission. With the permission, the call state counts instead: some phones keep the mode after
+   * a call.
+   */
+  private boolean isPhoneCallAudioModeWithoutCallState() {
+    if (ContextCompat.checkSelfPermission(this, permission.READ_PHONE_STATE)
+        == PackageManager.PERMISSION_GRANTED) {
+      return false;
+    }
+    AudioManager audioManager = getSystemService(AudioManager.class);
+    return audioManager != null && AudioModes.current(audioManager) == AudioManager.MODE_IN_CALL;
   }
 
   /**
@@ -2525,6 +2616,23 @@ public class TalkBackService extends AccessibilityServiceCompat
     return callerAnnouncer;
   }
 
+  /**
+   * Handles a call notification received from {@link
+   * com.google.android.accessibility.talkback.notificationlist.NotificationListService} while the
+   * device is locked and accessibility events only carry a redacted public version.
+   */
+  public void onCallNotificationFromListener(
+      String packageName, Notification notification, boolean allowedByDndFilter) {
+    CallNotifications.onNotificationEvent(this, packageName, notification);
+    boolean dnd = SettingsUtils.getDoNotDisturbState(this) > 0;
+    boolean dndAllowed = NotificationReader.callAllowedDuringDnd(allowedByDndFilter);
+    if (callerAnnouncer != null
+        && callerAnnouncer.onCallNotificationFromListener(
+            packageName, notification, dnd, dndAllowed)) {
+      NotificationReader.noteCall(packageName, notification);
+    }
+  }
+
   public VoiceActionMonitor getVoiceActionMonitor() {
     if (voiceActionMonitor == null) {
       throw new IllegalStateException("mVoiceActionMonitor has not been initialized");
@@ -2640,6 +2748,11 @@ public class TalkBackService extends AccessibilityServiceCompat
     return globalVariables;
   }
 
+  /** Says phonetic letters, null before the service is set up. */
+  public @Nullable ProcessorPhoneticLetters getProcessorPhoneticLetters() {
+    return processorPhoneticLetters;
+  }
+
   /**
    * Returns the controller of the exit watermark, or null before the service is connected. Settings
    * screens can resume in that time, such as when they are opened as Backtalk restarts.
@@ -2705,6 +2818,11 @@ public class TalkBackService extends AccessibilityServiceCompat
   @Override
   public boolean isMicrophoneActiveAndHeadphoneOff() {
     return voiceActionMonitor.isMicrophoneActiveAndHeadphoneOff();
+  }
+
+  @Override
+  public boolean isHeldRecordingQuiet() {
+    return voiceActionMonitor != null && voiceActionMonitor.isHeldRecordingQuiet();
   }
 
   @Override
@@ -2855,6 +2973,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     SettingsProfiles.preload(this);
     AppGestures.setFrontAppRefresh(this::updateFrontApp);
     AppGestures.setSystemUiActive(this::isSystemUiActive);
+    TraversalTreeCache.startBackgroundBuilds(getPackageName());
+    QuickTasks.setTwoFingerSwipesListener(this::onQuickTasksTakeTwoFingerSwipes);
     EventId talkbackOnEventId =
         Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_TALKBACK_ON);
 
@@ -2902,6 +3022,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     new TalkBackUpdateHelper(this).checkUpdate();
     Distribution.onServiceConnected(this);
     ReportInbox.startFollowing(this);
+    DirectoryInbox.startFollowing(this);
     ShizukuGrants.onServiceConnected(this);
     ScreenElements.attach(this, () -> pipeline == null ? null : pipeline.getFeedbackReturner());
     SpeechHistory.start();
@@ -3466,6 +3587,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     continuousCopy =
         new ContinuousCopy(this, accessibilityFocusMonitor, focuser, fullScreenReadActor);
     continuousCopy.setPipeline(pipeline.getFeedbackReturner());
+    continuousCopy.setScrollState(pipeline.getActorState().getScrollerState());
 
     accessibilityEventProcessor.setActorState(pipeline.getActorState());
     accessibilityEventProcessor.setAccessibilityEventIdleListener(pipeline);
@@ -3635,7 +3757,12 @@ public class TalkBackService extends AccessibilityServiceCompat
                   moveCursorOrAdjustSlider(keyCode == KeyEvent.KEYCODE_VOLUME_UP, use);
                 }
               }
-            });
+            },
+            () ->
+                (voiceActionMonitor != null
+                        && voiceActionMonitor.getCurrentCallState()
+                            == TelephonyManager.CALL_STATE_OFFHOOK)
+                    || isPhoneCallAudioModeWithoutCallState());
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {
@@ -3664,11 +3791,18 @@ public class TalkBackService extends AccessibilityServiceCompat
           if (!isInteractive) {
             cancelContinuousCopy();
           }
+          if (isInteractive) {
+            // Before the screen state, so the window isn't shown on the lock screen at all.
+            KeepScreenOn.setLocked(ScreenMonitor.isDeviceLocked(this));
+          }
           KeepScreenOn.setScreenOn(isInteractive);
         });
+    ringerModeAndScreenMonitor.addDeviceUnlockedListener(() -> KeepScreenOn.setLocked(false));
     PowerManager powerManager = getSystemService(PowerManager.class);
     KeepScreenOn.attach(
-        new KeepScreenOnWindow(this), powerManager == null || powerManager.isInteractive());
+        new KeepScreenOnWindow(this),
+        powerManager == null || powerManager.isInteractive(),
+        ScreenMonitor.isDeviceLocked(this));
     splitScreen = new SplitScreen(this);
     appSwitcherKeys =
         new AppSwitcherKeys(
@@ -3834,12 +3968,16 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setEchoSuppressor(eventTime -> HandwritingKeyboardHost.isTyping());
     // So does a keyboard that speaks through SandFly and says so.
     textEventFilter.setOnScreenKeyboardEchoSuppressor(() -> KeyboardSpeech.isTypingSpoken(this));
+    // The braille keyboard says the characters it types before the app reports them.
+    textEventFilter.setBrailleKeyboardSpokenTyping(brailleKeyboardSpokenTyping);
     // Dictation that speaks the text it types.
     // And edits that say what they changed, such as text typed by voice.
     textEventFilter.setTextChangeSuppressor(
         eventTime ->
             SandflyDictation.typedSpokenText(eventTime)
-                || editTextActionHistory.hasSpokenEditAtTime(eventTime));
+                || editTextActionHistory.hasSpokenEditAtTime(eventTime)
+                // Braille input of the SandFly keyboard, which says the cells and words typed.
+                || SandFlyKeyboardHost.isBrailleEdit(eventTime));
     // The SandFly keyboard, which says the characters of a password field with Speak password
     // characters on.
     textEventFilter.setPasswordCharacterSuppressor(SandFlyKeyboardHost::speaksPasswordCharacters);
@@ -3847,6 +3985,33 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setKeyboardEditSuppressor(SandFlyKeyboardHost::isKeyboardEdit);
     // The SandFly keyboard's suggestion said right after the keyboard echo of a key.
     textEventFilter.setTextChangeHandledListener(SandFlyKeyboardHost::onTextChangeHandled);
+    // Moves by character, word and paragraph through text that the app moves through are spoken
+    // before the app makes them, and the app's events for them are then not spoken again.
+    textEventFilter.setSpokenMoveFilter(directionNavigationActor::isTextMoveSpokenFirst);
+    directionNavigationActor.setTextMoveSpeaker(
+        new FrameworkTextMoves.Speaker() {
+          @Override
+          public boolean canSpeak() {
+            return !textEventFilter.isVoiceRecognitionActive();
+          }
+
+          @Override
+          public void speak(
+              AccessibilityEvent event,
+              AccessibilityNodeInfoCompat node,
+              TextEventInterpretation interpretation,
+              @Nullable EventId eventId) {
+            eventFilter.speakTextEvent(event, node, interpretation, eventId);
+          }
+
+          @Override
+          public void stop() {
+            if (speechController != null) {
+              speechController.stopUtteranceGroup(
+                  SpeechController.UTTERANCE_GROUP_TEXT_SELECTION);
+            }
+          }
+        });
     // Text changes after typing from Gboard's popup of alternative characters, for problem reports.
     textEventFilter.addListener(
         interpretation -> GboardPopupNotes.onTextEventKept(interpretation.event));
@@ -4026,7 +4191,8 @@ public class TalkBackService extends AccessibilityServiceCompat
             focusFinder);
 
     TalkBackForBrailleCommon talkBackForBrailleCommon =
-        new TalkBackForBrailleCommonImpl(this, pipeline.getFeedbackReturner());
+        new TalkBackForBrailleCommonImpl(
+            this, pipeline.getFeedbackReturner(), brailleKeyboardSpokenTyping);
 
     brailleDisplay =
         new BrailleDisplay(
@@ -4304,6 +4470,8 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     setServiceState(ServiceStateListener.SERVICE_STATE_ACTIVE);
     stopForeground(true);
+    // Touch exploration that the command turned off is on again each time SandFly starts.
+    touchExplorationOffByCommand = false;
 
     AccessibilityServiceInfo info = getServiceInfo();
     if (info == null) {
@@ -4682,6 +4850,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     // The saved reading order holds nodes, which would outlive the service and could be reused,
     // stale, when Backtalk is turned on again.
+    TraversalTreeCache.shutdown();
     TraversalTreeCache.clear("shutdown");
     LynxCards.clear();
     if (selectorController != null) {
@@ -4796,6 +4965,26 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
     return true;
+  }
+
+  /**
+   * Handles the item at {@code x}, {@code y}, where the finger of a tap lifted, when Android ended
+   * the touch interaction before the request for the tap's touch exploration reached it, as touch
+   * exploration would have: the item is touched, and the touch ends.
+   */
+  @RequiresApi(Build.VERSION_CODES.R)
+  public void onTapExplorationDropped(int displayId, float x, float y) {
+    if (touchExplorationInterpreter == null || PauseController.isPaused()) {
+      return;
+    }
+    @Nullable AccessibilityNodeInfoCompat target =
+        KeyboardExploration.stationaryTouchTargetAt(this, displayId, x, y);
+    if (target == null) {
+      return;
+    }
+    onTapExploration();
+    touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
+    touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
   }
 
   /** Types the key explored on Gboard when a second finger touches the screen: split tap. */
@@ -5099,7 +5288,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     final boolean useSingleTap =
         getBooleanPref(R.string.pref_single_tap_key, R.bool.pref_single_tap_default);
     globalVariables.setUseSingleTap(useSingleTap);
-    accessibilityFocusInterpreter.setSingleTapEnabled(useSingleTap);
+    // Where SandFly recognizes gestures, the touch monitor runs single taps near the focused item;
+    // otherwise a tap on the focused item clicks it.
+    accessibilityFocusInterpreter.setSingleTapEnabled(
+        useSingleTap && !shouldUseTalkbackGestureDetection());
     accessibilityFocusInterpreter.setTypingMethod(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
@@ -5505,7 +5697,14 @@ public class TalkBackService extends AccessibilityServiceCompat
       String descriptionOrder =
           SharedPreferencesUtils.getStringPref(
               prefs, res, R.string.pref_node_desc_order_key, R.string.pref_node_desc_order_default);
-      globalVariables.setDescriptionOrder(prefValueToDescriptionOrder(res, descriptionOrder));
+      List<String> itemDetails = ItemDetailsOrder.details(descriptionOrder);
+      if (itemDetails == null) {
+        LogUtils.e(TAG, "Unhandled description order preference value \"%s\"", descriptionOrder);
+        itemDetails =
+            ItemDetailsOrder.details(res.getString(R.string.pref_node_desc_order_default));
+      }
+      globalVariables.setDescriptionOrder(ItemDetailsOrder.descriptionOrder(itemDetails));
+      globalVariables.setDescriptionPosition(ItemDetailsOrder.descriptionPosition(itemDetails));
 
       // Update preference: speak element IDs.
       boolean speakElementIds =
@@ -5629,32 +5828,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
   }
 
-  @DescriptionOrder
-  private static int prefValueToDescriptionOrder(Resources resources, String value) {
-    if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_role_name_state_pos))) {
-      return DESC_ORDER_ROLE_NAME_STATE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_state_name_role_pos))) {
-      return DESC_ORDER_STATE_NAME_ROLE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_name_role_state_pos))) {
-      return DESC_ORDER_NAME_ROLE_STATE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_name_state_role_pos))) {
-      return DESC_ORDER_NAME_STATE_ROLE_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_role_state_name_pos))) {
-      return DESC_ORDER_ROLE_STATE_NAME_POSITION;
-    } else if (TextUtils.equals(
-        value, resources.getString(R.string.pref_node_desc_order_value_state_role_name_pos))) {
-      return DESC_ORDER_STATE_ROLE_NAME_POSITION;
-    } else {
-      LogUtils.e(TAG, "Unhandled description order preference value \"%s\"", value);
-      return DESC_ORDER_STATE_NAME_ROLE_POSITION;
-    }
-  }
-
   /**
    * Attempts to return the state of touch exploration.
    *
@@ -5684,8 +5857,9 @@ public class TalkBackService extends AccessibilityServiceCompat
    *     no change to touch exploration state occurred.
    */
   private @Nullable Boolean requestTouchExploration(boolean requestedState) {
-    if (requestedState && PauseController.isPaused()) {
-      // Touch works as if no screen reader is on until Backtalk resumes.
+    if (requestedState && (PauseController.isPaused() || touchExplorationOffByCommand)) {
+      // Touch works as if no screen reader is on until Backtalk resumes, or until the command
+      // turns touch exploration on again.
       requestedState = false;
     }
     requestServiceFlag(
@@ -5693,6 +5867,37 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Touches that are not explored would go to the strip.
     updateLiftCancelStrip();
     return isTouchExplorationEnabled();
+  }
+
+  /**
+   * Turns touch exploration off, or on again, for the Turn explore by touch on or off command.
+   * Turning it on also turns on the Explore by touch setting when that is off. Returns whether
+   * touch exploration is now on, or null when the screen has no touch exploration to change.
+   */
+  public @Nullable Boolean toggleTouchExplorationByCommand() {
+    if (!supportsTouchScreen || FormFactorUtils.isAndroidTv() || isBrailleKeyboardActivated()) {
+      return null;
+    }
+    if (Boolean.TRUE.equals(isTouchExplorationEnabled())) {
+      touchExplorationOffByCommand = true;
+      requestTouchExploration(false);
+      return false;
+    }
+    touchExplorationOffByCommand = false;
+    if (!getBooleanPref(
+        R.string.pref_explore_by_touch_key, R.bool.pref_explore_by_touch_default)) {
+      // Applied when the preferences reload, and below in case they already did.
+      SharedPreferencesUtils.putBooleanPref(
+          prefs, getResources(), R.string.pref_explore_by_touch_key, true);
+    }
+    applyTouchExplorationPreference();
+    return Boolean.TRUE.equals(isTouchExplorationEnabled());
+  }
+
+  /** Whether the Turn explore by touch on or off command has touch exploration off now. */
+  public static boolean isTouchExplorationOffByCommand() {
+    TalkBackService service = getInstance();
+    return service != null && service.touchExplorationOffByCommand;
   }
 
   /** Turns explore by touch on or off as the preference says. */
@@ -6150,6 +6355,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       // The result of commands can be said in a voice profile, which the notification reader sets up.
       speechController.setCommandVoice(NotificationReader.commandVoice);
       speechController.setPopupVoice(NotificationReader.popupVoice);
+      speechController.setCallerVoice(NotificationReader.callerVoice);
       NotificationListService.onSandFlyStarted(this);
     }
     if (scriptHost != null || pipeline == null || !UserManagerCompat.isUserUnlocked(this)) {
@@ -6191,15 +6397,20 @@ public class TalkBackService extends AccessibilityServiceCompat
     return true;
   }
 
+  /** Runs the command saved as {@code value} for a script or macro. */
+  public boolean performAutomatedCommand(String value) {
+    if (gestureController == null) {
+      return false;
+    }
+    gestureController.performAutomatedAction(value, EVENT_ID_UNTRACKED);
+    return true;
+  }
+
   /** What scripts reach in SandFly beyond feedback. */
   private class ScriptServicesImpl implements ScriptServices {
     @Override
     public boolean runCommand(String value) {
-      if (gestureController == null) {
-        return false;
-      }
-      gestureController.performAction(value, EVENT_ID_UNTRACKED);
-      return true;
+      return performAutomatedCommand(value);
     }
 
     @Override
@@ -6371,6 +6582,21 @@ public class TalkBackService extends AccessibilityServiceCompat
           .returnFeedback(
               Performance.EVENT_ID_UNTRACKED, Feedback.passThroughMode(DISABLE_PASSTHROUGH));
     }
+  }
+
+  /**
+   * Gives two-finger swipes to SandFly while Quick Tasks with a two-finger swipe are on, and back
+   * to the app when they end, where Handle two-finger swipes in SandFly is off and Android detects
+   * the gestures. SandFly's own gesture detection switches at the first finger of each touch.
+   */
+  private void onQuickTasksTakeTwoFingerSwipes(boolean taking) {
+    if (prefs == null
+        || !FeatureSupport.isMultiFingerGestureSupported()
+        || shouldUseTalkbackGestureDetection()
+        || GestureLayout.handlesTwoFingerSwipes(prefs)) {
+      return;
+    }
+    requestServiceFlag(AccessibilityServiceInfo.FLAG_REQUEST_2_FINGER_PASSTHROUGH, !taking);
   }
 
   protected boolean shouldUseTalkbackGestureDetection() {

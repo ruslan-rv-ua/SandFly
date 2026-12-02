@@ -24,8 +24,15 @@ import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.commands.RemovedCommands
+import com.google.android.accessibility.talkback.gesture.AppGestures
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.labeling.LabelBackup
+import com.google.android.accessibility.talkback.selector.ReadingControlLists
+import com.google.android.accessibility.talkback.selector.ReadingControlLetters
+import com.google.android.accessibility.talkback.preference.ItemOrder
+import com.google.android.accessibility.talkback.gesture.EdgeMenus
+import com.google.android.accessibility.talkback.commands.CommandMenus
+import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
@@ -50,14 +57,22 @@ import org.json.JSONObject
  * [applyFile].
  *
  * Settings leave out what [SettingsBackup] leaves out of settings profiles (the state of this
- * phone, API keys, the updater's state), the gesture and voice profiles, which are parts of their
- * own, which of them is in use, and preference files that hold content or state rather than
- * settings.
+ * phone, API keys, the updater's state), the parts that are settings of their own (profiles,
+ * gestures and keyboard shortcuts in apps, macros, reading controls, reading control lists, the
+ * SandFly menu, edge menus and keymaps' shortcuts), which profiles and reading control list are in
+ * use, and preference files that hold content or state rather than settings.
  */
 object SyncParts {
   enum class Part(val id: String, val files: Boolean = false) {
     SETTINGS("settings"),
     GESTURE_PROFILES("gesture_profiles"),
+    APP_GESTURES("app_gestures"),
+    MACROS("macros"),
+    READING_CONTROLS("reading_controls"),
+    READING_CONTROL_LISTS("reading_control_lists"),
+    SANDFLY_MENU("sandfly_menu"),
+    EDGE_MENUS("edge_menus"),
+    KEYMAPS("keymaps"),
     VOICE_PROFILES("voice_profiles"),
     SETTINGS_PROFILES("settings_profiles"),
     LABELS("labels"),
@@ -83,7 +98,8 @@ object SyncParts {
    * screen brightness, which settings categories are collapsed, scripts (their own part), script
    * updates and sound theme drafts.
    */
-  private val SKIPPED_FILES = setOf("clipboard_history", "hidden_screen_brightness", "collapsible_categories")
+  private val SKIPPED_FILES =
+    setOf("clipboard_history", "hidden_screen_brightness", "collapsible_categories")
   private val SKIPPED_FILE_PREFIXES = listOf("backtalk_script", "theme_editor_")
 
   /**
@@ -97,6 +113,7 @@ object SyncParts {
       SoundThemes.PREF_CHANGED,
       GestureProfiles.ACTIVE_KEY,
       VoiceProfiles.PREF_ACTIVE,
+      ReadingControlLists.IN_USE_KEY,
       "pref_a11y_volume_control_hint_times",
       "pref_gemini_repeat_opt_in_pop_key",
       "phone_permission_cancelled_version",
@@ -127,6 +144,7 @@ object SyncParts {
       "pref_on_device_ai_model",
       "pref_on_device_ai_processor",
       "pref_dictation_whisper_model",
+      "pref_dictation_gigaam_model",
       "pref_dictation_whisper_gpu",
       "pref_whisper_custom_model_name",
       "pref_external_displays_allowed",
@@ -139,6 +157,40 @@ object SyncParts {
   private val SKIPPED_KEY_PREFIXES =
     listOf("pref_sandfly_keyboard_recent_", "pref_brailleime_calibration_points_")
 
+  /** The parts that are settings of the main file, by their keys, which Settings leaves out. */
+  private val KEYS_OF: Map<Part, (String) -> Boolean> =
+    mapOf(
+      Part.GESTURE_PROFILES to { key -> key == GestureProfiles.KEY },
+      // Gestures in apps and Keyboard shortcuts in apps.
+      Part.APP_GESTURES to { key -> key == AppGestures.KEY },
+      Part.MACROS to { key -> key == Macros.KEY },
+      // Which reading controls are on and their settings, their order, letters and custom ones.
+      Part.READING_CONTROLS to { key ->
+        key.startsWith("pref_selector_") ||
+          key == ItemOrder.READING_CONTROLS_KEY ||
+          key == CommandMenus.CONTROLS_KEY ||
+          key.startsWith(ReadingControlLetters.PREF_PREFIX)
+      },
+      Part.READING_CONTROL_LISTS to { key -> key == ReadingControlLists.KEY },
+      // The SandFly menu's items and order, and custom menus.
+      Part.SANDFLY_MENU to { key ->
+        key == CommandMenus.TREE_KEY ||
+          key == CommandMenus.CUSTOM_KEY ||
+          key == ItemOrder.SANDFLY_MENU_KEY ||
+          key.startsWith("pref_show_context_menu_") ||
+          key.endsWith("_menu_setting_key")
+      },
+      Part.EDGE_MENUS to { key -> key.startsWith(EdgeMenus.PREFIX) },
+      // Each keymap's shortcuts and SandFly key, and custom keymaps. Which keymap is in use is a
+      // setting.
+      Part.KEYMAPS to { key ->
+        key.contains("key_combo_model") ||
+          key.contains("key_combo_code") ||
+          key.startsWith("pref_custom_keymap_") ||
+          (key.startsWith("pref_") && key.endsWith("_keymap_trigger_modifier"))
+      },
+    )
+
   // ---------------------------------------------------------------------------------------------
   // Values parts
 
@@ -147,11 +199,11 @@ object SyncParts {
   @Throws(IOException::class)
   fun values(context: Context, part: Part): Map<String, JSONObject> =
     when (part) {
-      Part.SETTINGS, Part.GESTURE_PROFILES, Part.VOICE_PROFILES -> settingValues(context, part)
+      Part.SETTINGS, Part.VOICE_PROFILES, in KEYS_OF -> settingValues(context, part)
       Part.SETTINGS_PROFILES -> ItemFiles.syncSettingsProfiles(context)
       Part.LABELS -> LabelBackup.syncValues(context)
       Part.SCRIPTS -> ScriptHostFactory.syncValues(context)
-      Part.SOUND_THEMES, Part.WALLPAPER -> throw IllegalArgumentException("${part.id} has files")
+      else -> throw IllegalArgumentException("${part.id} has files")
     }
 
   /** The synced file of [values]: the same values always give the same bytes. */
@@ -197,12 +249,11 @@ object SyncParts {
   fun applyValues(context: Context, part: Part, changes: Map<String, JSONObject?>) {
     if (changes.isEmpty()) return
     when (part) {
-      Part.SETTINGS, Part.GESTURE_PROFILES, Part.VOICE_PROFILES ->
-        writeSettingValues(context, part, changes)
+      Part.SETTINGS, Part.VOICE_PROFILES, in KEYS_OF -> writeSettingValues(context, part, changes)
       Part.SETTINGS_PROFILES -> ItemFiles.applySyncSettingsProfiles(context, changes)
       Part.LABELS -> LabelBackup.applySync(context, changes)
       Part.SCRIPTS -> ScriptHostFactory.applySync(context, changes)
-      Part.SOUND_THEMES, Part.WALLPAPER -> throw IllegalArgumentException("${part.id} has files")
+      else -> throw IllegalArgumentException("${part.id} has files")
     }
   }
 
@@ -223,9 +274,15 @@ object SyncParts {
     )
   }
 
-  private fun settingValues(context: Context, part: Part): Map<String, JSONObject> {
+  private fun settingValues(context: Context, part: Part): Map<String, JSONObject> =
     // Settings that profiles replace are synced as they are without the profiles.
-    val base = SettingsProfiles.baseValues(context)
+    SettingsProfiles.readingBase(context) { base -> settingValues(context, part, base) }
+
+  private fun settingValues(
+    context: Context,
+    part: Part,
+    base: Map<String, Any?>,
+  ): Map<String, JSONObject> {
     val values = LinkedHashMap<String, JSONObject>()
     for ((storage, storageContext) in SettingsBackup.storages(context)) {
       if (part != Part.SETTINGS && storage != SettingsBackup.DEVICE) continue
@@ -267,12 +324,12 @@ object SyncParts {
     if (SettingsBackup.isLeftOut(context, name, key, forProfile = true)) return false
     val isDefault = name == SettingsBackup.defaultName(context)
     return when (part) {
-      Part.GESTURE_PROFILES -> key == GestureProfiles.KEY
+      in KEYS_OF -> isDefault && KEYS_OF.getValue(part)(key)
       Part.VOICE_PROFILES -> isVoiceProfileKey(key)
       else ->
         key !in SKIPPED_KEYS &&
           SKIPPED_KEY_PREFIXES.none { key.startsWith(it) } &&
-          (!isDefault || (key != GestureProfiles.KEY && !isVoiceProfileKey(key)))
+          (!isDefault || (KEYS_OF.values.none { it(key) } && !isVoiceProfileKey(key)))
     }
   }
 
@@ -280,6 +337,8 @@ object SyncParts {
 
   private fun writeSettingValues(context: Context, part: Part, changes: Map<String, JSONObject?>) {
     val storages = SettingsBackup.storages(context).toMap()
+    // Settings that profiles can hold, by profile key, and the others.
+    val profileValues = LinkedHashMap<String, Any?>()
     val edits = mutableListOf<Edit>()
     for ((settingKey, json) in changes) {
       val (storage, file, key) = splitSettingKey(settingKey) ?: continue
@@ -288,15 +347,21 @@ object SyncParts {
       val name = SettingsBackup.importedName(context, file) ?: continue
       if (!isSyncedSetting(context, part, name, key)) continue
       val prefs = storageContext.getSharedPreferences(name, Context.MODE_PRIVATE)
-      if (json == null) {
-        edits += Edit(prefs, key, null)
-        continue
+      val value =
+        if (json == null) null
+        else SettingsBackup.decode(json)?.takeIf { SettingsBackup.fits(context, prefs, key, it) }
+      if (json != null && value == null) continue
+      val profileKey = SettingsBackup.profileKey(file, key)
+      if (storage == SettingsBackup.DEVICE && SettingsBackup.isProfileKey(context, profileKey)) {
+        profileValues[profileKey] = value
+      } else {
+        edits += Edit(prefs, key, value)
       }
-      val value = SettingsBackup.decode(json) ?: continue
-      if (SettingsBackup.fits(context, prefs, key, value)) edits += Edit(prefs, key, value)
     }
-    if (edits.isEmpty()) return
-    val write = {
+    if (profileValues.isEmpty() && edits.isEmpty()) return
+    // Synced values are the settings without profiles: profiles in use and a profile being changed
+    // keep their values.
+    SettingsProfiles.writeBase(context, profileValues) {
       for ((prefs, group) in edits.groupBy { it.prefs }) {
         val editor = prefs.edit()
         for (edit in group) {
@@ -314,23 +379,12 @@ object SyncParts {
         editor.commit()
       }
     }
-    val base = SettingsProfiles.baseValues(context)
-    if (base.isEmpty()) {
-      write()
-    } else {
-      // The settings that profiles replace get their own values back first, so that what is
-      // written is the settings without profiles, which are then applied to them again.
-      SettingsProfiles.replacingSettings(context) {
-        SettingsBackup.writeProfileValues(context, base)
-        write()
-        true
-      }
-    }
-    if (part == Part.SETTINGS) {
-      // Settings from an earlier version can hold bindings of removed commands.
+    if (part != Part.VOICE_PROFILES) {
+      // Settings from an earlier version can hold bindings of removed commands, in the settings
+      // and in the parts split off from them, such as gestures in apps and keymaps.
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)
       RemovedCommands.migrate(prefs, force = true)
-      ScreenAnnouncementSettings.migrateBattery(prefs)
+      if (part == Part.SETTINGS) ScreenAnnouncementSettings.migrateBattery(prefs)
     }
   }
 
@@ -342,8 +396,17 @@ object SyncParts {
   @Throws(IOException::class)
   fun files(context: Context, part: Part): Map<String, String> =
     when (part) {
-      Part.SOUND_THEMES ->
-        SoundThemes.backedUp(context).associate { it.id to fingerprint(it.directory) }
+      Part.SOUND_THEMES -> {
+        val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+        val themes = SoundThemes.backedUp(context)
+        val active = SoundThemes.activeId(prefs)
+        // The settings of the theme in use are in the preferences until they are saved to it, as
+        // when it is written to a file: saved here, a change to them is a change to the theme.
+        if (!SoundThemes.isDraft(active) && themes.any { it.id == active }) {
+          SoundThemes.saveSettings(context, prefs)
+        }
+        themes.associate { it.id to fingerprint(it.directory) }
+      }
       Part.WALLPAPER ->
         SandFlyWallpaperService.imageFile(context)
           .takeIf { it.isFile }
@@ -366,9 +429,12 @@ object SyncParts {
   @Throws(IOException::class)
   fun writeFile(context: Context, part: Part, item: String, output: OutputStream) {
     when (part) {
-      Part.SOUND_THEMES ->
-        SoundThemes.export(context, SharedPreferencesUtils.getSharedPreferences(context), item, output)
-      Part.WALLPAPER -> SandFlyWallpaperService.imageFile(context).inputStream().use { it.copyTo(output) }
+      Part.SOUND_THEMES -> {
+        val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+        SoundThemes.export(context, prefs, item, output)
+      }
+      Part.WALLPAPER ->
+        SandFlyWallpaperService.imageFile(context).inputStream().use { it.copyTo(output) }
       else -> throw IllegalArgumentException("${part.id} has values")
     }
   }
@@ -385,7 +451,7 @@ object SyncParts {
       Part.SOUND_THEMES -> {
         val prefs = SharedPreferencesUtils.getSharedPreferences(context)
         if (file == null) {
-          SoundThemes.delete(context, prefs, item)
+          SoundThemes.deleteSynced(context, prefs, item)
           return
         }
         val staged =
@@ -398,6 +464,10 @@ object SyncParts {
           SoundThemes.restore(context, staged, item)
         } finally {
           SoundThemes.discard(staged)
+        }
+        // The settings of the theme in use are in the preferences.
+        if (SoundThemes.activeId(prefs) == item) {
+          SoundThemes.activate(context, prefs, item, saveCurrent = false)
         }
       }
       Part.WALLPAPER -> {
@@ -417,8 +487,9 @@ object SyncParts {
   fun afterChanges(context: Context, parts: Set<Part>) {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     if (Part.SOUND_THEMES in parts || Part.SETTINGS in parts) SoundThemes.reload(prefs)
-    if (Part.SETTINGS in parts) {
-      // The keyboard shortcuts are read once, when the key combo model is built.
+    if (Part.SETTINGS in parts || Part.KEYMAPS in parts) {
+      // The keymap in use and its keyboard shortcuts are read once, when the key combo model is
+      // built.
       Handler(Looper.getMainLooper()).post {
         TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
       }
@@ -430,8 +501,15 @@ object SyncParts {
   private fun fingerprint(root: File): String {
     val digest = MessageDigest.getInstance("SHA-256")
     val files =
-      if (root.isFile) listOf(root)
-      else root.walkTopDown().filter { it.isFile }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }.toList()
+      if (root.isFile) {
+        listOf(root)
+      } else {
+        root
+          .walkTopDown()
+          .filter { it.isFile }
+          .sortedBy { it.relativeTo(root).invariantSeparatorsPath }
+          .toList()
+      }
     val buffer = ByteArray(64 * 1024)
     for (file in files) {
       val path = if (file == root) "" else file.relativeTo(root).invariantSeparatorsPath

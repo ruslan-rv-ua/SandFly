@@ -29,11 +29,15 @@ The first time the keyboard opens, a tutorial starts. To open the keyboard witho
 
 #### Hold the device {#braille-keyboard-hold}
 
-You can type in three ways, set in **Braille** > **Braille keyboard** > **Layout**:
+You can type in five ways, set in **Braille** > **Braille keyboard** > **Layout**:
 
 - **Adapt to how you hold the device**: SandFly uses screen-away mode while you hold the device up with the screen facing away from you, and tabletop mode while it lies flat. This is the default on phones.
 - **Screen-away mode**: hold the device with the screen away from you, and type with the fingers of both hands on the back edges.
 - **Tabletop mode**: lay the device flat on a table in front of you. This is the default on tablets.
+- **Slate and stylus mode**: hold the device upright with the screen facing you, or lay it flat. The dots are in two columns down the screen: 4, 5 and 6 on the left and 1, 2 and 3 on the right, from top to bottom, as a cell is written with a slate and stylus. With eight-dot braille, dot 8 is under dot 6 and dot 7 under dot 3.
+- **Reverse slate and stylus mode**: as slate and stylus mode, with 1, 2 and 3 on the left and 4, 5 and 6 on the right, as a cell is read.
+
+In the slate and stylus modes, the dots stay where they are drawn on the screen as displayed: they don't turn with the device, calibration and dot tracking don't move them, and swipes go the way they look on the screen. Cells are built one dot at a time, and the keyboard uses the one-handed gestures; see [](#braille-keyboard-type).
 
 SandFly keeps the dots under your fingers whichever way you hold the device, with auto-rotate on or off. See [](#braille-keyboard-orientation).
 
@@ -42,6 +46,10 @@ SandFly keeps the dots under your fingers whichever way you hold the device, wit
 Touch the dots of a cell at the same time, then lift your fingers. SandFly types the character and reads it, as set in **Typing** > **Keyboard echo** > **Braille keyboard**.
 
 With **Braille** > **Braille keyboard** > **Include all pressed dots** on, each dot that you touch is part of the cell, even if you lift it before you touch the other dots. It's on by default.
+
+With **Braille** > **Braille keyboard** > **Build cells one dot at a time** on, a touch adds its dots to the cell instead of typing it, and SandFly says the dots, such as "dots 1 4". Touching a dot again takes it away. Swipe right, the default space gesture, to type the cell; with no dots, it types a space. Swipe left, the default delete gesture, to clear the cell; SandFly says "No dots". Any other gesture types the cell before it acts. It's off by default. With a slate and stylus mode, cells are always built this way.
+
+With a slate and stylus mode, or **Build cells one dot at a time** on, the keyboard uses **Braille** > **Braille keyboard** > **One-handed gestures** in place of its other gestures, as only one hand is on the screen. They start as the default swipes of one, two and three fingers. Four-finger swipes up, down, right and left switch to the next braille table, switch to the next braille mode, start or stop dictation and search emoji. The other actions of gestures with held dots, such as moving by word or line, selecting, cutting, copying and pasting, are unassigned: assign them on the **One-handed gestures** screen, which takes swipes of up to four fingers.
 
 The braille keyboard has its own gestures. The most common, with the default gestures:
 
@@ -67,6 +75,8 @@ Gestures that start with held dots, such as holding dot 4, 5 or 6 and swiping up
 | Hold dots 4, 5 and 6, swipe down | Switch to next braille table |
 | Hold dots 4, 5 and 6, swipe right | Search emoji |
 | Hold dots 4, 5 and 6, swipe left | Next braille mode |
+
+Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of the app; see [](#braille-keyboard-suggestions).
 
 Each gesture with held dots also works with the matching dots of the other hand, such as dots 1, 2 and 3 for dots 4, 5 and 6. A swipe counts when it goes up to about 35 degrees off the horizontal or vertical.
 
@@ -113,6 +123,8 @@ SandFly announces where the charging port is when the mode changes and after eac
 
 To keep the dots facing the way they are, hold dots 4, 5 and 6 and swipe up. SandFly announces "Orientation locked". Do the same again to unlock. There is a lock for each screen size and mode, so you can lock a foldable one way when it's folded and another way when it's unfolded.
 
+You can also set the locks in **Braille** > **Braille keyboard** > **Orientation lock in screen-away mode** and **Orientation lock in tabletop mode**: **Unlocked**, or the side of the charging port, such as **Charging port on the left**. On a phone, the port can be on the left or right; on a tablet, also pointing down or up in screen-away mode, and toward or away from you in tabletop mode. A tablet whose natural orientation is landscape lists screen rotations instead, such as **Screen rotation 90°**. The settings change the locks for the screen size in use, folded or unfolded, and the gesture changes the same locks.
+
 When you lay a phone flat after holding it up, SandFly assumes that it faced you, unless you typed on it in screen-away mode. A tablet or an unfolded foldable held in portrait is assumed to face you, and one held sideways is assumed to face away, as when typing screen away. If you hold or stand a tablet facing you, turn off **Braille** > **Braille keyboard** > **Tablet held up faces away**. A tablet held up any way round then uses the tabletop layout facing you, with your thumbs on the bottom edge. The setting is on by default, and is also a reading control, in the **Display** group of **Reading controls**.
 
 Limitations:
@@ -158,6 +170,22 @@ Any other gesture closes the search. The names are the Unicode CLDR names in the
 
 The braille keyboard stays open. Dictation uses the settings in **Typing** > **Dictation**; see [](#typing-dictate). To change the gesture, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls** > **Dictate**.
 
+#### Autocomplete suggestions {#braille-keyboard-suggestions}
+
+Some apps show suggestions for the text that you type, such as contacts filtered by the name typed in the recipient field of Messages, the dropdown list of a field, or autofill and datalist suggestions on web pages. The braille keyboard covers them, so it has gestures for them:
+
+| Gesture | Action |
+| --- | --- |
+| Hold dots 5 and 6, swipe down | Next autocomplete suggestion |
+| Hold dots 5 and 6, swipe up | Previous autocomplete suggestion |
+| Hold dots 5 and 6, swipe right | Choose autocomplete suggestion |
+
+The next and previous gestures read the suggestion. At the first or last suggestion, SandFly reads it again. **Choose autocomplete suggestion** types the braille typed so far into the field, clicks the suggestion that you moved to, or the first one, and reads it. With no suggestions, SandFly announces "No autocomplete suggestions". Holding dots 2 and 3 works the same.
+
+When the number of suggestions changes while you type, SandFly announces it, such as "3 autocomplete suggestions". To turn this off, turn off **Braille** > **Braille keyboard** > **Announce autocomplete suggestions**. It's on by default.
+
+SandFly takes as suggestions a popup window over the app, such as a dropdown list, or else the first list after the text field in its window. Only the suggestions on the screen can be reached; the number announced can include ones further down the list. To change the gestures, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls**.
+
 #### Other braille keyboard settings {#braille-keyboard-settings}
 
 In **Braille** > **Braille keyboard**:
@@ -167,6 +195,7 @@ In **Braille** > **Braille keyboard**:
 - **Typing sounds**: plays a sound for each character, and a sound each for space, delete and new line, at the SandFly sound volume. A sound theme can replace them. Off by default. See [](#sound).
 - **Say "Submitting text"**: announces "Submitting text" when you submit text with a two-finger swipe up. On by default.
 - **Keep the keyboard open after sending**: the braille keyboard stays open after Submit text presses the send button next to the field. Off, it hides after every Submit text. Off by default.
+- **Announce autocomplete suggestions**: announces the number of autocomplete suggestions of the app when it changes. On by default. See [](#braille-keyboard-suggestions).
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 
@@ -220,6 +249,7 @@ In app search, type the name of an app in uncontracted braille of the braille ke
 - Swipe down or up for the next or previous app.
 - Swipe left to delete the last cell, and swipe left with two fingers to clear.
 - Swipe up with two fingers to open the app, or swipe up with three fingers to open it in split screen. When you entered app search from braille commands, braille commands show again over the app.
+- Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, as on the braille keyboard. The cells typed so far are cleared.
 - Swipe down with two fingers to close.
 
 App search closes after 15 seconds without a touch. To open app search directly, run **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
@@ -229,7 +259,7 @@ App search closes after 15 seconds without a touch. To open app search directly,
 **Find text**, **Find next text** and **Find previous text** are in the **Braille** group of **Commands**, and have braille cells by default.
 
 1. Run **Find text**. SandFly announces "Type text to find".
-2. Type the text in uncontracted braille. Swipe right for a space, swipe left to delete, and swipe left with two fingers to clear.
+2. Type the text in uncontracted braille. Swipe right for a space, swipe left to delete, and swipe left with two fingers to clear. Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, which clears the text typed so far.
 3. Swipe up or right with two fingers. Focus moves to the next item that contains the text.
 
 **Find text** goes on from the top of the screen when it reaches the bottom, and SandFly announces "Wrapped". **Find next text** and **Find previous text** look for the same text again, after or before the focused item, without wrapping. When no text has been found yet, they start as **Find text** does. Swipe down with two fingers to leave without finding. SandFly keeps the text until braille commands close.
@@ -249,7 +279,7 @@ You can also give a command a cell from its own screen in **Commands**, in its *
 
 A cell runs the command of the braille command profile in use, otherwise the command that the app in front gives it, otherwise the default command.
 
-- **Braille commands in apps**: choose **Add app**, choose an app, then add cells as for the defaults. In an app, **Unassigned** stops a cell running its default command. **Remove app** removes the app and its cells.
+- **Braille commands in apps**: choose **Add app**, choose an app, then add cells as for the defaults. In an app, **Unassigned** stops a cell running its default command. **Remove app** removes the app and its cells, after you confirm when it has more than one cell.
 - **Braille command profiles**: choose **Add braille command profile**, enter a name, then add cells. In a profile, choose **Rename** or **Delete braille command profile**.
 - **Braille command profile in use**: shown when there is a profile. Choose **Default** or a profile.
 

@@ -272,6 +272,13 @@ public class SpeechControllerImpl implements SpeechController {
   private boolean audioFocusHeld = false;
 
   /**
+   * Whether the focus request is in Android's focus stack: from when it is granted until it is
+   * abandoned or lost for good. A transient loss leaves it there, and it still has to be abandoned.
+   * Main thread only.
+   */
+  private boolean audioFocusRequested = false;
+
+  /**
    * How long audio focus is kept after speech ends. Speech that starts again in that time, as when
    * moving to the next item, keeps it, rather than abandoning and requesting it again, which are
    * calls to Android each time. Media stays ducked for up to this long after speech.
@@ -369,8 +376,24 @@ public class SpeechControllerImpl implements SpeechController {
     popupVoice = voice;
   }
 
+  /** The voice the caller of an incoming call is said with, or null for the speech engine. */
+  private volatile @Nullable CommandVoice callerVoice;
+
+  /** Sets the voice profile that items flagged {@link FeedbackItem#FLAG_CALLER_FEEDBACK} use. */
+  public void setCallerVoice(@Nullable CommandVoice voice) {
+    callerVoice = voice;
+  }
+
   /** The voice profile that {@code item} is said with, or null for the speech engine. */
   private @Nullable CommandVoice profileVoiceFor(FeedbackItem item) {
+    if (item.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
+      // The caller has its own voice. Without one, Say caller, which is also command feedback, is
+      // said in the command feedback voice, and the rest in SandFly's.
+      final CommandVoice caller = callerVoice;
+      if (caller != null && caller.isActive()) {
+        return caller;
+      }
+    }
     if (item.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)) {
       return commandVoice;
     }
@@ -608,6 +631,7 @@ public class SpeechControllerImpl implements SpeechController {
       LogUtils.v(TAG, "Abandon Audio Focus.");
       mHandler.removeCallbacks(abandonAudioFocus);
       audioFocusHeld = false;
+      audioFocusRequested = false;
       if (BuildVersionUtils.isAtLeastO()) {
         audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
       } else {
@@ -616,13 +640,14 @@ public class SpeechControllerImpl implements SpeechController {
     }
   }
 
-  /** Abandons audio focus, if it is held. */
+  /** Abandons audio focus, if the request is in the focus stack, held or lost for a time. */
   private void abandonAudioFocus() {
     mHandler.removeCallbacks(abandonAudioFocus);
-    if (!audioFocusHeld) {
+    if (!audioFocusRequested) {
       return;
     }
     audioFocusHeld = false;
+    audioFocusRequested = false;
     if (BuildVersionUtils.isAtLeastO()) {
       audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
     } else {
@@ -701,6 +726,11 @@ public class SpeechControllerImpl implements SpeechController {
   public class State {
     public boolean isSpeaking() {
       return SpeechControllerImpl.this.isSpeaking();
+    }
+
+    /** Whether speech is playing or waiting in the queue. */
+    public boolean isSpeakingOrQueued() {
+      return SpeechControllerImpl.this.isSpeakingOrSpeechQueued();
     }
 
     /**
@@ -914,12 +944,21 @@ public class SpeechControllerImpl implements SpeechController {
     return copyableText(getLastUtterance());
   }
 
-  /** The text of {@code item} as it was on screen, such as emoji, not the words speech used. */
-  private static @Nullable CharSequence copyableText(@Nullable FeedbackItem item) {
+  /**
+   * The text of {@code item} as it was on screen, such as emoji, not the words speech used: the
+   * text before the script speech filter, the dictionary and other speech processing, when the
+   * item kept it.
+   */
+  @VisibleForTesting
+  static @Nullable CharSequence copyableText(@Nullable FeedbackItem item) {
     if (item == null) {
       return null;
     }
-    return EmojiSpeech.restoreOriginalText(SpannableUtils.getCopyableText(item.getAggregateText()));
+    @Nullable CharSequence source = item.getTextBeforeProcessing();
+    if (source == null) {
+      source = item.getAggregateText();
+    }
+    return EmojiSpeech.restoreOriginalText(SpannableUtils.getCopyableText(source));
   }
 
   /** Copies a phrase spoken by TalkBack to clipboard */
@@ -945,7 +984,10 @@ public class SpeechControllerImpl implements SpeechController {
           mContext.getString(
               R.string.template_text_copied, clip.getItemAt(0).getText().toString()) /* text */,
           QUEUE_MODE_INTERRUPT /* queue mode */,
-          0 /* flags */,
+          // Kept out of the history, so the copied phrase stays the last spoken phrase.
+          FeedbackItem.FLAG_NO_HISTORY
+              | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
+              | FeedbackItem.FLAG_COMMAND_FEEDBACK /* flags */,
           null /* speech params */,
           eventId);
       return true;
@@ -1005,6 +1047,8 @@ public class SpeechControllerImpl implements SpeechController {
     final FeedbackItem newItem = new FeedbackItem(item);
     newItem.addFlag(
         FeedbackItem.FLAG_FORCE_FEEDBACK_ALL);
+    // Not dropped as a duplicate of the phrase it repeats.
+    newItem.removeFlag(FeedbackItem.FLAG_SKIP_DUPLICATE);
     newItem.setRateMultiple(rateMultiple);
     speak(
         /* item= */ newItem,
@@ -1046,6 +1090,9 @@ public class SpeechControllerImpl implements SpeechController {
      */
     boolean result = spellUtterance(text);
     final FeedbackItem newUtterance = new FeedbackItem(utterance);
+    while (mFeedbackHistory.size() >= MAX_HISTORY_ITEMS) {
+      mFeedbackHistory.remove(mFeedbackHistory.peek());
+    }
     mFeedbackHistory.addLast(newUtterance);
     return result;
   }
@@ -1056,6 +1103,11 @@ public class SpeechControllerImpl implements SpeechController {
       return false;
     }
 
+    // Each capital letter is marked and said apart, so that only it has the pitch or sound for
+    // capital letters, not all the spelled text after a capital letter at its start.
+    final boolean markCapitals =
+        capLetterFeedback == CAPITAL_LETTERS_TYPE_PITCH
+            || capLetterFeedback == CAPITAL_LETTERS_TYPE_SOUND_FEEDBACK;
     final SpannableStringBuilder builder = new SpannableStringBuilder();
     for (int i = 0; i < text.length(); i++) {
       // An emoji, which may be many characters, is spelled as one, by its name.
@@ -1065,18 +1117,34 @@ public class SpeechControllerImpl implements SpeechController {
         i = emojiEnd - 1;
         continue;
       }
-      final String cleanedChar = SpeechCleanupUtils.getCleanValueFor(mContext, text.charAt(i));
+      // A character outside the BMP is spelled whole, not as its two surrogates. The symbol names
+      // cover BMP characters only.
+      final int codePoint = Character.codePointAt(text, i);
+      final int charCount = Character.charCount(codePoint);
+      final String character = new String(Character.toChars(codePoint));
+      final String cleanedChar =
+          (charCount == 1)
+              ? SpeechCleanupUtils.getCleanValueFor(mContext, text.charAt(i))
+              : character;
+      i += charCount - 1;
       @Nullable CharSequence spelledLetter =
-          (letterSpeller == null) ? null : letterSpeller.apply(String.valueOf(text.charAt(i)));
+          (letterSpeller == null) ? null : letterSpeller.apply(character);
 
-      StringBuilderUtils.appendWithSeparator(
-          builder, (spelledLetter == null) ? cleanedChar : spelledLetter);
+      CharSequence spelled = (spelledLetter == null) ? cleanedChar : spelledLetter;
+      if (markCapitals && Character.isUpperCase(codePoint) && !CapitalLetterSpan.covers(spelled)) {
+        SpannableString marked = new SpannableString(spelled);
+        marked.setSpan(
+            new CapitalLetterSpan(), 0, marked.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        spelled = marked;
+      }
+      StringBuilderUtils.appendWithSeparator(builder, spelled);
     }
     SpeakOptions options = SpeakOptions.create();
     options.mQueueMode = QUEUE_MODE_BIT_INTERRUPT | QUEUE_MODE_BIT_UNINTERRUPTIBLE_BY_NEW_SPEECH;
     options.mFlags =
         FeedbackItem.FLAG_NO_HISTORY
-            | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL;
+            | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
+            | FeedbackItem.FLAG_CAPITAL_LETTERS_APART;
     options.mUtteranceGroup = UTTERANCE_GROUP_DEFAULT;
     speak(builder, /* eventId= */ null, options);
     return true;
@@ -1331,6 +1399,7 @@ public class SpeechControllerImpl implements SpeechController {
       @Nullable UtteranceCompleteRunnable completedAction,
       @Nullable EventId eventId) {
 
+    OutputMirror.speech(text, queueMode, flags);
     if (isMuteSpeech) {
       LogUtils.v(TAG, "Voice feedback is off.");
       // The sounds and vibrations of the utterance still play, like those that come without
@@ -1348,17 +1417,23 @@ public class SpeechControllerImpl implements SpeechController {
       return;
     }
 
+    // Kept for Copy last spoken phrase. A copy, as the caller may change its text afterwards.
+    final @Nullable CharSequence textBeforeProcessing =
+        TextUtils.isEmpty(text)
+            ? null
+            : (text instanceof String) ? text : new SpannableString(text);
+
     @Nullable SpeechFilter filter = speechFilter;
     boolean fromScript = speechParams != null && speechParams.containsKey(SPEECH_PARAM_FROM_SCRIPT);
-    if (filter != null && !fromScript && !TextUtils.isEmpty(text)) {
+    boolean released = speechParams != null && speechParams.containsKey(SPEECH_PARAM_RELEASED);
+    // Speech a hold released has been through the filter and the dictionary already.
+    if (filter != null && !fromScript && !released && !TextUtils.isEmpty(text)) {
       @Nullable CharSequence filtered = filter.filter(text);
       if (filtered != null) {
         text = filtered;
       }
     }
 
-    boolean released = speechParams != null && speechParams.containsKey(SPEECH_PARAM_RELEASED);
-    // Speech a hold released has been through the dictionary already.
     @Nullable SpeechFilter dictionary = dictionaryFilter;
     if (dictionary != null && !released && !TextUtils.isEmpty(text)) {
       @Nullable CharSequence said = dictionary.filter(text);
@@ -1419,6 +1494,12 @@ public class SpeechControllerImpl implements SpeechController {
     text = replaceSpanByContentDescription(text);
     text = replaceBrailleSymbolByDescription(mContext, text);
     text = EmojiSpeech.process(mContext, text);
+    if (!TextUtils.isEmpty(text)) {
+      @Nullable CharSequence visible = InvisibleCharacters.strip(text);
+      if (visible != null) {
+        text = visible;
+      }
+    }
     // Before the text is split into utterances at its line breaks.
     if (lineBreaksAsSpaces && !TextUtils.isEmpty(text)) {
       @Nullable CharSequence spaced = LineBreaks.toSpaces(text);
@@ -1442,6 +1523,7 @@ public class SpeechControllerImpl implements SpeechController {
             speechParams,
             nonSpeechParams,
             eventId);
+    pendingItem.setTextBeforeProcessing(textBeforeProcessing);
     updateInlineFormattingHistory(text, flags);
     makeSpeakablePunctuation(pendingItem);
     speak(pendingItem, queueMode, startAction, rangeStartCallback, completedAction);
@@ -1699,7 +1781,8 @@ public class SpeechControllerImpl implements SpeechController {
         // Always flush if current item interrupted.
         item.setFlushGlobalTtsQueue(true);
         if (currentFeedbackItem.hasFlag(FeedbackItem.FLAG_COMMAND_FEEDBACK)
-            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)) {
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_POPUP_FEEDBACK)
+            || currentFeedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)) {
           stopCommandVoice(/* includingOverSpeech= */ false);
         }
         notifyItemInterrupted(currentFeedbackItem);
@@ -2037,6 +2120,8 @@ public class SpeechControllerImpl implements SpeechController {
       clearCurrentAndQueuedUtterances(notifyObserver);
     }
     LogUtils.v(TAG, "interruptInternal, stopTtsSpeechCompletely=" + stopTtsSpeechCompletely);
+    // Only once speech stops: an interruption that leaves the current speech going isn't one.
+    OutputMirror.speechInterrupted();
 
     clearUtteranceRangeStartCallbacks();
     // The interrupted utterances don't start.
@@ -2131,6 +2216,8 @@ public class SpeechControllerImpl implements SpeechController {
   /** Check the last request status and then stop or resume utterance. */
   public void pauseOrResumeUtterance(boolean doPause) {
     if (doPause) {
+      // Stopped as an interrupt stops it, speech said over SandFly's speech included.
+      stopCommandVoice(/* includingOverSpeech= */ true);
       if (currentFeedbackItem != null) {
         // Save and clear the current speech, as an interrupt at touch start would have.
         clearCurrentAndQueuedUtterances(/* notifyObserver= */ true);
@@ -2264,6 +2351,10 @@ public class SpeechControllerImpl implements SpeechController {
     }
     if (shouldSilenceSpeechWhenSsbActive(item)) {
       LogUtils.v(TAG, "SilenceSpeechWhenSsbActive");
+      return true;
+    }
+    if (mDelegate.isHeldRecordingQuiet()) {
+      LogUtils.v(TAG, "SilenceSpeechWhenRecordingHeld");
       return true;
     }
     if (shouldSilenceSpeechWhenMicrophoneActive(item)) {
@@ -2427,9 +2518,25 @@ public class SpeechControllerImpl implements SpeechController {
     final float volume = speechVolume * parseFloatParam(params, SpeechParam.VOLUME, 1);
 
     // Utterance ID, stream, and volume override item params.
-    final int stream = FailoverTextToSpeech.getSpeechAudioStream(mContext);
+    // The caller of a call can have a volume of its own, in SandFly's voice and in its fallback.
+    final @Nullable String callerStream =
+        feedbackItem.hasFlag(FeedbackItem.FLAG_CALLER_FEEDBACK)
+            ? FailoverTextToSpeech.callerStream(mContext)
+            : null;
+    final int stream =
+        callerStream == null
+            ? FailoverTextToSpeech.getSpeechAudioStream(mContext)
+            : FailoverTextToSpeech.audioStreamOf(callerStream);
+    // The volume of the caller goes with the text to whichever voice says it.
+    final @Nullable Integer callerUsage =
+        callerStream == null ? null : FailoverTextToSpeech.usageForStream(callerStream);
     params.put(Engine.KEY_PARAM_UTTERANCE_ID, feedbackItem.getUtteranceId());
     params.put(Engine.KEY_PARAM_STREAM, String.valueOf(stream));
+    if (callerStream != null) {
+      params.put(
+          FailoverTextToSpeech.SPEECH_PARAM_USAGE,
+          String.valueOf(FailoverTextToSpeech.usageForStream(callerStream)));
+    }
     params.put(Engine.KEY_PARAM_VOLUME, String.valueOf(volume));
     HashMap<String, Integer> customFlags = new HashMap<>();
 
@@ -2537,12 +2644,15 @@ public class SpeechControllerImpl implements SpeechController {
           feedbackItem.getUtteranceId(),
           commandText,
           feedbackItem.shouldFlushGlobalTtsQueue(),
-          // Only popups: pasted and cut text interrupt their own group too, but must not stop a
-          // command's result that the voice says over SandFly's speech.
-          feedbackItem.getUtteranceGroup() == UTTERANCE_GROUP_POPUPS
-              && feedbackItem.hasFlag(
-                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP),
+          // Only the result of a command or a popup, each in its own group: pasted and cut text
+          // interrupt their own group too, but must not stop what the voice says of another.
+          replacesEarlierText(
+              feedbackItem.getUtteranceGroup(),
+              feedbackItem.hasFlag(
+                  FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP)),
+          feedbackItem.getUtteranceGroup(),
           preventDeviceSleep,
+          callerUsage,
           () ->
               failoverTts.speak(
                   commandText,
@@ -2592,17 +2702,37 @@ public class SpeechControllerImpl implements SpeechController {
   }
 
   /**
+   * Whether an item of {@code utteranceGroup} that interrupts its group replaces the texts that a
+   * voice profile is saying of the same group, said over SandFly's speech: the result of a command
+   * and a popup do. Pasted and cut text interrupt their own group too, but must not stop what the
+   * voice says of another group.
+   */
+  @VisibleForTesting
+  static boolean replacesEarlierText(int utteranceGroup, boolean interruptsItsGroup) {
+    return interruptsItsGroup
+        && (utteranceGroup == UTTERANCE_GROUP_POPUPS
+            || utteranceGroup == UTTERANCE_GROUP_COMMAND_FEEDBACK);
+  }
+
+  /**
    * Says a fragment in the command voice, if there is one, and tells the controller when it ends,
    * as the speech engine would. Speech that is said over SandFly's speech ends at once, so that it
    * doesn't hold back the speech after it.
    *
    * @param flush whether the item interrupts what SandFly is saying, as it does when the speech
    *     engine says it
-   * @param replacesEarlier whether the item is a popup that replaces the popup before it
+   * @param replacesEarlier whether the item replaces the one before it of its utterance group (a
+   *     popup or the result of a command). Said over SandFly's speech, the one before it has
+   *     ended in the speech queue already, so the voice stops what it says of that group
+   * @param group the utterance group of the item, so that the voice stops only the texts of that
+   *     group
    * @param holdScreen whether the screen is kept on while the voice says it, as SandFly's voice
    *     would; not for speech said over SandFly's speech, which ends at once in the queue
+   * @param usage the audio usage the voice plays the fragment with, such as the volume of the
+   *     caller of a call, or null for the one of SandFly's speech
    * @param fallback says the fragment in SandFly's voice, when the command voice can't
-   * @return false if there is no command voice, so the speech engine says the fragment
+   * @return false if there is no command voice or it isn't active, so the speech engine says the
+   *     fragment
    */
   private boolean speakInCommandVoice(
       @Nullable CommandVoice voice,
@@ -2610,17 +2740,25 @@ public class SpeechControllerImpl implements SpeechController {
       CharSequence text,
       boolean flush,
       boolean replacesEarlier,
+      int group,
       boolean holdScreen,
+      @Nullable Integer usage,
       Runnable fallback) {
-    if (voice == null || !voice.isActive()) {
+    if (voice == null) {
       return false;
     }
     final boolean over = voice.isOverSpeech();
     final boolean holds = holdScreen && !over;
-    if (over && replacesEarlier) {
+    if (over && replacesEarlier && !utteranceId.equals(replacedEarlierUtteranceId)) {
       // Said over SandFly's speech, the item before it has ended in the speech queue already, so
       // there is nothing there for the group to interrupt: the voice stops what it says of it.
-      voice.stop(/* includingOverSpeech= */ true);
+      // Once per item: its later fragments must not stop its earlier ones. Also when SandFly's
+      // voice says this item, as while the voice profile reads a notification.
+      replacedEarlierUtteranceId = utteranceId;
+      voice.stopGroup(group, /* includingOverSpeech= */ true);
+    }
+    if (!voice.isActive()) {
+      return false;
     }
     if (flush) {
       // The speech engine would have stopped what SandFly is saying, and its emoji and language
@@ -2632,6 +2770,8 @@ public class SpeechControllerImpl implements SpeechController {
     }
     voice.say(
         text,
+        group,
+        usage,
         new CommandVoice.Callback() {
           @Override
           public void onStart() {
@@ -2682,6 +2822,9 @@ public class SpeechControllerImpl implements SpeechController {
     return true;
   }
 
+  /** The utterance ID of the last popup or command result that stopped the ones before it. */
+  private @Nullable String replacedEarlierUtteranceId;
+
   /** Stops the command voice, if it is saying something. */
   private void stopCommandVoice(boolean includingOverSpeech) {
     final CommandVoice command = commandVoice;
@@ -2691,6 +2834,10 @@ public class SpeechControllerImpl implements SpeechController {
     final CommandVoice popup = popupVoice;
     if (popup != null) {
       popup.stop(includingOverSpeech);
+    }
+    final CommandVoice caller = callerVoice;
+    if (caller != null) {
+      caller.stop(includingOverSpeech);
     }
   }
 
@@ -2813,6 +2960,9 @@ public class SpeechControllerImpl implements SpeechController {
                 AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
       }
       audioFocusHeld = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+      if (audioFocusHeld) {
+        audioFocusRequested = true;
+      }
     }
 
     if (mIsSpeaking) {
@@ -2861,7 +3011,7 @@ public class SpeechControllerImpl implements SpeechController {
       }
     }
 
-    if (audioFocusHeld) {
+    if (audioFocusRequested) {
       // Kept for speech that starts again shortly.
       mHandler.removeCallbacks(abandonAudioFocus);
       mHandler.postDelayed(abandonAudioFocus, AUDIO_FOCUS_KEEP_MS);
@@ -3186,6 +3336,7 @@ public class SpeechControllerImpl implements SpeechController {
     // The previous engine may not have shut down correctly, so make sure to
     // clear the "current" speech item.
     mHandler.removeCallbacks(speakAfterVoiceProfileEngineWait);
+    boolean itemEnded = false;
     if (currentFeedbackItem != null) {
       onFragmentCompleted(
           currentFeedbackItem.getUtteranceId(),
@@ -3193,6 +3344,7 @@ public class SpeechControllerImpl implements SpeechController {
           false /* advance */,
           true /* notifyObserver */);
       currentFeedbackItem = null;
+      itemEnded = true;
     }
 
     // A change of voice profile speaks the profile's name, which the engine's would cover. A
@@ -3201,10 +3353,16 @@ public class SpeechControllerImpl implements SpeechController {
         && ttsChangeAnnouncementEnabled
         && !mSkipNextTTSChangeAnnouncement
         && !failoverTts.isEngineForVoiceProfile()
-        && !failoverTts.isEngineForSettingsProfile()) {
+        && !failoverTts.isEngineForSettingsProfile()
+        && !failoverTts.isEngineRestarted()) {
       speakCurrentEngine();
     } else if (!feedbackQueue.isEmpty()) {
       speakNextItem();
+    }
+    if (itemEnded && currentFeedbackItem == null && feedbackQueue.isEmpty()) {
+      // The item ended without advancing and nothing follows it: speech has ended, so speaking
+      // state and audio focus are released.
+      handleSpeechCompleted(STATUS_INTERRUPTED);
     }
     mSkipNextTTSChangeAnnouncement = false;
   }
@@ -3332,11 +3490,18 @@ public class SpeechControllerImpl implements SpeechController {
         @Override
         public void onAudioFocusChange(int focusChange) {
           LogUtils.d(TAG, "Saw audio focus change: %d", focusChange);
-          if (focusChange == AudioManager.AUDIOFOCUS_LOSS
-              || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
-              || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
-            // Requested again when speech next starts. Called on the main thread.
+          // Called on the main thread.
+          if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
+            // Requested again when speech next starts.
             audioFocusHeld = false;
+            audioFocusRequested = false;
+          } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+              || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
+            // Requested again when speech next starts. The request stays in the focus stack, so
+            // it is still abandoned when speech ends.
+            audioFocusHeld = false;
+          } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN && audioFocusRequested) {
+            audioFocusHeld = true;
           }
         }
       };

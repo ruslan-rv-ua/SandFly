@@ -30,9 +30,11 @@ import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.gesture.NavigationGestureActions
 import com.google.android.accessibility.talkback.gesture.OpenAppActions
+import com.google.android.accessibility.talkback.gesture.Zoom
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
 import com.google.android.accessibility.talkback.macros.Macros
+import com.google.android.accessibility.talkback.placemarkers.PlaceMarkerCommands
 import com.google.android.accessibility.talkback.quicksettings.TileCommands
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import com.google.android.accessibility.talkback.recognition.RecognitionMode
@@ -335,6 +337,7 @@ object Commands {
       textNavigation()
       elementNavigation()
       tables()
+      placeMarkers()
       web()
       reading()
       screenReview()
@@ -611,6 +614,16 @@ object Commands {
           Key.REFRESH,
           available = FeatureSupport.supportPassthrough(),
         )
+        gesture(
+          R.string.shortcut_value_zoom_in,
+          R.string.shortcut_zoom_in,
+          available = Zoom.isSupported(),
+        )
+        gesture(
+          R.string.shortcut_value_zoom_out,
+          R.string.shortcut_zoom_out,
+          available = Zoom.isSupported(),
+        )
       }
 
     private fun textNavigation() =
@@ -798,6 +811,10 @@ object Commands {
           R.string.title_pref_identify_languages_from_words,
         )
         gesture(
+          R.string.shortcut_value_toggle_speech_dictionary,
+          R.string.shortcut_toggle_speech_dictionary,
+        )
+        gesture(
           R.string.shortcut_value_voice_profiles,
           R.string.shortcut_voice_profiles,
           Key.SHOW_VOICE_PROFILES,
@@ -983,6 +1000,11 @@ object Commands {
         gesture(
           R.string.shortcut_value_spell_password_field,
           R.string.shortcut_spell_password_field,
+          available = !FormFactorUtils.isAndroidWear(),
+        )
+        gesture(
+          R.string.shortcut_value_toggle_braille_input,
+          R.string.shortcut_toggle_braille_input,
           available = !FormFactorUtils.isAndroidWear(),
         )
         gesture(
@@ -1186,6 +1208,13 @@ object Commands {
         }
       }
 
+    private fun placeMarkers() =
+      category(R.string.title_place_markers) {
+        // Watches have no Place markers reading control, and don't know which activity is shown.
+        if (wear) return@category
+        commands.addAll(PlaceMarkerCommands.commands(context))
+      }
+
     private fun liveRecognition() =
       category(R.string.live_recognition_title) {
         if (!LiveRecognition.isSupported(context)) return@category
@@ -1273,6 +1302,10 @@ object Commands {
           Key.HIDE_OR_SHOW_SCREEN,
         )
         gesture(
+          R.string.shortcut_value_toggle_keep_screen_on,
+          R.string.shortcut_toggle_keep_screen_on,
+        )
+        gesture(
           R.string.shortcut_value_toggle_focus_indicator,
           R.string.title_pref_show_focus_indicator,
           available = FeatureSupport.supportCustomizingFocusIndicator(),
@@ -1298,6 +1331,8 @@ object Commands {
           R.string.shortcut_previous_gesture_profile,
         )
         gesture(R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app)
+        gesture(R.string.shortcut_value_list_gestures, R.string.shortcut_list_gestures)
+        gesture(R.string.shortcut_value_list_app_gestures, R.string.shortcut_list_app_gestures)
         gesture(R.string.shortcut_value_settings_profiles, R.string.shortcut_settings_profiles)
         gesture(
           R.string.shortcut_value_next_settings_profile,
@@ -1317,6 +1352,11 @@ object Commands {
           R.string.shortcut_value_toggle_touch_lock,
           R.string.shortcut_toggle_touch_lock,
           available = FeatureSupport.supportGestureDetection(),
+        )
+        gesture(
+          R.string.shortcut_value_toggle_explore_by_touch,
+          R.string.shortcut_toggle_explore_by_touch,
+          available = !wear && !FormFactorUtils.isAndroidTv(),
         )
         gesture(R.string.shortcut_value_toggle_scripts, R.string.shortcut_toggle_scripts)
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)

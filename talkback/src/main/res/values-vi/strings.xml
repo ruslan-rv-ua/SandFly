@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Đặt lại mọi chế độ cài đặt độ trễ</string>
   <string name="title_pref_single_tap">Nhấn một lần để kích hoạt</string>
   <string name="summary_pref_single_tap">Nhấn một lần vào mục được lấy tiêu điểm để kích hoạt. Thao tác nhanh hơn so với thao tác nhấn đúp.</string>
+  <string name="summary_pref_single_tap_command">Một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp</string>
+  <string name="title_pref_single_tap_distance">Khoảng cách nhấn một lần</string>
+  <string name="value_single_tap_distance_on_item">Trên mục</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Nhấn một lần chỉ trong thời gian giữa các lần nhấn</string>
+  <string name="message_focus_delay_single_tap">Với %1$s, “Nhấn một lần để kích hoạt” sẽ bật: một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp, còn nhấn đúp không có tác dụng.</string>
   <string name="pref_verbosity_title">Độ chi tiết</string>
   <string name="pref_punctuation_title">Đọc dấu câu và ký hiệu</string>
   <string name="title_pref_category_manage_focus_indicator">Chỉ báo lấy tiêu điểm</string>
@@ -1587,6 +1596,10 @@
     <string name="title_pref_low_latency_audio">Âm thanh có độ trễ thấp</string>
     <string name="summary_pref_low_latency_audio">Phát âm thanh và lời nói của SandFly qua đường âm thanh nhanh nhất của điện thoại để bạn nghe thấy sớm hơn. Hãy tắt tuỳ chọn này nếu lời nói hoặc âm thanh bị ngắt quãng hoặc nghe không đúng.</string>
     <string name="value_focus_delay_150ms_default">0,15 giây (mặc định)</string>
+    <string name="value_focus_delay_10ms_no_delay">Không trễ (0,01 giây)</string>
+    <string name="value_focus_delay_25ms">0,025 giây</string>
+    <string name="value_focus_delay_50ms">0,05 giây</string>
+    <string name="value_focus_delay_100ms_default">0,1 giây (mặc định)</string>
     <string name="value_focus_delay_300ms">0,3 giây</string>
     <string name="title_pref_lift_to_activate">Nhấc ngón tay để kích hoạt</string>
     <string name="summary_support_change_lift_to_activate">Thay đổi nơi nhấc ngón tay sẽ kích hoạt một mục</string>
@@ -2253,6 +2266,7 @@
     <string name="two_finger_angle_gestures_title">Cử chỉ tạo góc bằng 2 ngón tay</string>
     <string name="value_keyboard_phone_keymap">Sơ đồ điện thoại có bàn phím</string>
     <string name="value_keyboard_phone_single_key_keymap">Sơ đồ phím đơn cho điện thoại bàn phím</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Sơ đồ phím một tay cho điện thoại bàn phím</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Mở cài đặt phím tắt</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt phải</string>
@@ -2341,6 +2355,7 @@
     </plurals>
     <string name="title_continuous_copy">Sao chép liên tục</string>
     <string name="continuous_copy_save">Lưu</string>
+    <string name="continuous_copy_select_more">Chọn thêm</string>
     <string name="continuous_copy_no_focus">Không có mục nào có tiêu điểm</string>
     <string name="clipboard_history_select">Chọn</string>
     <string name="title_repeat_last_spoken_phrase_slower">Nhắc lại chậm hơn cụm từ được nói gần đây nhất</string>
@@ -3003,4 +3018,29 @@
     <string name="title_pref_speech_equalizer_output_separate">Hiệu ứng riêng cho đầu ra này</string>
     <string name="document_edge_edit_no_cursor">Không có con trỏ trong trường này</string>
     <string name="keycombo_record_dialog_keys">Ghi phím Enter, Backspace và Esc</string>
+  <string name="confirm_delete">Xoá</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">Xoá tất cả <xliff:g id="count" example="12">%d</xliff:g> mục?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">Xoá <xliff:g id="count" example="3">%d</xliff:g> mục?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Mục này</string>
+  <string name="continuous_copy_check_item_and_below">Mục này và tất cả các mục bên dưới</string>
+  <string name="continuous_copy_check_same_type">Tất cả các mục thuộc loại này</string>
+  <string name="continuous_copy_check_scope">Hộp đánh dấu thay đổi</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">Lưu, <xliff:g id="count" example="1,234">%1$s</xliff:g> ký tự</item>
+    </plurals>
+  <string name="continuous_copy_selected">Đã chọn <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="continuous_copy_started">Đang sao chép. Chạm vào màn hình để dừng.</string>
+  <string name="continuous_copy_stopped_selected">Đã dừng sao chép, đã chọn <xliff:g id="selected" example="15">%1$d</xliff:g>/<xliff:g id="total" example="17">%2$d</xliff:g></string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Xoá tất cả các từ đã học?</string>
+  <string name="shortcut_toggle_speech_dictionary">Bật hoặc tắt từ điển giọng nói</string>
+  <string name="speech_dictionary_now_off">Đã tắt từ điển giọng nói</string>
+  <string name="speech_dictionary_now_on">Đã bật từ điển giọng nói</string>
+  <string name="title_pref_selector_per_app">Ghi nhớ chế độ điều khiển chức năng đọc trong từng ứng dụng</string>
+  <string name="title_pref_speech_dictionary_on">Dùng từ điển giọng nói</string>
+  <string name="shortcut_zoom_in">Phóng to</string>
+  <string name="shortcut_zoom_out">Thu nhỏ</string>
 </resources>

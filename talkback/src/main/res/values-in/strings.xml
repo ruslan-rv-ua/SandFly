@@ -73,6 +73,15 @@
   <string name="reset_latency_settings_title">Reset semua setelan penundaan</string>
   <string name="title_pref_single_tap">Satu ketukan untuk mengaktifkan</string>
   <string name="summary_pref_single_tap">Ketuk sekali pada item yang difokuskan untuk mengaktifkan. Navigasi lebih cepat daripada mengetuk dua kali.</string>
+  <string name="summary_pref_single_tap_command">Ketukan pada atau di dekat item yang difokuskan menjalankan perintah ketuk dua kali</string>
+  <string name="title_pref_single_tap_distance">Jarak satu ketukan</string>
+  <string name="value_single_tap_distance_on_item">Di item</string>
+  <string name="value_single_tap_distance_5mm">0,5 cm</string>
+  <string name="value_single_tap_distance_10mm">1 cm</string>
+  <string name="value_single_tap_distance_15mm">1,5 cm</string>
+  <string name="value_single_tap_distance_20mm">2 cm</string>
+  <string name="title_pref_single_tap_within_tap_time">Satu ketukan hanya dalam waktu antara ketukan</string>
+  <string name="message_focus_delay_single_tap">Dengan setelan %1$s, “Satu ketukan untuk mengaktifkan” diaktifkan: ketukan pada atau di dekat item yang difokuskan menjalankan perintah ketuk dua kali, dan ketuk dua kali tidak melakukan apa pun.</string>
   <string name="pref_verbosity_title">Panjang respons</string>
   <string name="pref_punctuation_title">Ucapkan tanda baca dan simbol</string>
   <string name="title_pref_category_manage_focus_indicator">Indikator fokus</string>
@@ -1648,7 +1657,7 @@
     <string name="title_pref_shortcut_edge_right_bottom_long_left">Geser panjang ke kiri dari tepi kanan, separuh bawah</string>
     <string name="value_type_confirmation_lift_to_type_except_action_key">Tahan jari untuk memilih tombol mana saja, lalu angkat. Ketuk dua kali untuk Enter, Selesai, atau Kirim.</string>
     <string name="value_type_confirmation_tap_to_type">Ketuk tombol apa saja untuk mengetiknya, atau tahan jari untuk memilih tombol apa saja, lalu angkat</string>
-    <string name="value_type_confirmation_keyboard_without_gestures">Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa gestur di keyboard</string>
+    <string name="value_type_confirmation_keyboard_without_gestures">Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa gerakan di keyboard</string>
     <string name="value_type_confirmation_keyboard_direct_touch">Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa eksplorasi sentuhan di keyboard</string>
     <string name="title_pref_multi_tap_timeout">Waktu antara ketukan satu jari</string>
     <string name="value_multi_tap_timeout_100ms">0,1 detik</string>
@@ -1673,6 +1682,10 @@
     <string name="title_pref_low_latency_audio">Audio latensi rendah</string>
     <string name="summary_pref_low_latency_audio">Putar suara dan ucapan SandFly melalui jalur audio tercepat di ponsel, sehingga Anda dapat mendengarnya lebih cepat. Matikan jika ucapan atau suara terputus-putus atau terdengar salah.</string>
     <string name="value_focus_delay_150ms_default">0,15 detik (default)</string>
+    <string name="value_focus_delay_10ms_no_delay">Tanpa penundaan (0,01 detik)</string>
+    <string name="value_focus_delay_25ms">0,025 detik</string>
+    <string name="value_focus_delay_50ms">0,05 detik</string>
+    <string name="value_focus_delay_100ms_default">0,1 detik (default)</string>
     <string name="value_focus_delay_300ms">0,3 detik</string>
     <string name="title_pref_lift_to_activate">Angkat untuk mengaktifkan</string>
     <string name="summary_support_change_lift_to_activate">Ubah area tempat item diaktifkan saat Anda mengangkat jari</string>
@@ -2238,6 +2251,7 @@
     <string name="two_finger_angle_gestures_title">Gerakan berbentuk sudut dengan 2 jari</string>
     <string name="value_keyboard_phone_keymap">Peta tombol ponsel berkeyboard</string>
     <string name="value_keyboard_phone_single_key_keymap">Peta tombol tunggal ponsel berkeyboard</string>
+    <string name="value_keyboard_phone_one_handed_keymap">Peta tombol satu tangan ponsel berkeyboard</string>
     <string name="keycombo_menu_other_open_keyboard_shortcuts">Buka setelan pintasan keyboard</string>
     <string name="keycombo_key_modifier_sym">Sym</string>
     <string name="keycombo_key_modifier_right_alt">Alt Kanan</string>
@@ -2325,6 +2339,7 @@
     </plurals>
     <string name="title_continuous_copy">Salin berkelanjutan</string>
     <string name="continuous_copy_save">Simpan</string>
+    <string name="continuous_copy_select_more">Pilih lagi</string>
     <string name="continuous_copy_no_focus">Tidak ada item yang difokuskan</string>
     <string name="title_repeat_last_spoken_phrase_slower">Ulangi frasa yang terakhir diucapkan lebih lambat</string>
     <string name="title_sheets_edit_cell">Edit sel</string>
@@ -2858,8 +2873,8 @@
     <string name="title_pref_announce_caller">Umumkan penelepon</string>
     <string name="announce_caller_once">Sekali</string>
     <string name="announce_caller_repeat">Ulangi selama berdering</string>
-    <string name="title_pref_command_feedback_voice">Suara untuk masukan perintah dan pengeditan teks</string>
-    <string name="title_pref_command_feedback_over_speech">Bacakan masukan perintah bersamaan dengan ucapan SandFly</string>
+    <string name="title_pref_command_feedback_voice">Suara untuk respons perintah dan pengeditan teks</string>
+    <string name="title_pref_command_feedback_over_speech">Bacakan respons perintah bersamaan dengan ucapan SandFly</string>
     <string name="title_pref_item_types_spoken">Jenis elemen yang diucapkan</string>
     <string name="item_type_link">Tautan</string>
     <string name="item_type_tab">Tab</string>
@@ -2952,7 +2967,7 @@
     <string name="title_pref_slider_step">Langkah penggeser</string>
     <string name="value_slider_step_app">Sesuai setelan aplikasi</string>
     <string name="value_slider_step_percent">1%</string>
-    <string name="value_slider_step_smallest">Langkah terkecil rentang</string>
+    <string name="value_slider_step_smallest">Langkah terkecil dari rentang</string>
     <string name="title_pref_slider_skip_unchanged">Lewati langkah yang tidak mengubah nilai</string>
     <string name="title_slider_enter_value">Masukkan nilai</string>
     <string name="slider_value_range">Dari <xliff:g id="min" example="0">%1$s</xliff:g> sampai <xliff:g id="max" example="100">%2$s</xliff:g></string>
@@ -2994,9 +3009,9 @@
     <string name="clipboard_history_max_entries">Jumlah teks maksimum, 1 sampai <xliff:g id="max" example="5000">%1$d</xliff:g></string>
     <string name="clipboard_history_days">Lama disimpan (hari)</string>
     <string name="clipboard_history_days_unlimited">Tanpa batas</string>
-    <string name="title_pref_tap_hold_time">Waktu ketuk lalu tahan</string>
+    <string name="title_pref_tap_hold_time">Waktu sentuh lama</string>
     <string name="title_pref_android_gesture_navigation">Gunakan gerakan navigasi Android</string>
-    <string name="summary_pref_android_gesture_navigation">Meneruskan geser dari tepi bawah, kiri, dan kanan ke Android. Menonaktifkan gerakan tepi dan sudut.</string>
+    <string name="summary_pref_android_gesture_navigation">Meneruskan geseran dari tepi bawah, kiri, dan kanan ke Android. Menonaktifkan gerakan tepi dan sudut.</string>
     <string name="title_pref_speech_equalizer_output">Output</string>
     <string name="speech_equalizer_output_all">Semua output</string>
     <string name="speech_equalizer_output_speaker">Speaker ponsel</string>
@@ -3007,4 +3022,29 @@
     <string name="title_pref_speech_equalizer_output_separate">Efek terpisah untuk output ini</string>
     <string name="document_edge_edit_no_cursor">Tidak ada kursor di kolom ini</string>
     <string name="keycombo_record_dialog_keys">Rekam Enter, Backspace, dan Esc</string>
+  <string name="confirm_delete">Hapus</string>
+  <plurals name="confirm_delete_all">
+        <item quantity="other">Hapus semua <xliff:g id="count" example="12">%d</xliff:g> item?</item>
+    </plurals>
+  <plurals name="confirm_delete_checked">
+        <item quantity="other">Hapus <xliff:g id="count" example="3">%d</xliff:g> item?</item>
+    </plurals>
+  <string name="continuous_copy_check_item">Item ini</string>
+  <string name="continuous_copy_check_item_and_below">Item ini dan semua di bawahnya</string>
+  <string name="continuous_copy_check_same_type">Semua item jenis ini</string>
+  <string name="continuous_copy_check_scope">Perubahan kotak centang</string>
+  <plurals name="continuous_copy_save_characters">
+        <item quantity="other">Simpan, <xliff:g id="count" example="1,234">%1$s</xliff:g> karakter</item>
+    </plurals>
+  <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> dari <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+  <string name="continuous_copy_started">Menyalin. Sentuh layar untuk berhenti.</string>
+  <string name="continuous_copy_stopped_selected">Penyalinan dihentikan, <xliff:g id="selected" example="15">%1$d</xliff:g> dari <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+  <string name="sandfly_keyboard_delete_learned_words_confirm">Hapus semua kata yang dipelajari?</string>
+  <string name="shortcut_toggle_speech_dictionary">Aktifkan atau nonaktifkan kamus ucapan</string>
+  <string name="speech_dictionary_now_off">Kamus ucapan nonaktif</string>
+  <string name="speech_dictionary_now_on">Kamus ucapan aktif</string>
+  <string name="title_pref_selector_per_app">Ingat kontrol pembacaan di setiap aplikasi</string>
+  <string name="title_pref_speech_dictionary_on">Gunakan kamus ucapan</string>
+  <string name="shortcut_zoom_in">Perbesar</string>
+  <string name="shortcut_zoom_out">Perkecil</string>
 </resources>

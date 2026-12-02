@@ -67,6 +67,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.IntDef;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
@@ -88,6 +89,7 @@ import com.google.android.accessibility.talkback.eventprocessor.ProcessorAccessi
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget.TargetType;
 import com.google.android.accessibility.talkback.focusmanagement.action.NavigationAction;
+import com.google.android.accessibility.talkback.gesture.PdfViewSwipe;
 import com.google.android.accessibility.talkback.gesture.SidewaysSwipe;
 import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.selector.VerticalNavigation;
@@ -186,6 +188,14 @@ public class FocusProcessorForLogicalNavigation {
                       && (role != Role.ROLE_TIME_PICKER);
                 }
               });
+
+  /**
+   * Scrollable items that Scroll up, down, left and right may find on the screen when the focused
+   * item doesn't scroll: no sliders, number pickers, date pickers or time pickers, where a scroll
+   * action changes a value. The focused item itself still takes the action.
+   */
+  private static final Filter<AccessibilityNodeInfoCompat> FILTER_NOT_VALUE_CONTROL =
+      Filter.node(node -> !changesValueWhenScrolled(node));
 
   ///////////////////////////////////////////////////////////////////////////////////////////////
   // Member variables
@@ -292,6 +302,12 @@ public class FocusProcessorForLogicalNavigation {
 
   /** Whether following a node has shown that the list of the last auto scroll has slowed down. */
   private boolean listSettled;
+
+  /**
+   * Whether the list of the last auto scroll jumped a page at once, so that the item now first in
+   * it stays where it is.
+   */
+  private boolean listJumped;
 
   /** {@link #scrollEventCount} and {@link #scrollDeltaSumY} when that scroll started. */
   private int scrollStartEventCount;
@@ -1787,14 +1803,16 @@ public class FocusProcessorForLogicalNavigation {
         scrollableNode = AccessibilityNodeInfoUtils.searchFromBfs(rootNode, nodeFilter);
       }
     }
-    return (scrollableNode != null)
-        && performScrollActionInternal(
-            ScrollActionRecord.ACTION_SCROLL_COMMAND,
-            scrollableNode,
-            pivot,
-            scrollAction,
-            navigationAction,
-            eventId);
+    if (scrollableNode == null) {
+      return swipePdfView(pivot, navigationAction);
+    }
+    return performScrollActionInternal(
+        ScrollActionRecord.ACTION_SCROLL_COMMAND,
+        scrollableNode,
+        pivot,
+        scrollAction,
+        navigationAction,
+        eventId);
   }
 
   /**
@@ -1840,7 +1858,51 @@ public class FocusProcessorForLogicalNavigation {
       return performPageOrScrollAction(navigationAction, nodeFromBfs, eventId);
     }
 
-    return swipeSideways(pivot, navigationAction);
+    return swipePdfView(pivot, navigationAction) || swipeSideways(pivot, navigationAction);
+  }
+
+  /**
+   * Swipes over the PDF view around {@code pivot} or in its window, for a scroll command that no
+   * node takes, as PDF views that move only for touches need. Returns whether it did.
+   */
+  private boolean swipePdfView(
+      AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction) {
+    int direction = pdfSwipeDirection(navigationAction.actionType);
+    if (direction < 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat pdfView = PdfViewSwipe.pdfViewAround(pivot);
+    if (pdfView == null) {
+      return false;
+    }
+    Rect bounds = new Rect();
+    pdfView.getBoundsInScreen(bounds);
+    DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+    float[] line =
+        PdfViewSwipe.swipeLine(
+            bounds, new Rect(0, 0, metrics.widthPixels, metrics.heightPixels), direction);
+    if (line == null || !PdfViewSwipe.send(service, line)) {
+      LogUtils.d(TAG, "No swipe over the PDF view %s for %s", bounds, navigationAction);
+      return false;
+    }
+    LogUtils.d(TAG, "Nothing to scroll for %s, swiping the PDF view %s.", navigationAction, bounds);
+    return true;
+  }
+
+  /**
+   * The way the finger moves over a PDF view for the scroll command {@code actionType}, as a
+   * {@link PdfViewSwipe} direction: Scroll forward and Scroll up move the document up, toward its
+   * end. -1 for other actions.
+   */
+  @VisibleForTesting
+  static int pdfSwipeDirection(int actionType) {
+    return switch (actionType) {
+      case NavigationAction.SCROLL_FORWARD, NavigationAction.SCROLL_UP -> PdfViewSwipe.UP;
+      case NavigationAction.SCROLL_BACKWARD, NavigationAction.SCROLL_DOWN -> PdfViewSwipe.DOWN;
+      case NavigationAction.SCROLL_LEFT -> PdfViewSwipe.LEFT;
+      case NavigationAction.SCROLL_RIGHT -> PdfViewSwipe.RIGHT;
+      default -> -1;
+    };
   }
 
   /**
@@ -1883,7 +1945,9 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.getRoot(pivot);
-    if (root != null && AccessibilityNodeInfoUtils.searchFromBfs(root, filter) != null) {
+    if (root != null
+        && AccessibilityNodeInfoUtils.searchFromBfs(root, filter.and(FILTER_NOT_VALUE_CONTROL))
+            != null) {
       return null;
     }
     AccessibilityNodeInfoCompat pager = SidewaysSwipe.pagerHolding(pivot);
@@ -2688,14 +2752,102 @@ public class FocusProcessorForLogicalNavigation {
       try {
         return navigateToDefaultOrMacroGranularityTargetInternal(
             pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
+      } catch (NothingFoundUnread again) {
+        return navigateAfterReadingWindowAgain(
+            pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
       } finally {
         localOrderOff = outerOff;
       }
+    } catch (NothingFoundUnread e) {
+      if (localOrder != null) {
+        localOrder.finish();
+        localOrder = null;
+      }
+      return navigateAfterReadingWindowAgain(
+          pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
     } finally {
       if (localOrder != null) {
         localOrder.finish();
       }
       localOrder = outerLocalOrder;
+    }
+  }
+
+  /**
+   * Thrown when a move to the next or previous item found nothing after the pivot in its window,
+   * in an order worked out around the pivot or built from a root kept from an earlier navigation,
+   * before anything was done for the edge. The move is then made again after the window is read
+   * again; see {@link #navigateAfterReadingWindowAgain}.
+   */
+  private static final class NothingFoundUnread extends RuntimeException {
+    NothingFoundUnread() {
+      super("nothing found in an order not read for this move", null, false, false);
+    }
+  }
+
+  /** Whether a move is being made again after its window was read again. */
+  private boolean readingWindowAgain;
+
+  /**
+   * Whether a move that found nothing after the pivot in its window, searching {@code strategy}, is
+   * to be made again after reading the window again, before it stops at the edge: a move to the
+   * next or previous item from a native item, not already made again, whose order was worked out
+   * around the pivot or built from a root kept from an earlier navigation.
+   *
+   * <p>Such an order reads nodes from Android's node cache, which keeps an app's nodes until the
+   * app reports a change, and a launcher shows its apps screen in the window of its home screen
+   * without a window change. In One UI Home's apps screen, swipes stopped at an edge after one or
+   * two apps (report 802). Before roots were kept, each move read the root from the window, which
+   * also reads nodes below it again, and an order built from it decided the edge.
+   */
+  @VisibleForTesting
+  static boolean readsWindowAgainAtEdge(
+      boolean alreadyReadingAgain,
+      NavigationAction navigationAction,
+      boolean ignoreDescendantsOfPivot,
+      boolean webPivot,
+      @Nullable TraversalStrategy strategy) {
+    return !alreadyReadingAgain
+        && strategy != null
+        && !ignoreDescendantsOfPivot
+        && !webPivot
+        && isMoveToNextOrPreviousItem(navigationAction)
+        && !TraversalTreeCache.isReadForOrder(strategy);
+  }
+
+  /**
+   * Makes the move again after clearing the window of {@code pivot} from Android's node cache, on
+   * Android 14 and later, and from what {@link TraversalTreeCache} keeps, so that the order is built
+   * from the window as the app has it now. Its edge is then the move's.
+   */
+  private boolean navigateAfterReadingWindowAgain(
+      @NonNull AccessibilityNodeInfoCompat pivot,
+      boolean ignoreDescendantsOfPivot,
+      NavigationAction navigationAction,
+      boolean htmlActionFailed,
+      EventId eventId) {
+    int windowId = pivot.getWindowId();
+    LogUtils.d(
+        TAG, "Nothing found after the focus in window %d; reading the window again.", windowId);
+    TraversalTreeCache.forgetWindow(windowId);
+    WindowNodePrefetcher.forgetWindow(windowId);
+    if (BuildVersionUtils.isAtLeastU()) {
+      @Nullable AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.getRoot(pivot);
+      if (root != null && root.getWindowId() == windowId) {
+        service.clearCachedSubtree(root.unwrap());
+      }
+    }
+    pivot.refresh();
+    boolean outerOff = localOrderOff;
+    boolean outerAgain = readingWindowAgain;
+    localOrderOff = true;
+    readingWindowAgain = true;
+    try {
+      return navigateToDefaultOrMacroGranularityTargetInternal(
+          pivot, ignoreDescendantsOfPivot, navigationAction, htmlActionFailed, eventId);
+    } finally {
+      localOrderOff = outerOff;
+      readingWindowAgain = outerAgain;
     }
   }
 
@@ -2713,10 +2865,14 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Builds the reading order of the window of {@code rootNode}, reading its nodes from the app
-   * first, and saves it for later swipes.
+   * first, and saves it for later swipes. {@code rootRead} says whether {@code rootNode} was read
+   * from the window for this order, rather than kept from an earlier navigation; see {@link
+   * TraversalTreeCache#isReadForOrder}.
    */
   private TraversalStrategy buildWindowOrder(
-      AccessibilityNodeInfoCompat rootNode, @SearchDirection int searchDirection) {
+      AccessibilityNodeInfoCompat rootNode,
+      @SearchDirection int searchDirection,
+      boolean rootRead) {
     boolean trace = LogUtils.shouldLog(Log.DEBUG);
     long buildStart = trace ? SystemClock.uptimeMillis() : 0;
     if (trace) {
@@ -2739,7 +2895,7 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (traversalStrategy instanceof OrderedTraversalStrategy orderedStrategy) {
-      TraversalTreeCache.put(rootNode, orderedStrategy);
+      TraversalTreeCache.put(rootNode, orderedStrategy, rootRead);
     }
     return traversalStrategy;
   }
@@ -2763,10 +2919,19 @@ public class FocusProcessorForLogicalNavigation {
     // Asking the window for its root waits for the app on every swipe, so take the root of the
     // saved reading order when that holds the pivot.
     AccessibilityNodeInfoCompat rootNode = TraversalTreeCache.rootFor(pivot);
+    // Whether the root was read from the window for the order built from it, if one is built.
+    boolean rootRead = rootNode != null && TraversalTreeCache.savedRootRead();
+    // The window's root read for an order worked out around the pivot, if any.
+    @Nullable AccessibilityNodeInfoCompat windowRoot = null;
     // Without a saved order, work out the next item around the pivot, as long as the answer is the
-    // same as the whole order's. The root kept for that is checked to be the pivot's.
+    // same as the whole order's, as CSR does. The root kept for that is checked to be the pivot's;
+    // in a window without an order yet, it is read once and kept until the window shows another
+    // screen. Windows with Jetpack Compose content, or whose nodes set their place in the order
+    // across the window, use the whole order.
     if (rootNode == null && !localOrderOff && mayUseLocalOrder(pivot, navigationAction)) {
-      @Nullable AccessibilityNodeInfoCompat localRoot = TraversalTreeCache.localRootFor(pivot);
+      @Nullable AccessibilityNodeInfoCompat localRoot =
+          TraversalTreeCache.localRootFor(pivot, /* readRoot= */ true);
+      windowRoot = localRoot;
       if (localRoot != null) {
         TraversalTreeCache.rememberPivot(pivot);
         boolean rtl = WindowUtils.isScreenLayoutRTL(service);
@@ -2783,8 +2948,14 @@ public class FocusProcessorForLogicalNavigation {
               LocalTraversalOrder.start(
                   pivot,
                   localRoot,
-                  // A logical direction, which always gives an ordered strategy.
-                  () -> (OrderedTraversalStrategy) buildWindowOrder(localRoot, searchDirection));
+                  // A logical direction, which always gives an ordered strategy. The root is
+                  // read again if it was kept from before a change in the window.
+                  () ->
+                      (OrderedTraversalStrategy)
+                          buildWindowOrder(
+                              TraversalTreeCache.currentRoot(localRoot),
+                              searchDirection,
+                              /* rootRead= */ false));
           if (localOrder != null) {
             rootNode = localRoot;
           }
@@ -2792,7 +2963,8 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (rootNode == null) {
-      rootNode = AccessibilityNodeInfoUtils.getRoot(pivot);
+      rootRead = windowRoot == null;
+      rootNode = windowRoot != null ? windowRoot : AccessibilityNodeInfoUtils.getRoot(pivot);
     }
     if (rootNode == null) {
       return null;
@@ -2807,7 +2979,9 @@ public class FocusProcessorForLogicalNavigation {
     }
     boolean usedSavedTree = traversalStrategy != null && traversalStrategy != localOrder;
     if (traversalStrategy == null) {
-      traversalStrategy = buildWindowOrder(rootNode, searchDirection);
+      // A root kept from before a change in the window lists its children as they were then.
+      rootNode = TraversalTreeCache.currentRoot(rootNode);
+      traversalStrategy = buildWindowOrder(rootNode, searchDirection, rootRead);
     }
     return new SearchOrder(rootNode, traversalStrategy, usedSavedTree);
   }
@@ -3000,6 +3174,18 @@ public class FocusProcessorForLogicalNavigation {
             TAG, "Return and reset reachEdge, web element focus will be handled by the framework.");
       }
       return navigationResult.isFocusAvailable();
+    }
+
+    // Nothing after the pivot in its window, in an order that was not read from the window for
+    // this move: read the window again before stopping at the edge or leaving the window.
+    if (navigationResult.isEmpty()
+        && readsWindowAgainAtEdge(
+            readingWindowAgain,
+            navigationAction,
+            ignoreDescendantsOfPivot,
+            WebInterfaceUtils.supportsWebActions(pivot),
+            traversalStrategy)) {
+      throw new NothingFoundUnread();
     }
 
     if (scrollAfterFindTarget(
@@ -4756,15 +4942,18 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * With any typing method but double-tap, a swipe from the keyboard goes on in the app from the
-   * text field being typed in, rather than through the keyboard.
+   * With any typing method but double-tap, a swipe from a key of the keyboard goes on in the app
+   * from the text field being typed in, rather than through the keyboard. A swipe from an item of a
+   * list or grid in the keyboard, such as a word suggestion or an emoji, moves through the list,
+   * unless the item is a key that types text.
    */
   private AccessibilityNodeInfoCompat textFieldForKeyAfterTyping(
       AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction) {
     if (!swipesFromKeysStayInApp(typingMethod, swipesThroughKeys)
         || navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
         || !TraversalStrategyUtils.isLogicalDirection(navigationAction.searchDirection)
-        || !isInKeyboard(pivot)) {
+        || !isInKeyboard(pivot)
+        || (AccessibilityNodeInfoUtils.isInCollection(pivot) && !pivot.isTextEntryKey())) {
       return pivot;
     }
     @Nullable AccessibilityNodeInfoCompat field =
@@ -4894,11 +5083,24 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * Returns whether a scroll action on {@code node} changes a value instead of moving content: a
+   * slider, a number picker, a date picker or a time picker.
+   */
+  @VisibleForTesting
+  static boolean changesValueWhenScrolled(AccessibilityNodeInfoCompat node) {
+    int role = Role.getRole(node);
+    return role == Role.ROLE_SEEK_CONTROL
+        || role == Role.ROLE_NUMBER_PICKER
+        || role == Role.ROLE_DATE_PICKER
+        || role == Role.ROLE_TIME_PICKER;
+  }
+
+  /**
    * Returns whether {@code node} scrolls left and right: a pager, a horizontal scroll view, a node
    * with left or right scroll or page actions, or a collection of one row.
    */
   @VisibleForTesting
-  static boolean scrollsSideways(AccessibilityNodeInfoCompat node) {
+  public static boolean scrollsSideways(AccessibilityNodeInfoCompat node) {
     int role = Role.getRole(node);
     if (role == Role.ROLE_PAGER || role == Role.ROLE_HORIZONTAL_SCROLL_VIEW) {
       return true;
@@ -5916,6 +6118,9 @@ public class FocusProcessorForLogicalNavigation {
   private static final long FRAME_MS = 16;
   private static final long TRACK_CHECK_MS = 30;
   private static final long TRACK_MAX_MS = 300;
+  // A followed node gone at its first read within this time after the scroll shows a list that
+  // jumped a page at once: an animated scroll moves it a few pixels in that time.
+  private static final long JUMP_GONE_MS = 60;
   private static final int TRACK_STOP_PX = 4;
 
   /** Most nodes read to find a part of the focused item to follow while the list scrolls. */
@@ -6192,6 +6397,28 @@ public class FocusProcessorForLogicalNavigation {
     return parent;
   }
 
+  /**
+   * Reads the children of {@code parent}, whose part of the node cache was just cleared, with
+   * their siblings and descendants in one request, on Android 13 and later. Returns whether the
+   * request was answered.
+   */
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  private static boolean readChildrenAtOnce(AccessibilityNodeInfoCompat parent) {
+    try {
+      return parent
+              .unwrap()
+              .getChild(
+                  0,
+                  AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS
+                      | AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
+                      | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
+          != null;
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Could not read the list's items at once: %s", e);
+      return false;
+    }
+  }
+
   private static List<AccessibilityNodeInfoCompat> childrenOf(AccessibilityNodeInfoCompat node) {
     int count = Math.min(node.getChildCount(), MAX_LIST_CHILDREN_CHECKED);
     List<AccessibilityNodeInfoCompat> children = new ArrayList<>(count);
@@ -6211,8 +6438,17 @@ public class FocusProcessorForLogicalNavigation {
    */
   private boolean focusNextItemIfShown(ScrollTrack track, long elapsed) {
     AccessibilityNodeInfoCompat list = track.scrollable;
+    // The items and their parts in one request, rather than a request per item below: while the
+    // app lays out the scrolled page, each request waits for it.
+    boolean itemsRead = BuildVersionUtils.isAtLeastT();
+    if (itemsRead) {
+      service.clearCachedSubtree(track.itemParent.unwrap());
+    }
     if (!track.itemParent.refresh()) {
       return false;
+    }
+    if (itemsRead && track.itemParent.getChildCount() > 0) {
+      itemsRead = readChildrenAtOnce(track.itemParent);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent);
     boolean childrenChanged = !children.equals(track.children);
@@ -6248,7 +6484,7 @@ public class FocusProcessorForLogicalNavigation {
         continue;
       }
       AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(child);
-      if (!fresh.refresh() || !fresh.isVisibleToUser()) {
+      if ((!itemsRead && !fresh.refresh()) || !fresh.isVisibleToUser()) {
         continue;
       }
       fresh.getBoundsInScreen(bounds);
@@ -7057,6 +7293,19 @@ public class FocusProcessorForLogicalNavigation {
     track.lastNodeCheck = elapsed;
     Rect now = new Rect();
     if (!track.node.refresh() || isEmpty(now, track.node)) {
+      if (!track.moved && elapsed <= JUMP_GONE_MS) {
+        // Gone at its first read, a frame or two after the scroll: the list moved a whole page at
+        // once, as Jetpack Compose lazy lists do for accessibility scrolls, and has already stopped.
+        // Its scroll events, which Compose sends up to 100 ms later, add nothing.
+        LogUtils.d(TAG, "The followed node is gone after %d ms: the list jumped; searching now.", elapsed);
+        listSettled = true;
+        listJumped = true;
+        trackedCallback = null;
+        track.scrollable.refresh();
+        readListAgain(track.scrollable);
+        onAutoScrolled(track.scrollable, track.eventId, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
+        return;
+      }
       LogUtils.d(TAG, "The followed node is gone after %d ms; following scroll events.", elapsed);
       trackedCallback = null;
       searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
@@ -7601,7 +7850,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     LogUtils.d(TAG, "Reading the window's order before the next swipe.");
     TraversalTreeCache.rememberPivot(focused);
-    buildWindowOrder(root, TraversalStrategy.SEARCH_FOCUS_FORWARD);
+    buildWindowOrder(root, TraversalStrategy.SEARCH_FOCUS_FORWARD, /* rootRead= */ true);
   }
 
   /** Most layers between a list and the focused node of one of its items. */
@@ -9268,7 +9517,9 @@ public class FocusProcessorForLogicalNavigation {
     // focus would be lost. Wait until that item stops moving.
     Rect edgeBounds = new Rect();
     edgeNode.getBoundsInScreen(edgeBounds);
-    if (settleChecksLeft > 0 && !edgeBounds.equals(firstItemBoundsAfterPivotLeft)) {
+    if (settleChecksLeft > 0
+        && !listJumped
+        && !edgeBounds.equals(firstItemBoundsAfterPivotLeft)) {
       firstItemBoundsAfterPivotLeft = edgeBounds;
       LogUtils.d(TAG, "Pivot left the list; searching again when the list stops.");
       searchAgainWhenListMoves(
@@ -9817,8 +10068,14 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
 
-    final Filter<AccessibilityNodeInfoCompat> scrollableFilter =
+    final Filter<AccessibilityNodeInfoCompat> actionFilter =
         getScrollOrPageActionFilter(navigationAction);
+    if (actionFilter == null) {
+      return null;
+    }
+    // A slider or picker away from the focus changes its value for a scroll action.
+    final Filter<AccessibilityNodeInfoCompat> scrollableFilter =
+        actionFilter.and(FILTER_NOT_VALUE_CONTROL);
 
     // Do the first BFS search without considering Pager role, no matter if we want to give pager a
     // lower priority or not. For the case pagerWithLowPriority==true, it only allows to get a pager
@@ -9903,6 +10160,7 @@ public class FocusProcessorForLogicalNavigation {
       parent.scrollStartEventCount = scrollEventCount;
       parent.scrollStartDeltaSumY = scrollDeltaSumY;
       parent.listSettled = false;
+      parent.listJumped = false;
       parent.lastScrollWasJump = false;
       parent.scrollActionReturnedUptime = Long.MAX_VALUE;
       noteScrollWindow(pivot.getWindowId());
