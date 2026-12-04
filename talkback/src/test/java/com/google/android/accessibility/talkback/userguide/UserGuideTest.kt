@@ -114,4 +114,23 @@ class UserGuideTest {
     assertTrue(html.contains("<p class=\"note\">Uwaga:"))
     assertTrue(Regex("<td>[^<]+</td><td>[^<]+</td>").findAll(html).count() > 200)
   }
+
+  /** Under Ukrainian locale, the guide loads docs/user-guide/uk/ with Ukrainian headings and lists. */
+  @Test
+  @Config(sdk = [35], qualifiers = "uk-rUA")
+  fun buildsTheUkrainianGuideWithItsGeneratedLists() {
+    val context = RuntimeEnvironment.getApplication() as Context
+    FormFactorUtils.initialize(context)
+    val html = UserGuide.build(context, KeyComboManager.create(context))
+    val diag =
+      "locale=${context.resources.configuration.locales[0]} assets=${context.assets.list("user-guide")?.toList()} head=${html.take(250)}"
+    assertTrue(diag, html.contains("<html lang=\"uk\""))
+    assertTrue(diag, html.contains("<title>Посібник користувача SandFly</title>"))
+    assertTrue(diag, html.contains("<h2 id=\"getting-started\">1 Початок роботи</h2>"))
+    assertTrue(diag, html.contains("<h2 id=\"appendix-gestures\">Додаток A:"))
+    assertTrue(diag, html.contains("<h3 id=\"appendix-gestures-sandfly\">A.1 "))
+    assertTrue(diag, html.contains("<h3 id=\"appendix-keyboard-shortcuts-sandfly\">B.1 "))
+    assertTrue(diag, html.contains("<p class=\"note\">Примітка:"))
+    assertTrue(Regex("<td>[^<]+</td><td>[^<]+</td>").findAll(html).count() > 200)
+  }
 }

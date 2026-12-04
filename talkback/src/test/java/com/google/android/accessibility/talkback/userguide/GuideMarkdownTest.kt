@@ -258,7 +258,7 @@ class GuideMarkdownTest {
         SettingsGuideSections.PRO_SETTINGS +
         SettingsGuideSections.PRO_SYNC +
         SettingsGuideSections.APP_KEYBOARD_SHORTCUTS
-    for (language in listOf("en", "id", "nl", "pl")) {
+    for (language in listOf("en", "id", "nl", "pl", "uk")) {
       val ids =
         File(root, "user-guide/$language").listFiles { file -> file.name.endsWith(".md") }.orEmpty().flatMap {
           Regex("""\{#([A-Za-z0-9_-]+)\}""").findAll(it.readText()).map { match -> match.groupValues[1] }.toList()
@@ -354,6 +354,25 @@ class GuideMarkdownTest {
         .associateWith { File(polish, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gesty.", "keyboard-shortcuts" to "Skróty klawiszowe."))
+    assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
+  }
+
+  /** The Ukrainian guide ships the same chapters as English, with the API references in English. */
+  @Test
+  fun ukrainianGuideHasNoProblems() {
+    val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
+    val ukrainian = File(root, "user-guide/uk")
+    val english = File(root, "user-guide/en")
+    val chapters =
+      english.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
+        GuideMarkdown.Chapter(it.name, File(ukrainian, it.name).readText(), "uk")
+      }
+    assertTrue(chapters.isNotEmpty())
+    val included =
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+        .associate { it.substringAfterLast('/') to File(root, it).readText() }
+    val sources =
+      Files(included, mapOf("gestures" to "Жести.", "keyboard-shortcuts" to "Комбінації клавіш."))
     assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
   }
 }
