@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Sleutelbord</string>
   <string name="not_enough_touch_points_dialog_title">Jou toestel steun nie braille-sleutelbord nie</string>
   <string name="not_enough_touch_points_dialog_message">Jou toestel steun nie genoeg raakpunte nie. Kontak jou toestelvervaardiger vir meer inligting.</string>
-  <string name="talkback_off_dialog_title">Skakel SandFly aan om braille-sleutelbord te gebruik</string>
-  <string name="talkback_off_dialog_positive_button">Skakel in toeganklikheidinstellings aan</string>
-  <string name="talkback_suspend_dialog_title">Hervat SandFly om braillesleutelbord te gebruik</string>
-  <string name="talkback_off_or_suspend_dialog_message">Wanneer SandFly aan is, kan jy op jou skerm tik om braillesimbole in te voer.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Skakel SandFly aan om gebaar te verander</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly is af. Skakel dit aan om gebare op die braillesleutelbord te verander.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Gaan na Instellings</string>
+  <string name="sandfly_off_dialog_title">Skakel SandFly aan om braille-sleutelbord te gebruik</string>
+  <string name="sandfly_off_dialog_positive_button">Skakel in toeganklikheidinstellings aan</string>
+  <string name="sandfly_suspend_dialog_title">Hervat SandFly om braillesleutelbord te gebruik</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Wanneer SandFly aan is, kan jy op jou skerm tik om braillesimbole in te voer.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Skakel SandFly aan om gebaar te verander</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly is af. Skakel dit aan om gebare op die braillesleutelbord te verander.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Gaan na Instellings</string>
   <string name="reset_gestures_dialog_title">Stel alle gebare terug?</string>
   <string name="reset_gestures_dialog_message">Alle gebare op die braillesleutelbord sal na verstek teruggestel word</string>
   <string name="reset_gestures_dialog_positive_button">Stel terug</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Dateer puntposisies op terwyl jy tik</string>
     <string name="title_pref_return_to_previous_keyboard">Keer terug na die vorige sleutelbord</string>
     <string name="title_pref_keep_open_after_sending">Hou die sleutelbord oop ná stuur</string>
+    <string name="title_pref_one_dot_at_a_time">Bou selle een kolletjie op ’n slag</string>
+    <string name="one_handed_gestures_title">Eenhandige gebare</string>
+    <string name="title_pref_orientation_lock_screen_away">Oriëntasieslot in skermwegmodus</string>
+    <string name="title_pref_orientation_lock_tabletop">Oriëntasieslot in tafelbladmodus</string>
+    <string name="orientation_lock_unlocked">Ontsluit</string>
+    <string name="orientation_lock_rotation">Skermrotasie %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Kondig outovoltooi-voorstelle aan</string>
+    <string name="no_field_suggestions_announcement">Geen outovoltooi-voorstelle nie</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d outovoltooi-voorstel</item>
+        <item quantity="other">%d outovoltooi-voorstelle</item>
+    </plurals>
 </resources>

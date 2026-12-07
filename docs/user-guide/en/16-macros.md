@@ -39,6 +39,7 @@ The screen of a macro has:
 - **App**: the app the macro runs in, or **All apps**, the default. A macro with an app runs only while that app is in front; elsewhere, **Run now** says "Macro not run. Runs only in" and the name of the app.
 - **Show in Actions**: lists the macro in the **Actions** menu and the **Actions** reading control of every item in its app, or in every app for **All apps**, after the actions of the app. Choosing it there runs the macro. Off by default.
 - **Show in Actions only when**: shown with **Show in Actions** on. A condition that has to be met for the focused item to list the macro. With a condition, the macro counts as an action of the item for **Change reading control automatically**, so the **Actions** reading control is selected on it; without one it doesn't.
+- **Stop silently on Not found or Timed out**: the macro stops without speech when the item of a step isn't found or a **Wait until** runs out of time. Off by default.
 - **Steps**: the steps in order. Steps inside an **If** or a repeat are indented.
 - **Gestures and keyboard shortcut**: the gestures, arrow keys, braille cells and keyboard shortcut that run the macro.
 - **Add to home screen**: adds a home screen shortcut that runs the macro on the screen that you open it from. Renaming the macro renames the shortcut; deleting the macro disables it. Not every launcher supports shortcuts.
@@ -69,7 +70,7 @@ When the blocks of a macro don't match, such as an **If** without **End if**, th
 - **Repeat**, **Repeat while**, **End repeat** and **Exit loop**: run steps more than once. See [](#macros-repeat).
 - **Stop macro**: stops the macro.
 
-When a step fails, SandFly says "Macro stopped. Failed:" and the step, and the macro stops. When the item of a step isn't found, SandFly says "Macro stopped. Not found:" and the item text. A **Wait until** that runs out of time says "Macro stopped. Timed out:" and the step.
+When a step fails, SandFly says "Macro stopped. Failed:" and the step, and the macro stops. When the item of a step isn't found, SandFly says "Macro stopped. Not found:" and the item text. A **Wait until** that runs out of time says "Macro stopped. Timed out:" and the step. With **Stop silently on Not found or Timed out** on, the macro stops without speech in these two cases.
 
 #### Find items {#macros-find-items}
 
@@ -104,10 +105,13 @@ To see what an item has in each field and which item types it is, use **Inspect 
 - **Set value**: keeps a text as a value with a name.
 - **Fetch link**: keeps the text at an https address as a value.
 - **Translate text**: translates a text into the language of the device and keeps it as a value. See [](#translation).
+- **Ask AI**: sends a text, such as `Summarize this: {clipboard}`, to the AI service in use and keeps the answer as a value. Text only, no screenshot. With SandFly Pro, the request counts toward the monthly allowance. When there is no AI service or the request fails, the macro stops. See [](#descriptions-ai-services).
 
 Value names use letters, digits, dots, dashes and underscores. Values are kept between runs, for all your macros together.
 
 The texts of **Speak text**, **Type text** and the steps above can hold values as `{name}`, and these values that every run has: `{item}`, the text of the focused item; `{clipboard}`; `{time}`; `{date}`; `{battery}`, the battery level; and `{device.wifi}` and the like, the state of a device setting.
+
+To add a value to a text, choose **Insert value** under the text field, then the value. The values that your steps keep are listed first. SandFly types the name of the value at the cursor, in braces. A text can have up to 10,000 characters, and so can a value.
 
 ### Conditions {#macros-conditions}
 

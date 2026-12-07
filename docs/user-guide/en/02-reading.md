@@ -10,7 +10,7 @@ SandFly focus is the item that SandFly reads and acts on. A rectangle on the scr
 
 SandFly focus is separate from input focus, the item that receives typing from a keyboard. Text fields, and some web content, can have input focus while SandFly focus is elsewhere.
 
-An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is on. See [](#reading-navigation-settings).
+An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is set to a choice other than **Off**. See [](#reading-navigation-settings).
 
 ### Explore by touch {#reading-explore}
 
@@ -126,7 +126,7 @@ You can assign a gesture or keyboard shortcut to move to the next or previous ch
 - **Slider step**: **As the app sets it** (the default; a standard Android slider moves by 5% of its range), **1%**, or **Smallest step of the range**: 1 on a slider of whole numbers, 1% on other sliders. **1%** and **Smallest step of the range** apply to sliders whose value SandFly can set; other sliders use the app's step.
 - **Skip steps that don't change the value**: after a step that leaves the spoken value the same, SandFly takes further steps in the same direction until the value changes, the slider reaches the end of its range, or 200 steps are taken. A touch or a focus change stops it. Off by default.
 
-**Enter value**, in the actions of a slider whose value SandFly can set, opens a field for a value between the lowest and highest values shown.
+**Enter value**, in the actions of a slider whose value SandFly can set, opens a field for a value between the lowest and highest values shown. On a slider from 0 to 1 that is spoken as a percentage, the field takes the percentage, such as 30 or 12.5.
 
 ### Read continuously {#reading-continuous}
 
@@ -202,6 +202,26 @@ The **Row** and **Column** reading controls move only by row or only by column w
 The table reading controls appear in the list only in tables. In Google Sheets, SandFly treats the grid of cells as a table, so the table reading controls and commands move between cells, and the actions of a cell include **Edit cell** and **Insert formula**.
 
 Whether SandFly reads row and column numbers and column headers with each cell is set by **Verbosity** > **Speak row and column numbers** and **Read column headers**. See [](#verbosity). Keyboard commands that read the row and column headers are described in [](#keyboards).
+
+#### Read new items in a list {#reading-new-list-items}
+
+SandFly can read the items an app adds to a list while you do something else, such as the messages, gifts and joins in the chat of a TikTok live stream.
+
+1. Move focus to an item in the list.
+2. Open the SandFly menu and choose **Read new items in this list**.
+
+SandFly then reads each item added to that list whenever its app shows the list, also after the app or the phone restarts. To stop, choose **Stop reading new items in this list** in the SandFly menu on an item in the list.
+
+The item is in the SandFly menu only when the focused item is in a list or is a list. To leave it out of the menu, remove it in **SandFly menu**. See [](#commands-edit-menu).
+
+The **Read new items in this list** command, in the **Reading** category, does the same for the list of the focused item: it turns reading the new items of the list on, or off when they are read. Outside a list, it says **Not in a list**. It has no gesture or keyboard shortcut by default.
+
+- New items are read after the speech in progress, one at a time and at most two a second. When more arrive than SandFly can read, the oldest waiting are left out, so that at most five wait.
+- Moving focus or other speech that you cause stops the item being read; the next new item is read after it.
+- SandFly compares the rows on the screen with the rows before. Lists that add items at the end and lists that add them at the top both work. An item whose text changes, such as a gift counter, isn't read again.
+- Rows that appear because you scroll the list aren't read.
+
+**Verbosity** > **Read new items in lists** lists the lists whose new items are read, with the name of the app of each. Double-tap a list and choose **Remove**, or use **Remove** in its **Actions**, to stop reading its new items. **Remove all lists**, at the end, removes every list.
 
 ### Windows, containers and items below {#reading-windows}
 
@@ -320,7 +340,10 @@ The **Navigation** screen in SandFly settings has these settings:
 - **Speak items before they scroll into view**: Items partly off screen are read before the list scrolls. Off by default. See [](#reading-scroll-swipes).
 - **Scroll ahead to the next item**: Lists scroll ahead while the last item on the screen is read. On by default.
 - **Speak the next item while scrolling**: The next item is read as soon as it comes on the screen. On by default.
-- **Focus text inside items separately**: Each piece of text and each state inside an item gets focus of its own, so that you can reach it by swiping and by touch. The item itself keeps focus only when it has text, a state or actions of its own; activating a piece of text inside it activates the item. Off by default. The command **Focus text inside items separately**, in the **Navigation** category, turns it on or off and reads "Focus text inside items separately on" or "Focus text inside items separately off".
+- **Focus text inside items separately**: which text and states inside an item get focus of their own, so that you can reach them by swiping and by touch. Activating a piece of text inside an item activates the item. The command **Focus text inside items separately**, in the **Navigation** category, goes through the choices and reads the one chosen.
+  - **Off**, the default: the item is read as one.
+  - **Only text not in the item's label**: a piece of text or a state gets focus of its own only when the item doesn't already say it, as when the app gives the item a label that leaves out text shown in it. Case, punctuation and spacing are ignored when comparing. The item keeps its focus.
+  - **Always**: each piece of text and each state gets focus of its own. The item itself keeps focus only when it has text, a state or actions of its own.
 - **Switch to table navigation in tables**: **Rows and columns** is selected when focus enters a table. Off by default. See [](#reading-tables).
 - **Smart browse mode** and **Remember browse mode in each app**: See [](#web).
 - **Slider step** and **Skip steps that don't change the value**, under **Sliders**: See [](#reading-sliders).

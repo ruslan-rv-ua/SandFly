@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Keyboard</string>
   <string name="not_enough_touch_points_dialog_title">Hindi sinusuportahan ng iyong device ang braille keyboard</string>
   <string name="not_enough_touch_points_dialog_message">Kulang ang mga sinusuportahang touch point ng iyong device. Para sa higit pang impormasyon, makipag-ugnayan sa manufacturer ng iyong device.</string>
-  <string name="talkback_off_dialog_title">I-on ang SandFly para magamit ang braille keyboard</string>
-  <string name="talkback_off_dialog_positive_button">I-on sa mga setting ng accessibility</string>
-  <string name="talkback_suspend_dialog_title">Magpatuloy sa SandFly para magamit ang braille keyboard</string>
-  <string name="talkback_off_or_suspend_dialog_message">Kapag naka-on ang SandFly, puwede mong i-tap ang iyong screen para maglagay ng mga simbolo ng braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">I-on ang SandFly para baguhin ang galaw</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Naka-off ang SandFly. I-on ito para mabago ang mga galaw sa braille keyboard.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Pumunta sa Mga Setting</string>
+  <string name="sandfly_off_dialog_title">I-on ang SandFly para magamit ang braille keyboard</string>
+  <string name="sandfly_off_dialog_positive_button">I-on sa mga setting ng accessibility</string>
+  <string name="sandfly_suspend_dialog_title">Magpatuloy sa SandFly para magamit ang braille keyboard</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Kapag naka-on ang SandFly, puwede mong i-tap ang iyong screen para maglagay ng mga simbolo ng braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">I-on ang SandFly para baguhin ang galaw</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Naka-off ang SandFly. I-on ito para mabago ang mga galaw sa braille keyboard.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Pumunta sa Mga Setting</string>
   <string name="reset_gestures_dialog_title">I-reset ang lahat ng galaw?</string>
   <string name="reset_gestures_dialog_message">Mare-reset sa default ang lahat ng galaw sa braille keyboard</string>
   <string name="reset_gestures_dialog_positive_button">I-reset</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">I-update ang mga posisyon ng dot habang nagta-type</string>
     <string name="title_pref_return_to_previous_keyboard">Bumalik sa dating keyboard</string>
     <string name="title_pref_keep_open_after_sending">Panatilihing bukas ang keyboard pagkatapos magpadala</string>
+    <string name="title_pref_one_dot_at_a_time">Bumuo ng mga cell nang isang tuldok sa bawat pagkakataon</string>
+    <string name="one_handed_gestures_title">Mga galaw na isang kamay</string>
+    <string name="title_pref_orientation_lock_screen_away">Orientation lock sa screen-away mode</string>
+    <string name="title_pref_orientation_lock_tabletop">Orientation lock sa tabletop mode</string>
+    <string name="orientation_lock_unlocked">Naka-unlock</string>
+    <string name="orientation_lock_rotation">Pag-rotate ng screen %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">I-anunsyo ang mga suhestyon sa autocomplete</string>
+    <string name="no_field_suggestions_announcement">Walang suhestyon sa autocomplete</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suhestyon sa autocomplete</item>
+        <item quantity="other">%d na suhestyon sa autocomplete</item>
+    </plurals>
 </resources>

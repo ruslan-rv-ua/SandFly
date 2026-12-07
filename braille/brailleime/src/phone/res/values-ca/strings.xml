@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Teclat</string>
   <string name="not_enough_touch_points_dialog_title">El dispositiu no és compatible amb el teclat braille</string>
   <string name="not_enough_touch_points_dialog_message">El dispositiu no admet prou punts tàctils. Per obtenir més informació, contacta amb el fabricant del dispositiu.</string>
-  <string name="talkback_off_dialog_title">Activa SandFly per fer servir el teclat braille</string>
-  <string name="talkback_off_dialog_positive_button">Activa a la configuració d\'accessibilitat</string>
-  <string name="talkback_suspend_dialog_title">Reprèn SandFly per fer servir el teclat braille</string>
-  <string name="talkback_off_or_suspend_dialog_message">Quan SandFly està activat, pots tocar la pantalla per introduir símbols braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Activa SandFly per canviar el gest</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly està desactivat. Activa\'l per canviar els gestos del teclat braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Ves a Configuració</string>
+  <string name="sandfly_off_dialog_title">Activa SandFly per fer servir el teclat braille</string>
+  <string name="sandfly_off_dialog_positive_button">Activa a la configuració d\'accessibilitat</string>
+  <string name="sandfly_suspend_dialog_title">Reprèn SandFly per fer servir el teclat braille</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Quan SandFly està activat, pots tocar la pantalla per introduir símbols braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Activa SandFly per canviar el gest</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly està desactivat. Activa\'l per canviar els gestos del teclat braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Ves a Configuració</string>
   <string name="reset_gestures_dialog_title">Vols restablir tots els gestos?</string>
   <string name="reset_gestures_dialog_message">Tots els gestos del teclat braille es restabliran als valors predeterminats.</string>
   <string name="reset_gestures_dialog_positive_button">Restableix</string>
@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Actualitza les posicions dels punts mentre escrius</string>
     <string name="title_pref_return_to_previous_keyboard">Torna al teclat anterior</string>
     <string name="title_pref_keep_open_after_sending">Mantén el teclat obert després d\'enviar</string>
+    <string name="title_pref_one_dot_at_a_time">Forma les cel·les punt a punt</string>
+    <string name="one_handed_gestures_title">Gestos amb una mà</string>
+    <string name="title_pref_orientation_lock_screen_away">Bloqueig de l\'orientació en el mode amb pantalla allunyada</string>
+    <string name="title_pref_orientation_lock_tabletop">Bloqueig de l\'orientació en el mode de taula</string>
+    <string name="orientation_lock_unlocked">Desbloquejada</string>
+    <string name="orientation_lock_rotation">Rotació de la pantalla %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Anuncia els suggeriments d\'emplenament automàtic</string>
+    <string name="no_field_suggestions_announcement">Cap suggeriment d\'emplenament automàtic</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suggeriment d\'emplenament automàtic</item>
+        <item quantity="other">%d suggeriments d\'emplenament automàtic</item>
+        <item quantity="many">%d suggeriments d\'emplenament automàtic</item>
+    </plurals>
 </resources>

@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Клавіатура</string>
   <string name="not_enough_touch_points_dialog_title">Ваш пристрій не підтримує брайлівську клавіатуру</string>
   <string name="not_enough_touch_points_dialog_message">Ваш пристрій підтримує недостатню кількість точок взаємодії. Щоб дізнатися більше, зв\'яжіться з виробником вашого пристрою.</string>
-  <string name="talkback_off_dialog_title">Увімкніть SandFly, щоб використовувати брайлівську клавіатуру</string>
-  <string name="talkback_off_dialog_positive_button">Увімкнути в налаштуваннях спеціальних можливостей</string>
-  <string name="talkback_suspend_dialog_title">Активувати SandFly для використання брайлівської клавіатури</string>
-  <string name="talkback_off_or_suspend_dialog_message">Коли ввімкнено SandFly, можна вводити брайлівські символи, торкаючись екрана.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Щоб змінити жест, увімкніть SandFly</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Функцію SandFly вимкнено. Увімкніть її, щоб змінити жести для брайлівської клавіатури.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Відкрити налаштування</string>
+  <string name="sandfly_off_dialog_title">Увімкніть SandFly, щоб використовувати брайлівську клавіатуру</string>
+  <string name="sandfly_off_dialog_positive_button">Увімкнути в налаштуваннях спеціальних можливостей</string>
+  <string name="sandfly_suspend_dialog_title">Активувати SandFly для використання брайлівської клавіатури</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Коли ввімкнено SandFly, можна вводити брайлівські символи, торкаючись екрана.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Щоб змінити жест, увімкніть SandFly</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Функцію SandFly вимкнено. Увімкніть її, щоб змінити жести для брайлівської клавіатури.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Відкрити налаштування</string>
   <string name="reset_gestures_dialog_title">Скинути всі жести?</string>
   <string name="reset_gestures_dialog_message">Для всіх жестів для брайлівської клавіатури буде відновлено значення за умовчанням</string>
   <string name="reset_gestures_dialog_positive_button">Скинути</string>
@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Оновлювати положення крапок під час введення</string>
     <string name="title_pref_return_to_previous_keyboard">Повертатися до попередньої клавіатури</string>
     <string name="title_pref_keep_open_after_sending">Залишати клавіатуру відкритою після надсилання</string>
+    <string name="title_pref_one_dot_at_a_time">Набір клітинки по одній крапці</string>
+    <string name="one_handed_gestures_title">Жести для однієї руки</string>
+    <string name="title_pref_orientation_lock_screen_away">Блокування орієнтації в режимі «Екран від себе»</string>
+    <string name="title_pref_orientation_lock_tabletop">Блокування орієнтації в настільному режимі</string>
+    <string name="orientation_lock_unlocked">Розблоковано</string>
+    <string name="orientation_lock_rotation">Поворот екрана %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Оголошувати пропозиції автозаповнення</string>
+    <string name="no_field_suggestions_announcement">Немає пропозицій автозаповнення</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d пропозиція автозаповнення</item>
+        <item quantity="few">%d пропозиції автозаповнення</item>
+        <item quantity="many">%d пропозицій автозаповнення</item>
+        <item quantity="other">%d пропозиції автозаповнення</item>
+    </plurals>
 </resources>

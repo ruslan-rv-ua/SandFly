@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Toetsenbord</string>
   <string name="not_enough_touch_points_dialog_title">Je apparaat ondersteunt geen brailletoetsenbord</string>
   <string name="not_enough_touch_points_dialog_message">Je apparaat ondersteunt niet voldoende aanraakpunten. Neem contact op met de fabrikant van het apparaat voor meer informatie.</string>
-  <string name="talkback_off_dialog_title">Zet SandFly aan om een brailletoetsenbord te gebruiken</string>
-  <string name="talkback_off_dialog_positive_button">Aanzetten via instellingen voor toegankelijkheid</string>
-  <string name="talkback_suspend_dialog_title">SandFly hervatten om het brailletoetsenbord te gebruiken</string>
-  <string name="talkback_off_or_suspend_dialog_message">Als SandFly aanstaat, kun je op je scherm tikken om brailletekens in te voeren.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Zet SandFly aan om het gebaar te wijzigen</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly staat uit. Zet het aan om gebaren voor het brailletoetsenbord te wijzigen.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Naar Instellingen</string>
+  <string name="sandfly_off_dialog_title">Zet SandFly aan om een brailletoetsenbord te gebruiken</string>
+  <string name="sandfly_off_dialog_positive_button">Aanzetten via instellingen voor toegankelijkheid</string>
+  <string name="sandfly_suspend_dialog_title">SandFly hervatten om het brailletoetsenbord te gebruiken</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Als SandFly aanstaat, kun je op je scherm tikken om brailletekens in te voeren.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Zet SandFly aan om het gebaar te wijzigen</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly staat uit. Zet het aan om gebaren voor het brailletoetsenbord te wijzigen.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Naar Instellingen</string>
   <string name="reset_gestures_dialog_title">Alle gebaren resetten?</string>
   <string name="reset_gestures_dialog_message">Alle gebaren van het brailletoetsenbord worden teruggezet naar de standaardinstellingen</string>
   <string name="reset_gestures_dialog_positive_button">Resetten</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Positie van punten updaten tijdens het typen</string>
     <string name="title_pref_return_to_previous_keyboard">Terug naar het vorige toetsenbord</string>
     <string name="title_pref_keep_open_after_sending">Toetsenbord open laten na verzenden</string>
+    <string name="title_pref_one_dot_at_a_time">Cellen punt voor punt opbouwen</string>
+    <string name="one_handed_gestures_title">Gebaren met één hand</string>
+    <string name="title_pref_orientation_lock_screen_away">Oriëntatievergrendeling in scherm weg-modus</string>
+    <string name="title_pref_orientation_lock_tabletop">Oriëntatievergrendeling in tafelbladmodus</string>
+    <string name="orientation_lock_unlocked">Ontgrendeld</string>
+    <string name="orientation_lock_rotation">Schermrotatie %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Suggesties voor automatisch aanvullen aankondigen</string>
+    <string name="no_field_suggestions_announcement">Geen suggesties voor automatisch aanvullen</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suggestie voor automatisch aanvullen</item>
+        <item quantity="other">%d suggesties voor automatisch aanvullen</item>
+    </plurals>
 </resources>

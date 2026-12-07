@@ -67,9 +67,9 @@
   <!-- Title for the BrailleDisplay Preferences activity. [CHAR_LIMIT=40]  -->
   <string name="bd_preferences_title">Braille display</string>
   <!-- Banner message: Guide user to turn on TalkBack. [CHAR_LIMIT=100] -->
-  <string name="bd_preferences_banner_talkback_off_subtitle">To use braille display, first turn on SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">To use braille display, first turn on SandFly</string>
   <!-- Banner button text: Go to TalkBack. [CHAR_LIMIT=50] -->
-  <string name="bd_preferences_banner_talkback_off_button">Go to SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_button">Go to SandFly</string>
   <!-- Banner message: Guide user to turn on Bluetooth. [CHAR_LIMIT=100] -->
   <string name="bd_preferences_banner_bluetooth_off_subtitle">To use braille display, first turn on Bluetooth</string>
   <!-- Banner button text: Settings. [CHAR_LIMIT=50] -->
@@ -175,9 +175,9 @@
   <!-- Braille display command preference: Summary of system actions. [CHAR LIMIT=60] -->
   <string name="bd_commands_bindings_category_system_actions_summary">Back, home, notifications and more</string>
   <!-- Braille display command preference: Title of talkBack features. [CHAR LIMIT=30] -->
-  <string name="bd_commands_bindings_category_talkback_features_title">SandFly features</string>
+  <string name="bd_commands_bindings_category_sandfly_features_title">SandFly features</string>
   <!-- Braille display command preference: Summary of talkBack features. [CHAR LIMIT=40] -->
-  <string name="bd_commands_bindings_category_talkback_features_summary">SandFly menus and settings</string>
+  <string name="bd_commands_bindings_category_sandfly_features_summary">SandFly menus and settings</string>
   <!-- Braille display command preference: Title of braille settings. [CHAR LIMIT=30] -->
   <string name="bd_commands_bindings_category_braille_settings_title">Braille settings</string>
   <!-- Braille display command preference: Summary of braille settings. [CHAR LIMIT=60] -->
@@ -580,13 +580,13 @@
   <!-- Braille input command: Edit custom label. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_edit_custom_label">Edit custom label</string>
   <!-- Braille input command: Open TalkBack menu. [CHAR_LIMIT=100]-->
-  <string name="bd_cmd_open_talkback_menu">Open SandFly menu</string>
+  <string name="bd_cmd_open_sandfly_menu">Open SandFly menu</string>
   <!-- Braille input command: To turn voice feedback on/off(mute/unmute). [CHAR_LIMIT=100] -->
   <string name="bd_cmd_toggle_voice_feedback">Turn SandFly speech on or off</string>
   <!-- Braille input command: Stop reading. [CHAR_LIMIT=100] -->
   <string name="bd_cmd_read_stop">Stop reading</string>
   <!-- Braille input command: Open TalkBack settings. [CHAR_LIMIT=100]-->
-  <string name="bd_cmd_talkback_settings">Open SandFly settings</string>
+  <string name="bd_cmd_sandfly_settings">Open SandFly settings</string>
   <!-- Braille settings -->
   <!-- Braille input command: Switch to next input language. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_switch_to_next_input_language">Switch to the next typing language</string>
@@ -916,4 +916,24 @@
   <string name="external_displays_summary">Apps that you allow can be braille displays for SandFly. An app that is a braille display can read the screen and control the device.</string>
   <!-- Shown when no installed app can be a braille display.  [CHAR_LIMIT=60] -->
   <string name="external_displays_none">No apps can be braille displays.</string>
+
+  <!-- Apps that use the braille display -->
+  <!-- Name of the notification channel for apps that ask to use the braille display.  [CHAR_LIMIT=50] -->
+  <string name="display_access_channel">Apps that use the braille display</string>
+  <!-- Asks whether an app may use the braille display that SandFly is connected to.  [CHAR_LIMIT=100] -->
+  <string name="display_access_ask_title">Allow <xliff:g id="app" example="LinDeck">%1$s</xliff:g> to use your braille display?</string>
+  <!-- Text of the notification that asks whether an app may use the braille display.  [CHAR_LIMIT=100] -->
+  <string name="display_access_ask_text">SandFly keeps the display until you allow it.</string>
+  <!-- Warns what an app can do with the braille display, before the user allows it.  [CHAR_LIMIT=NONE] -->
+  <string name="display_access_warning">While <xliff:g id="app" example="LinDeck">%1$s</xliff:g> uses the braille display, it receives every key pressed on the display, including what you type, and shows what it chooses on the cells. SandFly doesn\'t use the display then. Only allow apps you trust.</string>
+  <!-- Button that lets an app use the braille display.  [CHAR_LIMIT=20] -->
+  <string name="display_access_allow">Allow</string>
+  <!-- Button that doesn't let an app use the braille display.  [CHAR_LIMIT=20] -->
+  <string name="display_access_deny">Don\'t allow</string>
+  <!-- Title of the setting that lists the apps that can use the braille display.  [CHAR_LIMIT=50] -->
+  <string name="display_access_apps_title">Apps that use the braille display</string>
+  <!-- Explains the list of apps that can use the braille display.  [CHAR_LIMIT=NONE] -->
+  <string name="display_access_apps_summary">Apps that you allow can use the braille display with BRLTTY of their own. While one does, SandFly doesn\'t use the display, and the app receives every key pressed on it.</string>
+  <!-- Shown when no installed app can use the braille display.  [CHAR_LIMIT=60] -->
+  <string name="display_access_apps_none">No apps can use the braille display.</string>
 </resources>

@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Keyboard</string>
   <string name="not_enough_touch_points_dialog_title">Your device doesn’t support braille keyboard</string>
   <string name="not_enough_touch_points_dialog_message">Your device doesn’t support enough touch points. For more information, contact your device manufacturer.</string>
-  <string name="talkback_off_dialog_title">Turn on SandFly to use braille keyboard</string>
-  <string name="talkback_off_dialog_positive_button">Turn on in accessibility settings</string>
-  <string name="talkback_suspend_dialog_title">Resume SandFly to use braille keyboard</string>
-  <string name="talkback_off_or_suspend_dialog_message">When SandFly is on, you can tap your screen to enter braille symbols.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Turn on SandFly to change gesture</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly is off. Turn it on to change braille keyboard gestures.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Go to Settings</string>
+  <string name="sandfly_off_dialog_title">Turn on SandFly to use braille keyboard</string>
+  <string name="sandfly_off_dialog_positive_button">Turn on in accessibility settings</string>
+  <string name="sandfly_suspend_dialog_title">Resume SandFly to use braille keyboard</string>
+  <string name="sandfly_off_or_suspend_dialog_message">When SandFly is on, you can tap your screen to enter braille symbols.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Turn on SandFly to change gesture</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly is off. Turn it on to change braille keyboard gestures.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Go to Settings</string>
   <string name="reset_gestures_dialog_title">Reset all gestures?</string>
   <string name="reset_gestures_dialog_message">All braille keyboard gestures will be reset to default</string>
   <string name="reset_gestures_dialog_positive_button">Reset</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Update dot positions while typing</string>
     <string name="title_pref_return_to_previous_keyboard">Return to the previous keyboard</string>
     <string name="title_pref_keep_open_after_sending">Keep the keyboard open after sending</string>
+    <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
+    <string name="one_handed_gestures_title">One-handed gestures</string>
+    <string name="title_pref_orientation_lock_screen_away">Orientation lock in screen-away mode</string>
+    <string name="title_pref_orientation_lock_tabletop">Orientation lock in tabletop mode</string>
+    <string name="orientation_lock_unlocked">Unlocked</string>
+    <string name="orientation_lock_rotation">Screen rotation %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Announce autocomplete suggestions</string>
+    <string name="no_field_suggestions_announcement">No autocomplete suggestions</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d autocomplete suggestion</item>
+        <item quantity="other">%d autocomplete suggestions</item>
+    </plurals>
 </resources>

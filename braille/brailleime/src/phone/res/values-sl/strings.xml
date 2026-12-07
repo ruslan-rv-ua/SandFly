@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Tipkovnica</string>
   <string name="not_enough_touch_points_dialog_title">Naprava ne podpira braillove tipkovnice</string>
   <string name="not_enough_touch_points_dialog_message">Naprava ne podpira dovolj točk na dotik. Če želite več informacij, se obrnite na proizvajalca naprave.</string>
-  <string name="talkback_off_dialog_title">Če želite uporabljati braillovo tipkovnico, vklopite SandFly</string>
-  <string name="talkback_off_dialog_positive_button">Vklopi v nastavitvah dostopnosti</string>
-  <string name="talkback_suspend_dialog_title">Za uporabo braillove tipkovnice znova vklopite SandFly</string>
-  <string name="talkback_off_or_suspend_dialog_message">Ko je funkcija SandFly vklopljena, se lahko dotaknete zaslona in vnašate braillovo pisavo.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Vklopite funkcijo SandFly, če želite spremeniti potezo</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Funkcija SandFly je izklopljena. Vklopite jo, če želite spremeniti poteze za braillovo tipkovnico.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Odpri nastavitve</string>
+  <string name="sandfly_off_dialog_title">Če želite uporabljati braillovo tipkovnico, vklopite SandFly</string>
+  <string name="sandfly_off_dialog_positive_button">Vklopi v nastavitvah dostopnosti</string>
+  <string name="sandfly_suspend_dialog_title">Za uporabo braillove tipkovnice znova vklopite SandFly</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Ko je funkcija SandFly vklopljena, se lahko dotaknete zaslona in vnašate braillovo pisavo.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Vklopite funkcijo SandFly, če želite spremeniti potezo</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Funkcija SandFly je izklopljena. Vklopite jo, če želite spremeniti poteze za braillovo tipkovnico.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Odpri nastavitve</string>
   <string name="reset_gestures_dialog_title">Ali želite ponastaviti vse poteze?</string>
   <string name="reset_gestures_dialog_message">Vse poteze za braillovo tipkovnico bodo ponastavljene na privzete vrednosti</string>
   <string name="reset_gestures_dialog_positive_button">Ponastavi</string>
@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Posodobitev položaja pik med tipkanjem</string>
     <string name="title_pref_return_to_previous_keyboard">Vrnitev na prejšnjo tipkovnico</string>
     <string name="title_pref_keep_open_after_sending">Ohranitev odprte tipkovnice po pošiljanju</string>
+    <string name="title_pref_one_dot_at_a_time">Sestavljanje celic po eno piko</string>
+    <string name="one_handed_gestures_title">Poteze z eno roko</string>
+    <string name="title_pref_orientation_lock_screen_away">Zaklep usmerjenosti v načinu s proč obrnjenim zaslonom</string>
+    <string name="title_pref_orientation_lock_tabletop">Zaklep usmerjenosti v namiznem načinu</string>
+    <string name="orientation_lock_unlocked">Odklenjeno</string>
+    <string name="orientation_lock_rotation">Sukanje zaslona %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Napovej predloge za samodokončanje</string>
+    <string name="no_field_suggestions_announcement">Ni predlogov za samodokončanje</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d predlog za samodokončanje</item>
+        <item quantity="two">%d predloga za samodokončanje</item>
+        <item quantity="few">%d predlogi za samodokončanje</item>
+        <item quantity="other">%d predlogov za samodokončanje</item>
+    </plurals>
 </resources>

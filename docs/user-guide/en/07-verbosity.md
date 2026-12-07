@@ -43,7 +43,7 @@ The **Text and symbols** group sets how text, punctuation, capital letters and e
 - **Say symbols that change meaning**, shown while **Speak punctuation and symbols** is **None**: leaves these to the speech engine: a plus or minus sign directly before a number, degree, percent, per mille and currency signs, and + − × ÷ = < > between numbers. Off by default.
 - **Capital letters**: what SandFly does for a capital letter: **Do nothing**, **Say “capital”**, the default, **Change pitch**, or **Play sound**. With any other choice than **Say “capital”**, SandFly sends a capital letter on its own to the speech engine in lower case. **Spell last spoken phrase** gives the pitch or sound to each capital letter it spells, and not to the other letters.
 - **Emoji**, **Count repeated emoji** and **After emoji names**: see [](#verbosity-emoji).
-- **Count repeated symbols**: says how many times a symbol repeats when it repeats 4 or more times. On by default.
+- **Count repeated symbols**: how many times a symbol must repeat for SandFly to say the number in place of each symbol: **Off**, **2 or more**, **3 or more**, **4 or more**, the default, or **5 or more**.
 - **Speak text formatting** and **Text formatting options**: see [](#verbosity-text-formatting).
 
 The **Speak punctuation and symbols** reading control and the **Cycle punctuation level** keyboard shortcut change the punctuation level. To replace symbols with your own words, use **Speech** > **Symbol dictionary**. See [](#speech-symbol-dictionary).
@@ -91,7 +91,9 @@ The **Tables** group applies only while **Speak grid and table information** is 
 The **Announcements** group sets what SandFly says when something changes:
 
 - **Window names**: when SandFly says the name of a window. **Always** says it when a window opens and when focus moves into it from another window, before the first item. **Always, cut off by the first item**, the default, does the same, but the first item focused in a new window stops the name. **Only when a window opens** doesn't say it when focus moves into a window. **Never** says no window names.
+- **Window names only when the app changes**: a window name isn't said when the window is from the same app as the last window name, such as when moving between an app's own screens.
 - **Always speak number of list items**: says which items are showing after every scroll. Off by default. With it off, SandFly says no list position when a list scrolls.
+- **Read new items in lists**: the lists whose new items SandFly reads as they are added. See [](#reading-new-list-items).
 - **Announce full charge**: says "Battery fully charged" and plays the **Full charge** sound once when the battery is full while the charger is connected. Off by default.
 - **Battery level**: says the battery level, charging or not, each time it reaches a multiple of 5% or 10%, or every 15 minutes, 30 minutes or hour. Nothing is said while the screen is off: a level reached or an interval ended while it was off is said when the screen turns on. Off by default.
 - **Battery level voice**: the voice for **Battery level**: **Notification voice**, **SandFly's voice**, the default, or a voice profile. See [](#notifications-voice).

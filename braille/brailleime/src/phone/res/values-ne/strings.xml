@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">किबोर्ड</string>
   <string name="not_enough_touch_points_dialog_title">यस यन्त्रमा ब्रेल किबोर्ड चल्दैन</string>
   <string name="not_enough_touch_points_dialog_message">तपाईंको डिभाइसमा पर्याप्त स्पर्श विन्दुहरू क्रियाशील छैनन्। थप जानकारीका लागि आफ्ना डिभाइसका उत्पादकसँग सम्पर्क गर्नुहोस्।</string>
-  <string name="talkback_off_dialog_title">ब्रेल किबोर्ड प्रयोग गर्न SandFly अन गर्नुहोस्</string>
-  <string name="talkback_off_dialog_positive_button">पहुँचसम्बन्धी सेटिङहरूमा गई अन गर्नुहोस्</string>
-  <string name="talkback_suspend_dialog_title">ब्रेल किबोर्ड प्रयोग गर्न SandFly सुचारु गर्नुहोस्</string>
-  <string name="talkback_off_or_suspend_dialog_message">SandFly सक्रिय भएपछि, तपाईं ब्रेल लिपिका सङ्केतहरू प्रविष्टि गर्न ट्याप गर्न सक्नुहुन्छ।</string>
-  <string name="talkback_off_custom_gestures_dialog_title">जेस्चर परिवर्तन गर्न SandFly अन गर्नुहोस्</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly अफ छ। ब्रेल किबोर्डका जेस्चरहरू परिवर्तन गर्न SandFly अन गर्नुहोस्।</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">सेटिङमा जानुहोस्</string>
+  <string name="sandfly_off_dialog_title">ब्रेल किबोर्ड प्रयोग गर्न SandFly अन गर्नुहोस्</string>
+  <string name="sandfly_off_dialog_positive_button">पहुँचसम्बन्धी सेटिङहरूमा गई अन गर्नुहोस्</string>
+  <string name="sandfly_suspend_dialog_title">ब्रेल किबोर्ड प्रयोग गर्न SandFly सुचारु गर्नुहोस्</string>
+  <string name="sandfly_off_or_suspend_dialog_message">SandFly सक्रिय भएपछि, तपाईं ब्रेल लिपिका सङ्केतहरू प्रविष्टि गर्न ट्याप गर्न सक्नुहुन्छ।</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">जेस्चर परिवर्तन गर्न SandFly अन गर्नुहोस्</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly अफ छ। ब्रेल किबोर्डका जेस्चरहरू परिवर्तन गर्न SandFly अन गर्नुहोस्।</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">सेटिङमा जानुहोस्</string>
   <string name="reset_gestures_dialog_title">सबै जेस्चरहरू रिसेट गर्ने हो?</string>
   <string name="reset_gestures_dialog_message">ब्रेल किबोर्डका सबै जेस्चर रिसेट गरी डिफल्ट जेस्चरहरू सेट गरिने छन्</string>
   <string name="reset_gestures_dialog_positive_button">रिसेट गर्नुहोस्</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">टाइप गर्दा डटको स्थिति अपडेट गर्नुहोस्</string>
     <string name="title_pref_return_to_previous_keyboard">अघिल्लो किबोर्डमा फर्कनुहोस्</string>
     <string name="title_pref_keep_open_after_sending">पठाएपछि किबोर्ड खुला राख्नुहोस्</string>
+    <string name="title_pref_one_dot_at_a_time">एक पटकमा एउटा डट गरी सेलहरू बनाउनुहोस्</string>
+    <string name="one_handed_gestures_title">एक हाते जेस्चरहरू</string>
+    <string name="title_pref_orientation_lock_screen_away">स्क्रिन टाढा मोडमा ओरिएन्टेसन लक</string>
+    <string name="title_pref_orientation_lock_tabletop">टेबलटप मोडमा ओरिएन्टेसन लक</string>
+    <string name="orientation_lock_unlocked">अनलक गरिएको</string>
+    <string name="orientation_lock_rotation">स्क्रिन रोटेसन %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">स्वतः पूर्ण सुझावहरू घोषणा गर्नुहोस्</string>
+    <string name="no_field_suggestions_announcement">कुनै स्वतः पूर्ण सुझाव छैन</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d स्वतः पूर्ण सुझाव</item>
+        <item quantity="other">%d स्वतः पूर्ण सुझावहरू</item>
+    </plurals>
 </resources>

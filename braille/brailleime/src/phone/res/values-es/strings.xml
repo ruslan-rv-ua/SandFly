@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Teclado</string>
   <string name="not_enough_touch_points_dialog_title">Tu dispositivo no es compatible con el teclado braille</string>
   <string name="not_enough_touch_points_dialog_message">Tu dispositivo no admite suficientes puntos de contacto. Para obtener más información, ponte en contacto con el fabricante.</string>
-  <string name="talkback_off_dialog_title">Activa SandFly para utilizar el teclado braille</string>
-  <string name="talkback_off_dialog_positive_button">Activar en los ajustes de accesibilidad</string>
-  <string name="talkback_suspend_dialog_title">Reactiva SandFly para usar el teclado braille</string>
-  <string name="talkback_off_or_suspend_dialog_message">Cuando SandFly está activado, puedes tocar la pantalla para introducir símbolos en braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Activa SandFly para cambiar los gestos</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly está desactivado. Actívalo para cambiar los gestos del teclado braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Ir a Ajustes</string>
+  <string name="sandfly_off_dialog_title">Activa SandFly para utilizar el teclado braille</string>
+  <string name="sandfly_off_dialog_positive_button">Activar en los ajustes de accesibilidad</string>
+  <string name="sandfly_suspend_dialog_title">Reactiva SandFly para usar el teclado braille</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Cuando SandFly está activado, puedes tocar la pantalla para introducir símbolos en braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Activa SandFly para cambiar los gestos</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly está desactivado. Actívalo para cambiar los gestos del teclado braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Ir a Ajustes</string>
   <string name="reset_gestures_dialog_title">¿Restablecer todos los gestos?</string>
   <string name="reset_gestures_dialog_message">Se restablecerán todos los gestos del teclado braille a los valores predeterminados</string>
   <string name="reset_gestures_dialog_positive_button">Restablecer</string>
@@ -250,4 +250,17 @@
     <string name="title_pref_capitalize_sentences">Poner mayúscula al inicio de las frases</string>
     <string name="title_pref_dot_tracking">Actualizar posición de puntos al escribir</string>
     <string name="title_pref_keep_open_after_sending">Mantener el teclado abierto después de enviar</string>
+    <string name="title_pref_one_dot_at_a_time">Formar celdas punto a punto</string>
+    <string name="one_handed_gestures_title">Gestos con una mano</string>
+    <string name="title_pref_orientation_lock_screen_away">Bloqueo de orientación en el modo con la pantalla hacia fuera</string>
+    <string name="title_pref_orientation_lock_tabletop">Bloqueo de orientación en el modo Mesa</string>
+    <string name="orientation_lock_unlocked">Desbloqueada</string>
+    <string name="orientation_lock_rotation">Rotación de pantalla %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Anunciar sugerencias de autocompletado</string>
+    <string name="no_field_suggestions_announcement">No hay sugerencias de autocompletado</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d sugerencia de autocompletado</item>
+        <item quantity="other">%d sugerencias de autocompletado</item>
+        <item quantity="many">%d sugerencias de autocompletado</item>
+    </plurals>
 </resources>

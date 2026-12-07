@@ -368,10 +368,12 @@ The **List gestures** command, in the **SandFly** category, lists the gestures t
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. To add one, go to **Gestures** > **Gesture profiles** and choose **Add gesture profile**. Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, or in a script. A gesture set to a command runs that command, before gestures in apps and scripts. While the reading control is **Rows and columns**, swipe left and swipe right still move by column. Profiles also have **Rename**, **Move up**, **Move down**, **Export to file** and **Delete gesture profile**, and a **Recognize swipes before lifting** switch of their own.
 
+SandFly comes with two profiles, which can be changed or deleted. **Navigate by text** moves by character, line, word and paragraph, and selects and copies text. **Object navigation** moves to the containing object, the first contained object, and the next and previous object. In both, swipe left then down goes back to **Default**.
+
 **Default** uses no profile. To change the profile in use:
 
 - **Gestures** > **Gesture profiles** > **Gesture profile in use**.
-- The **Gesture profile** reading control and the **Gesture profile** item in the SandFly menu, shown once a profile exists.
+- The **Gesture profile** item in the SandFly menu and the **Gesture profile** reading control, shown while a profile exists. The reading control is off by default.
 - The **Choose gesture profile**, **Next gesture profile** and **Previous gesture profile** commands, in the **SandFly** category, and **Use gesture profile** for **Default** and each profile, in the **Gesture profiles** category. You can assign them to gestures, including gestures in a profile, and to keyboard shortcuts.
 
 SandFly speaks the name of the profile when it changes. Profiles don't change fingerprint gestures or keyboard shortcuts, and spoken hints that name a gesture name the gesture on the **Gestures** screen.
@@ -400,6 +402,10 @@ With **Touch** > **Tap to activate navigation bar buttons** on, touches on the n
 ### Activate with a tap
 
 Some controls, such as some in TikTok, ignore the accessibility click that activating sends, and react only to a finger on the screen. The **Activate with a tap** command, in the **Activation** category and unassigned by default, taps the middle of the part of the focused item on the screen instead, with touch passed through to the app for the tap. A script rule can do the same for chosen items whenever they are activated. For apps where activating an item does nothing, turn the app on in **Touch** > **Double tap taps the screen**, or run the **Double tap taps the screen in this app** command, in **Activation** and unassigned by default, in the app; activating an item in that app then taps it. All of these need Android 11 or later; otherwise the item is activated as usual.
+
+### Screen grid
+
+TalkBack has no way to tap places of a screen that shows nothing to accessibility services. The **Screen grid** command, in the **Activation** category, shows a grid of cells over the whole screen, 4 columns by 8 rows by default (**Screen grid** > **Columns** and **Rows**). Each cell reads as "Row 3, column 2" with the names of the saved points in it, and is found by touch and swipes. Activating a cell closes the grid and taps the screen at the centre of the cell. **Name this point**, a SandFly menu item shown only on a cell, saves its centre with a name for the app, as fractions of the screen's width and height. The **Saved points** command lists the points of the app in front and taps the one chosen; with the grid open, the grid's window is made untouchable for the tap and the grid stays open. **Screen grid** > **Saved points** renames and deletes them. The grid closes on Back, when another app comes to the front, when the screen turns off, when a call starts, and when SandFly pauses or turns off. Needs Android 11 or later; not on watches or TVs.
 
 ### Lock touch
 
@@ -661,8 +667,9 @@ SandFly adds these commands, which you can assign to gestures, keyboard shortcut
 - **Turn magnification on or off**, in **System actions**, at the scale set in the Android magnification settings.
 - **Turn color inversion on or off**, in **System actions**. It needs Shizuku or root; without them, the Android accessibility settings open.
 - **Answer call**, in **System actions**, answers the ringing call, and announces "No incoming call" when none rings. **End call**, in **System actions**, declines the ringing call or ends the call in progress, and announces "No call" when there is none. Phone calls go through Android; the first time, SandFly requests permission to answer calls. The calls of apps such as WhatsApp are answered, declined and ended with the buttons of their call notification; ending a call in progress needs notification access. While a phone call rings, only a volume key with **Answer call** or **End call** assigned to one of its presses runs commands; Android keeps a volume key press that silences the ringer from SandFly.
-- **Previous app**, in **System actions**, switches to the app before the one on screen. With Shizuku or root, SandFly reads the recent apps and opens that app, leaving out the launcher, and announces "No previous app" when there is none. Without them, it performs the Recents action of the system twice. **Overview**, performed again while the SandFly overview is on screen, opens the previous app the same way.
-- **Older app** and **Newer app**, in **System actions**, step through the recent apps. **Older app** opens the next older app and speaks its name; repeated, it goes further back. **Newer app** goes back toward the app where the steps started. The order of the apps is kept until 5 seconds pass without a step or an app that the steps didn't open comes to the front. SandFly announces "No older app" or "No newer app" at either end. They need Shizuku or root. Without them, **Older app** does what **Previous app** does, and **Newer app** announces "Recent apps unavailable".
+- **Previous app** and **Next app**, in **System actions**, step through the recent apps. **Previous app** opens the app used before the one on screen and speaks its name; repeated, it goes further back. **Next app** goes forward again. The order of the apps is kept until the home screen or an app that the steps didn't open is shown. The app in front then becomes the most recent one. SandFly announces "No previous app" or "No next app" at either end. With Shizuku or root, SandFly reads the recent apps of the system. Without them, it uses its own list of the last 20 apps that came to the front since it started, kept in memory. When that list has no previous app, **Previous app** performs the Recents action of the system twice. **Overview**, performed again while the SandFly overview is on screen, opens the app used before the one the overview was opened from.
+- **Go to last app**, in **System actions**, switches to the app used before the one on screen, and back when run again.
+- **Older app** and **Newer app**, the earlier names, still run where they are assigned and as voice commands.
 - **Write an app's name to open it**, in **System actions**, opens a writing surface on the whole screen. Write the start of the name of an app with one finger, a letter or several at a time, and SandFly speaks the first app whose name, or a later word of it, starts with what you wrote, and how many apps do: "WhatsApp, 1 of 3" for W H A. Case, spaces and accents don't count. Letters that leave no app are dropped, and SandFly announces "No apps". An app opens only when you open it, also when it is the only match. Swipe up with two fingers for the next app, down with two fingers for the previous app, left with two fingers to delete the last letter, and tap with two fingers to hear the app again. Swipe right with two fingers to switch between the language of the device and English, for app names in Latin letters. Double-tap with one finger to open the app, or swipe down with three fingers to open it in split screen. A tap closes the surface, and so do 10 seconds without a touch. Not on watches.
 - **Type an app's name in braille to open it**, in **System actions**: see [Braille commands](#braille-commands).
 - **Increase media volume** and **Decrease media volume**, in **Media and volume**, change the media volume a step and speak the new volume.
@@ -1117,7 +1124,7 @@ Some phones, such as Vivo phones, stop SandFly in the background even when it is
 
 With **Overview** > **Use SandFly's overview** on, the **Overview** command opens a list of the recent apps in place of the overview of the system, and also opens over the system overview when you open it with the navigation gesture or the Recents button. Double-tap an app to switch to it, or open its actions for **Close**, **Split screen** and **App info**. **Close all** closes all recent apps, and **System overview** opens the overview of the system. On a physical keyboard, Delete closes the focused app.
 
-**Most recent app at the bottom** lists the most recent app last, and **Columns** shows a list or a grid of 2, 3 or 4 columns. The overview needs Shizuku or root to read and open the recent apps; without them, the overview of the system opens. On the lock screen, the overview of the system opens. Not on TVs.
+**Most recent app at the bottom** lists the most recent app last, and **Columns** shows a list or a grid of 2, 3 or 4 columns. With Shizuku or root, the overview lists the recent apps of the system. Without them, it lists the last 20 apps that came to the front since SandFly started, and can open them but not close them or put them in split screen. With fewer than two apps in that list, the overview of the system opens. On the lock screen, the overview of the system opens. Not on TVs.
 
 With **Use SandFly's overview** on and Shizuku or root, Alt+Tab on a physical keyboard switches apps without opening a window: hold Alt and press Tab to hear the app before the current one, press Tab again for older apps or Shift+Tab to move back, and release Alt to switch. Escape before you release Alt stays in the current app. Alt+Tab isn't available while Alt is the SandFly key.
 
@@ -1201,12 +1208,14 @@ These commands are in the **Text editing** category:
 - **Add to clipboard** adds the selected text, or the text of the focused item, to the end of the text on the clipboard, on a new line.
 - **Add last spoken phrase to clipboard** adds the last phrase that SandFly spoke to the end of the text on the clipboard, on a new line.
 - **Editing menu** opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
-- **Paste**, **Cut**, **Clear text**, **Move cursor to beginning** and **Move cursor to end** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
-- With focus on an item that isn't a text field, these commands, **New line**, the copy and delete to start or end of document commands, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. TalkBack announces "Not editable".
+- **Paste**, **Cut**, **Clear text**, **Start of text** and **End of text** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
+- With focus on an item that isn't a text field, **Paste**, **Cut**, **Clear text**, **New line**, the copy and delete to start or end of document commands, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. So do **Start of text** and **End of text** when the item has no text. TalkBack announces "Not editable".
 
 The actions of a text field also include **Granular editing**, except in password fields.
 
 ### Selection in text that isn't editable
+
+The **Start of text** and **End of text** commands, in **Navigate by text**, replace TalkBack's **Move cursor to beginning** and **Move cursor to end** commands, whose gestures and keyboard shortcuts move to them. They also move to the start or end of the focused item's text outside text fields. In selection mode, they select the text up to there.
 
 Selection mode also works in text that isn't in a text field, such as a message or a web page, and across items. SandFly keeps this selection itself: only the text that the cursor passes is selected, and moving to another item starts another range there. **Copy** then copies all the ranges, one range to a line.
 
@@ -1352,6 +1361,8 @@ These commands, in the **Activation** category, leave keys to the app:
 - **Pass through to system**: the next key or keys go to the app, and SandFly announces "Ignoring next key press".
 - **Pass keys without the SandFly key to this app**: the app shown receives every key pressed without the SandFly key, such as the arrow keys and the browse mode letters, until you run the command again in that app. SandFly keeps the choice for each app.
 - **Turn SandFly keyboard input on or off**: every key goes to Android, shortcuts with the SandFly key too, until you press the shortcut of this command again. Keyboard input is on again when SandFly restarts.
+
+Apps can also take keys from SandFly, every key or only some, while they are in front or also while another app is, such as a remote desktop app that sends keys to a computer. They declare the keys in their manifest for each activity and for states that they set, or ask for them while they run. SandFly leaves those keys to Android untouched and says "Keyboard input to" and the app when an app takes every key. **Keyboard shortcuts** > **Keyboard input to apps** lists the apps, and the keys of **Turn SandFly keyboard input on or off** take the keys back. [Taking keys from SandFly](docs/keyboard-input-api.md) describes the API.
 
 ### Keyboard practice
 
@@ -1595,9 +1606,11 @@ Android doesn't pass the volume keys to screen readers while the display is off.
 
 **Silence tone during media playback** and **Silence speech during media playback**, off by default, turn the tone or the announcement off while an app plays media. **Interrupt speech to announce the volume**, on by default, stops the current speech to announce the volume. **Change speech volume silently while speaking**, off by default, leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so that speech goes on at the new volume; presses within a second of each other count as one series, which stays silent after speech ends. Volume changes that SandFly makes, such as with a volume command or a script, get no feedback; volume changes that other apps make do. There's no tone during a phone call, during a call in an app, or while SandFly is paused. A press at the highest or lowest volume changes nothing and gets no feedback.
 
-### Speech volume on Samsung phones
+### Speech volume while SandFly speaks
 
-On Samsung phones, One UI changes the accessibility volume with the volume keys while speech or a sound plays and for 1 second after. SandFly changes the media or ring volume instead, as One UI does when no speech plays. With **Volume keys** > **Volume keys change speech volume while speaking** on, presses while speech plays change the accessibility volume; presses in the 1.5 seconds after it stops still change the media or ring volume. The setting is shown only on Samsung phones, and is off by default.
+With **Volume keys** > **Volume keys change speech volume while speaking** on, the volume keys change the speech volume while SandFly speaks. Presses within a second of each other change the same volume. It's off by default: Android changes the media volume for these presses, as with TalkBack.
+
+One UI, and some other phones, change the accessibility volume with the volume keys while speech or a sound plays and for 1 second after. SandFly keeps these presses, while speech or a sound plays and for 1.5 seconds after, and changes the volume that the keys change when no speech plays: on Samsung phones the media or ring volume, as One UI chooses, and on other phones the media volume, or the volume of the media session that plays. With the setting on, presses while speech plays change the speech volume; presses in the 1.5 seconds after it stops still change the media volume, except in a series that started during speech. Not while speech plays at another volume than the accessibility volume, or on TVs.
 
 ### Mute key
 

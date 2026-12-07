@@ -67,11 +67,15 @@ Select a script, then:
 
 To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. Uploads need a SandFly account; without one signed in, SandFly asks you to sign in first. See [](#sandfly-account).
 
+Before every upload, SandFly shows a message about the right to distribute. Only upload content that you made, or that you have permission to share. To upload, select **Agree and upload**.
+
 A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
 
 Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads and rating; select one, then **Reviews** to read its reviews, or **Delete** to delete it from the directory. Installed copies stay installed. **Review notifications** lists the notifications of the account signed in; see [](#scripts-directory-reviews).
 
 SandFly's developer can sign scripts in the directory, remove uploads and ban accounts from uploading. A banned account still works for Settings sync. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
+
+When SandFly's developer deletes, restores, signs or unsigns your upload, you get an email at the address of your SandFly account. **Your uploads** shows the reason for a deletion.
 
 #### Reviews in the SandFly directory {#scripts-directory-reviews}
 
@@ -167,14 +171,15 @@ The permissions are:
 - **Go back or home, open notifications, list and open apps, settings and links, send intents to apps, change the volume, ringer mode and device settings such as Wi-Fi and the flashlight, control media, set timers and alarms, and start calls and messages**
 - **Read and change spoken notifications**
 - **See all activity in every app, including typing**
-- **Show dialogs over any app**
+- **Show dialogs over any app**: a script can also open windows of its own, with the name of the script in the recent apps.
+- **Read, change and delete files in shared storage**: the first time that you use a part of the script that needs it, SandFly asks to open Android settings, where you turn on All files access for SandFly. Scripts that run Java code get this access too, and SandFly lists them. The folders of apps are left out. Needs Android 11 or later; not in the Google Play build.
 - **Run Java code with all of SandFly's access, in every app**: no other permission limits a script with this permission.
 
-Allow the permissions for the internet, the clipboard, passwords, system actions, notifications, all activity, dialogs and Java code only for scripts from people you trust.
+Allow the permissions for the internet, the clipboard, passwords, system actions, notifications, all activity, dialogs, shared storage and Java code only for scripts from people you trust.
 
 #### Script commands {#scripts-commands}
 
-A script can add commands, which you can run with a gesture, keyboard shortcut, the SandFly menu or reading controls. The commands of installed scripts are also in the **Scripts** group of **Commands**, named "Script name: command", where you can assign them like other commands. See [](#commands).
+A script can add commands, which you can run with a gesture, keyboard shortcut, the SandFly menu or reading controls. The commands of installed scripts are also in the **Scripts** group of **Commands**, where you can assign them like other commands. See [](#commands). Lists of commands, such as the list for a gesture, **Gestures in apps**, keyboard shortcuts, menus, macros and voice commands, show the scripts under **Scripts**, each with its own commands. Elsewhere, such as in the command a gesture runs and in search results, a script command is named "Script name: command".
 
 To change the gestures and keys of a script command:
 
@@ -244,9 +249,13 @@ A rule names an item and changes it. Select **Add rule** to add one.
 To record an action:
 
 1. Under **Actions**, select **Record an action**. The app of the script opens.
-2. Press or long-press the items, with SandFly or by touch.
+2. Press or long-press the item the rule names, then each item after it, such as entries of a menu that opens, with SandFly or by touch.
 3. Open the **Recording an action** notification.
 4. Select **Save**, or **Record again**.
+
+Presses before the press on the item of the rule aren't recorded, nor presses in SandFly, System UI and the home app. Presses in other apps, such as the share sheet, are recorded. A press on an item without an ID or a label isn't recorded, as the action can't find that item again; the recorded steps then end with a note.
+
+When an action runs, each step waits up to 2 seconds for its item. A step that presses an item inside the item of the rule looks on the whole screen once the item of the rule is gone, as after a step that opened another screen. When a step finds no item, the action stops and plays a sound, Back closes what the steps before it opened, and the log of the script names the step.
 
 When the rule names the item you inspected, the **Inspected item** group has **Read as one item, with its buttons as actions** and **Choose what is read**, which lists the parts that SandFly reads for the item: unchecked parts are removed from every item like it. **Rule for** chooses whether the rule names **Each row like the one it is in** or **Each item like the inspected one**.
 
@@ -258,7 +267,7 @@ When the rule names the item you inspected, the **Inspected item** group has **R
 
 - **Steps**: the steps the command runs, made in the same editor as the steps of a macro. See [](#macros).
 - **Gestures and keyboard shortcut**: assigns the command on this phone. See [](#scripts-commands).
-- **Defaults when shared**: the gesture, keys, **In the SandFly menu** and **As a reading control** that the command has where the script is installed.
+- **Defaults when shared**: the gesture, keys, **In the SandFly menu** and **As a reading control** that the command has where the script is installed. **Perform gesture**, at the top of the list of **Gesture**, chooses the gesture you make; see [](#gestures-perform).
 - **Rename** and **Delete**.
 
 #### Triggers {#scripts-builder-triggers}
@@ -274,6 +283,8 @@ When the rule names the item you inspected, the **Inspected item** group has **R
 - **When a button setting is pressed**
 
 Timed triggers run only while the script runs.
+
+A trigger doesn't run while a macro runs, such as a command whose first step opened a window or moved focus. A command or a button setting stops the macro that runs.
 
 #### Speech changes {#scripts-builder-speech}
 
@@ -298,7 +309,7 @@ Timed triggers run only while the script runs.
 
 With SandFly Pro, **Build a script with SandFly Pro**, on the **Scripts** screen, writes a script from your description of what it should do. **Change with SandFly Pro**, on the page of a built script and in the script builder, changes a script. SandFly Pro reads the screen in front and tests the script. In its notification, SandFly Pro shows requests to open other screens or to try parts of the script; select **Done** or **Reply** there when you have done so.
 
-The script then opens in the script builder under **Written by SandFly Pro**, with a summary, **Accept**, **Ask for changes** and **Discard**. Until you accept it, the script runs without the internet and Java code permissions. Building a script uses much more of the monthly usage limit of SandFly Pro than other tasks. See [](#pro-scripts).
+The script then opens in the script builder under **Written by SandFly Pro**, with a summary, **Accept**, **Ask for changes** and **Discard**. Until you accept it, the script runs without the internet, shared storage and Java code permissions. Building a script uses much more of the monthly usage limit of SandFly Pro than other tasks. See [](#pro-scripts).
 
 ### Inspect items {#scripts-inspect}
 
@@ -312,7 +323,9 @@ SandFly says "No item has focus" when there is no item to inspect.
 
 ### Custom labels {#scripts-labels}
 
-A custom label replaces the name of an item, such as an unlabeled button in an app. SandFly reads the label each time it reads the item. You can label items that have a resource ID in the app.
+A custom label replaces the name of an item, such as an unlabeled button in an app. SandFly reads the label each time it reads the item. You can label items that have a resource ID in the app, and unlabeled controls without one.
+
+A label for a control without a resource ID is kept by the position of the control: the path from the nearest item above it that has a resource ID, or from the top of the window, with the type of each item on the way and its place among items of the same type. The **Add label** dialog shows this position. SandFly reads such a label only while the control has no text of its own. The label is no longer read when the app changes the items between the control and that item, and is read for another control when the app adds or removes items of the same type before the control, or shows another control at the same position. Controls in web pages can't be labeled this way.
 
 #### Add or edit a label {#scripts-labels-add}
 

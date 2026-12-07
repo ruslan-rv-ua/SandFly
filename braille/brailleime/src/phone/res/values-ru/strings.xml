@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Клавиатура</string>
   <string name="not_enough_touch_points_dialog_title">Устройство не поддерживает клавиатуру Брайля</string>
   <string name="not_enough_touch_points_dialog_message">Недостаточно точек нажатий. За дополнительной информацией обратитесь к производителю устройства.</string>
-  <string name="talkback_off_dialog_title">Чтобы использовать клавиатуру Брайля, включите SandFly</string>
-  <string name="talkback_off_dialog_positive_button">Включить в настройках</string>
-  <string name="talkback_suspend_dialog_title">Чтобы использовать клавиатуру Брайля, возобновите работу SandFly</string>
-  <string name="talkback_off_or_suspend_dialog_message">Включив функцию SandFly, вы сможете нажимать на экран для ввода шрифтом Брайля.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Чтобы изменить жест, включите SandFly</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Функция SandFly отключена. Включите её, чтобы изменить жесты для клавиатуры Брайля.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Открыть настройки</string>
+  <string name="sandfly_off_dialog_title">Чтобы использовать клавиатуру Брайля, включите SandFly</string>
+  <string name="sandfly_off_dialog_positive_button">Включить в настройках</string>
+  <string name="sandfly_suspend_dialog_title">Чтобы использовать клавиатуру Брайля, возобновите работу SandFly</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Включив функцию SandFly, вы сможете нажимать на экран для ввода шрифтом Брайля.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Чтобы изменить жест, включите SandFly</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Функция SandFly отключена. Включите её, чтобы изменить жесты для клавиатуры Брайля.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Открыть настройки</string>
   <string name="reset_gestures_dialog_title">Сбросить все жесты?</string>
   <string name="reset_gestures_dialog_message">Все жесты для клавиатуры Брайля будут выполнять действия, заданные по умолчанию.</string>
   <string name="reset_gestures_dialog_positive_button">Сбросить</string>
@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Обновлять положение точек во время ввода</string>
     <string name="title_pref_return_to_previous_keyboard">Возвращаться к предыдущей клавиатуре</string>
     <string name="title_pref_keep_open_after_sending">Оставлять клавиатуру открытой после отправки</string>
+    <string name="title_pref_one_dot_at_a_time">Набор клетки по одной точке</string>
+    <string name="one_handed_gestures_title">Жесты для одной руки</string>
+    <string name="title_pref_orientation_lock_screen_away">Фиксация ориентации в режиме «Экран от себя»</string>
+    <string name="title_pref_orientation_lock_tabletop">Фиксация ориентации в настольном режиме</string>
+    <string name="orientation_lock_unlocked">Не зафиксирована</string>
+    <string name="orientation_lock_rotation">Поворот экрана %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Сообщать о подсказках автозаполнения</string>
+    <string name="no_field_suggestions_announcement">Нет подсказок автозаполнения</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d подсказка автозаполнения</item>
+        <item quantity="few">%d подсказки автозаполнения</item>
+        <item quantity="many">%d подсказок автозаполнения</item>
+        <item quantity="other">%d подсказки автозаполнения</item>
+    </plurals>
 </resources>

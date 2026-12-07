@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Klavye</string>
   <string name="not_enough_touch_points_dialog_title">Cihazınız braille klavyeyi desteklemiyor</string>
   <string name="not_enough_touch_points_dialog_message">Cihazınız yeterince temas noktası desteklemiyor. Daha fazla bilgi için cihazınızın üreticisiyle iletişime geçin.</string>
-  <string name="talkback_off_dialog_title">Braille klavye kullanmak için SandFly\'ı açın</string>
-  <string name="talkback_off_dialog_positive_button">Erişilebilirlik ayarlarında aç</string>
-  <string name="talkback_suspend_dialog_title">Braille klavyesini kullanmak için SandFly\'i devam ettirin</string>
-  <string name="talkback_off_or_suspend_dialog_message">SandFly açıkken ekranınıza dokunarak braille sembolleri girebilirsiniz.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Hareketi değiştirmek için SandFly\'i açın</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly kapalı. Braille klavye hareketlerini değiştirmek için SandFly\'i açın.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Ayarlar\'a git</string>
+  <string name="sandfly_off_dialog_title">Braille klavye kullanmak için SandFly\'ı açın</string>
+  <string name="sandfly_off_dialog_positive_button">Erişilebilirlik ayarlarında aç</string>
+  <string name="sandfly_suspend_dialog_title">Braille klavyesini kullanmak için SandFly\'i devam ettirin</string>
+  <string name="sandfly_off_or_suspend_dialog_message">SandFly açıkken ekranınıza dokunarak braille sembolleri girebilirsiniz.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Hareketi değiştirmek için SandFly\'i açın</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly kapalı. Braille klavye hareketlerini değiştirmek için SandFly\'i açın.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Ayarlar\'a git</string>
   <string name="reset_gestures_dialog_title">Tüm hareketler sıfırlansın mı?</string>
   <string name="reset_gestures_dialog_message">Tüm Braille klavye hareketleri varsayılan ayarlarına sıfırlanacak</string>
   <string name="reset_gestures_dialog_positive_button">Sıfırla</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Yazarken nokta konumlarını güncelle</string>
     <string name="title_pref_return_to_previous_keyboard">Önceki klavyeye dön</string>
     <string name="title_pref_keep_open_after_sending">Gönderdikten sonra klavyeyi açık tut</string>
+    <string name="title_pref_one_dot_at_a_time">Hücreleri nokta nokta oluştur</string>
+    <string name="one_handed_gestures_title">Tek elle kullanım hareketleri</string>
+    <string name="title_pref_orientation_lock_screen_away">Ekran karşıda modunda yön kilidi</string>
+    <string name="title_pref_orientation_lock_tabletop">Masa üstü modunda yön kilidi</string>
+    <string name="orientation_lock_unlocked">Kilitli değil</string>
+    <string name="orientation_lock_rotation">Ekran döndürme %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Otomatik tamamlama önerilerini bildir</string>
+    <string name="no_field_suggestions_announcement">Otomatik tamamlama önerisi yok</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d otomatik tamamlama önerisi</item>
+        <item quantity="other">%d otomatik tamamlama önerisi</item>
+    </plurals>
 </resources>

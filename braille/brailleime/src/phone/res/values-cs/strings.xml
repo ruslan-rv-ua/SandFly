@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Klávesnice</string>
   <string name="not_enough_touch_points_dialog_title">Zařízení braillskou klávesnici nepodporuje</string>
   <string name="not_enough_touch_points_dialog_message">Zařízení nepodporuje dostatek dotykových bodů. Další informace vám poskytne výrobce zařízení.</string>
-  <string name="talkback_off_dialog_title">Chcete-li používat braillskou klávesnici, zapněte funkci SandFly</string>
-  <string name="talkback_off_dialog_positive_button">Zapnete v nastavení přístupnosti</string>
-  <string name="talkback_suspend_dialog_title">Chcete-li používat braillskou klávesnici, znovu zapněte funkci SandFly</string>
-  <string name="talkback_off_or_suspend_dialog_message">Když je zapnutá funkce SandFly, můžete klepáním na displej zadávat symboly Braillova písma.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Ke změně gesta zapněte funkci SandFly</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Funkce SandFly je vypnutá. Pokud chcete změnit gesta braillské klávesnice, zapněte ji.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Přejít do Nastavení</string>
+  <string name="sandfly_off_dialog_title">Chcete-li používat braillskou klávesnici, zapněte funkci SandFly</string>
+  <string name="sandfly_off_dialog_positive_button">Zapnete v nastavení přístupnosti</string>
+  <string name="sandfly_suspend_dialog_title">Chcete-li používat braillskou klávesnici, znovu zapněte funkci SandFly</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Když je zapnutá funkce SandFly, můžete klepáním na displej zadávat symboly Braillova písma.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Ke změně gesta zapněte funkci SandFly</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Funkce SandFly je vypnutá. Pokud chcete změnit gesta braillské klávesnice, zapněte ji.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Přejít do Nastavení</string>
   <string name="reset_gestures_dialog_title">Resetovat všechna gesta?</string>
   <string name="reset_gestures_dialog_message">Všechna gesta braillské klávesnice se resetují do výchozího nastavení.</string>
   <string name="reset_gestures_dialog_positive_button">Resetovat</string>
@@ -221,4 +221,18 @@
     <string name="title_pref_dot_tracking">Měnit pozice bodů při psaní</string>
     <string name="title_pref_return_to_previous_keyboard">Vrátit se na předchozí klávesnici</string>
     <string name="title_pref_keep_open_after_sending">Ponechat klávesnici otevřenou po odeslání</string>
+    <string name="title_pref_one_dot_at_a_time">Skládat buňky po jednotlivých bodech</string>
+    <string name="one_handed_gestures_title">Gesta pro jednu ruku</string>
+    <string name="title_pref_orientation_lock_screen_away">Zámek orientace v režimu s obrazovkou od sebe</string>
+    <string name="title_pref_orientation_lock_tabletop">Zámek orientace v režimu s obrazovkou nahoru</string>
+    <string name="orientation_lock_unlocked">Odemčeno</string>
+    <string name="orientation_lock_rotation">Otočení obrazovky %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Oznamovat návrhy automatického doplňování</string>
+    <string name="no_field_suggestions_announcement">Žádné návrhy automatického doplňování</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d návrh automatického doplňování</item>
+        <item quantity="few">%d návrhy automatického doplňování</item>
+        <item quantity="many">%d návrhu automatického doplňování</item>
+        <item quantity="other">%d návrhů automatického doplňování</item>
+    </plurals>
 </resources>

@@ -29,6 +29,8 @@ Declare SandFly's permission in your manifest:
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.SPEAK" />
 ```
 
+SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
+
 On Android 11 and later, also make SandFly visible to your app:
 
 ```xml
@@ -55,7 +57,7 @@ Apps that don't declare the permission never speak while the device is locked. T
 
 ## Binding to the service
 
-The service works on every Android version, and is the most reliable way. Copy `talkback/src/main/aidl/io/github/aaron_gh/sandfly/speech/ISpeechControl.aidl` into your app, keeping the package `io.github.aaron_gh.sandfly.speech`, then bind to it:
+The service works on every Android version, and is the most reliable way. Copy `screenreader/src/main/aidl/io/github/aaron_gh/sandfly/speech/ISpeechControl.aidl` into your app, keeping the package `io.github.aaron_gh.sandfly.speech`, then bind to it:
 
 ```kotlin
 val intent =

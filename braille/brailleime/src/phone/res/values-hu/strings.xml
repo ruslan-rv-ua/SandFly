@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Billentyűzet</string>
   <string name="not_enough_touch_points_dialog_title">Eszköze nem támogatja a Braille-billentyűzetet</string>
   <string name="not_enough_touch_points_dialog_message">Eszköze nem támogat elegendő érintési pontot. Ha további információt szeretne kapni, lépjen kapcsolatba eszköze gyártójával.</string>
-  <string name="talkback_off_dialog_title">A SandFly funkció bekapcsolása a Braille-billentyűzet használatához</string>
-  <string name="talkback_off_dialog_positive_button">Bekapcsolás a Kisegítő lehetőségek beállításaiban</string>
-  <string name="talkback_suspend_dialog_title">A Braille-billentyűzet használatához folytassa a SandFly használatát</string>
-  <string name="talkback_off_or_suspend_dialog_message">Amikor be van kapcsolva a SandFly, a képernyőre koppintva írhat be Braille-szimbólumokat.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">A kézmozdulat módosításához kapcsolja be a SandFly funkciót</string>
-  <string name="talkback_off_custom_gestures_dialog_message">A SandFly ki van kapcsolva. Kapcsolja be a Braille-billentyűzet kézmozdulatainak módosításához.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Ugrás a Beállításokhoz</string>
+  <string name="sandfly_off_dialog_title">A SandFly funkció bekapcsolása a Braille-billentyűzet használatához</string>
+  <string name="sandfly_off_dialog_positive_button">Bekapcsolás a Kisegítő lehetőségek beállításaiban</string>
+  <string name="sandfly_suspend_dialog_title">A Braille-billentyűzet használatához folytassa a SandFly használatát</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Amikor be van kapcsolva a SandFly, a képernyőre koppintva írhat be Braille-szimbólumokat.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">A kézmozdulat módosításához kapcsolja be a SandFly funkciót</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">A SandFly ki van kapcsolva. Kapcsolja be a Braille-billentyűzet kézmozdulatainak módosításához.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Ugrás a Beállításokhoz</string>
   <string name="reset_gestures_dialog_title">Visszaállítja az összes kézmozdulatot?</string>
   <string name="reset_gestures_dialog_message">A Braille-billentyűzet összes kézmozdulata visszaáll az alapértelmezett értékre</string>
   <string name="reset_gestures_dialog_positive_button">Visszaállítás</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">A pontok helyzetének módosítása gépelés közben</string>
     <string name="title_pref_return_to_previous_keyboard">Visszatérés az előző billentyűzetre</string>
     <string name="title_pref_keep_open_after_sending">Billentyűzet nyitva tartása küldés után</string>
+    <string name="title_pref_one_dot_at_a_time">Cellák összeállítása pontonként</string>
+    <string name="one_handed_gestures_title">Egykezes kézmozdulatok</string>
+    <string name="title_pref_orientation_lock_screen_away">Tájolás zárolása elfelé néző kijelzős módban</string>
+    <string name="title_pref_orientation_lock_tabletop">Tájolás zárolása asztali módban</string>
+    <string name="orientation_lock_unlocked">Feloldva</string>
+    <string name="orientation_lock_rotation">Képernyő-elforgatás: %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Automatikus kiegészítési javaslatok bejelentése</string>
+    <string name="no_field_suggestions_announcement">Nincsenek automatikus kiegészítési javaslatok</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d automatikus kiegészítési javaslat</item>
+        <item quantity="other">%d automatikus kiegészítési javaslat</item>
+    </plurals>
 </resources>

@@ -12,22 +12,24 @@ For gestures and gesture profiles, see [](#gestures). For keyboard shortcuts and
 
 The list holds only the commands that the device supports. For example, commands that need Android 11 or later, a vibrator or a braille display aren't listed on devices without them.
 
+Commands and SandFly menu items that open a settings screen, such as **Speech history**, **List gestures** or **Verbosity**, open it over the SandFly settings screen in front. Back returns to that screen. From another app, Back from the opened screen leaves the SandFly settings.
+
 #### Command categories {#commands-categories}
 
 - **Navigation**: next and previous item, the item above, below, left and right, first and last item on the screen, containers, windows, and **Focus text inside items separately**.
 - **Navigation setting**: the **Navigation** menu, **Page navigation**, and next and previous navigation setting.
 - **Object navigation** and **Screen review**: commands for desktop-style object navigation and the review cursor, mostly for keyboards. See [](#keyboards).
-- **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Activate confirm button**, **Activate cancel button**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open SandFly menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, and **Double tap taps the screen in this app**.
+- **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Activate confirm button**, **Activate cancel button**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open SandFly menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, **Double tap taps the screen in this app**, **Ctrl in this app**, **Screen grid**, **Saved points** and **Name this point**.
 - **Scrolling**: scroll forward, back, up, down, left and right, to the top and to the bottom, **Refresh**, **Zoom in** and **Zoom out**.
 - **Navigate by text** and **Navigate by element**: next and previous character, word, line, sentence, paragraph, heading, link, control, button, list, table, landmark and other kinds of item.
 - **Tables**: next and previous row and column, the start and end of rows, columns and tables, and row and column headers.
 - **Place markers**: next and previous marker, **Return from marker**, **Set marker**, **Delete marker**, **Delete all markers on this screen**, **Manage place markers**, and **Go to marker** and **Set marker** for each number from 1 to 10. See [](#reading-place-markers).
 - **Web**: **Turn browse mode on or off**, lists of headings, landmarks, links, controls and tables, and the address of a link or page. See [](#web).
-- **Reading**: **Read from top**, **Read from focused item**, **Read from focused item by reading control**, repeat, spell and translate the last spoken phrase, **Speech history**, **Speak status**, **Speak position**, **Speak coordinates**, the date and time, the battery level, **Say caller** and the window title.
+- **Reading**: **Read from top**, **Read from focused item**, **Read from focused item by reading control**, repeat, spell and translate the last spoken phrase, **Speech history**, **Speak status**, **Speak position**, **Speak coordinates**, **Read new items in this list**, the date and time, the battery level, **Say caller** and the window title.
 - **Speech**: **Pause or resume speech**, **Turn speech on or off**, speech rate, pitch and volume, spoken language, voice profiles, punctuation, keyboard echo, **Turn speech dictionary on or off**, **Use voice effects**, **Audio ducking** and **Vibration feedback**.
 - **Reading controls**: next and previous reading control, **First reading control**, **Move reading control down or forward** and **Move reading control up or backward**, **Write the letter of a reading control**, next and previous reading control list, and a **Set reading control to** command for each reading control in the list. See [](#commands-reading-controls).
-- **Text editing**: selection mode, cursor movement, select all, copy, cut, paste, **Clipboard history**, **Editing menu**, **Submit text**, **New line**, **Clear text**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Copy last spoken phrase**, **Add last spoken phrase to clipboard**, **Copy text from screen**, **Continuous copy**, **Granular editing**, **Spelling / grammar suggestions**, **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Turn braille input on or off**, **Next word suggestion**, **Previous word suggestion**, **Type word suggestion**, **Dictate**, **Start voice editing**, **Switch keyboard** and **Previous keyboard**. See [](#typing).
-- **System actions**: **Home**, **Back**, **Overview**, previous, older and newer app, **Take screenshot**, **Answer call**, **End call**, **Split screen**, notifications, Quick Settings, **Lock screen**, **Power menu**, **Restart phone**, **Power off phone**, **All apps**, the accessibility shortcut, magnification, color inversion, **Write an app's name to open it**, **Type an app's name in braille to open it**, and **Start voice command**.
+- **Text editing**: selection mode, cursor movement, select all, copy, cut, paste, **Clipboard history**, **Editing menu**, **Submit text**, **New line**, **Clear text**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Translate text field**, **Copy last spoken phrase**, **Add last spoken phrase to clipboard**, **Copy text from screen**, **Continuous copy**, **Granular editing**, **Spelling / grammar suggestions**, **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Turn braille input on or off**, **Next word suggestion**, **Previous word suggestion**, **Type word suggestion**, **Dictate**, **Start voice editing**, **Switch keyboard** and **Previous keyboard**. See [](#typing).
+- **System actions**: **Home**, **Back**, **Overview**, previous and next app, **Go to last app**, **Take screenshot**, **Answer call**, **End call**, **Split screen**, notifications, Quick Settings, **Lock screen**, **Power menu**, **Restart phone**, **Power off phone**, **All apps**, the accessibility shortcut, magnification, color inversion, **Write an app's name to open it**, **Type an app's name in braille to open it**, and **Start voice command**.
 - **Media and volume**: play or pause, next and previous track, rewind, fast forward, and volume.
 - **Notifications**: read notifications, read the last notification again, stop reading, and turn notification speech and time announcements on or off. See [](#notifications).
 - **Image and screen descriptions**: **Take picture and describe**, **Describe image**, **Describe screen**, their **Speak** and **Ask about** versions, **Share image of focused item**, **Share screenshot** and **Report AI response**. With SandFly Pro, also the screen recognition commands. See [](#descriptions).
@@ -39,7 +41,7 @@ The list holds only the commands that the device supports. For example, commands
 
 These categories list what you add yourself, and are shown only when they have commands:
 
-- **Scripts**: the commands that installed scripts add. See [](#scripts).
+- **Scripts**: the commands that installed scripts add, listed by script. See [](#scripts).
 - **Custom menus**: one command for each custom menu, which opens it. See [](#commands-custom-menus).
 - **Macros**: one command for each macro, **Stop macro**, and **Record a macro**. See [](#macros).
 - **Gesture profiles**, **Braille command profiles** and **Voice profiles**: one command for each profile, which puts it in use.
@@ -85,15 +87,14 @@ Phone calls are answered and ended through Android. The first time, SandFly requ
 
 1. In SandFly settings, choose **Commands**.
 2. Choose a category, then a command.
-3. Under **Gestures**, choose **Add gesture**, then a gesture. A gesture that runs another command shows that command after its name. Or choose **Perform gesture**, make the gesture, then choose **Assign**. **Perform gesture** works only while SandFly is on.
+3. Under **Gestures**, choose **Add gesture**, then a gesture. A gesture that runs another command shows that command after its name. Or choose **Perform gesture**, at the top of the list, make the gesture, then choose **Assign**. See [](#gestures-perform).
 4. If the gesture already runs another command, SandFly asks whether to use it for this command instead. Choose **Replace**.
-
-While **Perform gesture** waits, the next gesture is taken for the command and doesn't run its own command. Some gestures still run their own command, such as those that the gesture profile in use gives a command. A gesture that can't be assigned on this screen isn't assigned; SandFly says "Can't assign" and the name of the gesture.
 
 The command screen has these items and groups:
 
 - **Run command**: closes SandFly settings, which brings back the app shown before, and runs the command there after one second. Available only while SandFly is on.
 - **Add to SandFly menu**: adds the command at the end of the SandFly menu. While the command is in the SandFly menu or one of its submenus, the item is **Remove from SandFly menu**, which takes it out of the SandFly menu and its submenus. Custom menus aren't changed. See [](#commands-edit-menu).
+- **Add to edge menu**: adds the command at the end of the edge menu or submenu you choose. The edge is a menu while its switch is on. See [](#gestures-edge-menus).
 - **Button labels**: only for **Activate confirm button** and **Activate cancel button**, the labels that the command looks for. See [](#commands-button-commands).
 - **Gestures**: the gestures that run the command. To remove one, choose it, then **Remove gesture**.
 - **Quick Tasks**: the gestures that run the command while Quick Tasks are on, with **Add Quick Tasks gesture**. To take one out of Quick Tasks, choose it, then **Remove from Quick Tasks**. See [](#gestures-quick-tasks).
@@ -116,6 +117,8 @@ Some items appear only when they apply to the focused item or the screen:
 - **Spelling / grammar suggestions**: when the cursor is on a typo.
 - **Actions**: when the focused item has actions, such as links, copy, paste and select.
 - **Page navigation**: when the content has several pages.
+- **Read new items in this list** or **Stop reading new items in this list**: when the focused item is in a list or is a list. See [](#reading-new-list-items).
+- **Name this point**: on a cell of the screen grid. See [](#touch-screen-grid-use).
 - **Add or edit labels**: on an unlabeled item.
 - **Addresses and numbers**: when the text of the focused item has web addresses, email addresses, phone numbers or codes.
 - **Split screen**: when the split screen divider is on the screen.
@@ -206,7 +209,7 @@ When you change the reading control or its value with a gesture, SandFly also sh
 - **Touch**: **Focus delay**, **Typing focus delay**, **Lift to activate** and **Gesture profile**.
 - **Custom reading controls**: the reading controls that you make. See [](#commands-custom-reading-controls).
 
-By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions**, **Brightness** and **Gesture profile**. Scripts can add reading controls of their own, which follow the list.
+By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions** and **Brightness**. Scripts can add reading controls of their own, which follow the list.
 
 **Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, **Live recognition**, **AI actions** and custom reading controls need Android 11 or later.
 

@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">კლავიატურა</string>
   <string name="not_enough_touch_points_dialog_title">თქვენს მოწყობილობას არ აქვს ბრაილის კლავიატურის მხარდაჭერა</string>
   <string name="not_enough_touch_points_dialog_message">თქვენს მოწყობილობას არ აქვს საკმარისი შეხების წერტილების მხარდაჭერა. მეტი ინფორმაციისთვის დაუკავშირდით თქვენი მოწყობილობის მწარმოებელს.</string>
-  <string name="talkback_off_dialog_title">SandFly-ის ჩართვა ბრაილის კლავიატურის გამოსაყენებლად</string>
-  <string name="talkback_off_dialog_positive_button">ჩართვა მარტივი წვდომის პარამეტრებიდან</string>
-  <string name="talkback_suspend_dialog_title">SandFly-ის განახლება ბრაილის კლავიატურის გამოსაყენებლად</string>
-  <string name="talkback_off_or_suspend_dialog_message">როდესაც SandFly ჩართულია, შეგიძლიათ, შეეხოთ ეკრანს ბრაილის სიმბოლოების შესაყვანად.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">ჟესტის შესაცვლელად SandFly-ის ჩართვა</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly გამორთულია. ბრაილის კლავიატურის ჟესტების შესაცვლელად საჭიროა მისი ჩართვა.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">პარამეტრებზე გადასვლა</string>
+  <string name="sandfly_off_dialog_title">SandFly-ის ჩართვა ბრაილის კლავიატურის გამოსაყენებლად</string>
+  <string name="sandfly_off_dialog_positive_button">ჩართვა მარტივი წვდომის პარამეტრებიდან</string>
+  <string name="sandfly_suspend_dialog_title">SandFly-ის განახლება ბრაილის კლავიატურის გამოსაყენებლად</string>
+  <string name="sandfly_off_or_suspend_dialog_message">როდესაც SandFly ჩართულია, შეგიძლიათ, შეეხოთ ეკრანს ბრაილის სიმბოლოების შესაყვანად.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">ჟესტის შესაცვლელად SandFly-ის ჩართვა</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly გამორთულია. ბრაილის კლავიატურის ჟესტების შესაცვლელად საჭიროა მისი ჩართვა.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">პარამეტრებზე გადასვლა</string>
   <string name="reset_gestures_dialog_title">ყველა ჟესტის გადაყენება</string>
   <string name="reset_gestures_dialog_message">ბრაილის კლავიატურის ყველა ჟესტი გადაყენდება ნაგულისხმევზე</string>
   <string name="reset_gestures_dialog_positive_button">გადაყენება</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">წერტილების პოზიციების განახლება აკრეფისას</string>
     <string name="title_pref_return_to_previous_keyboard">წინა კლავიატურაზე დაბრუნება</string>
     <string name="title_pref_keep_open_after_sending">გაგზავნის შემდეგ კლავიატურის ღიად დატოვება</string>
+    <string name="title_pref_one_dot_at_a_time">უჯრის შექმნა თითო წერტილით</string>
+    <string name="one_handed_gestures_title">ცალი ხელის ჟესტები</string>
+    <string name="title_pref_orientation_lock_screen_away">ორიენტაციის ჩაკეტვა ეკრანით გარეთ რეჟიმში</string>
+    <string name="title_pref_orientation_lock_tabletop">ორიენტაციის ჩაკეტვა მაგიდის რეჟიმში</string>
+    <string name="orientation_lock_unlocked">განბლოკილი</string>
+    <string name="orientation_lock_rotation">ეკრანის როტაცია %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ავტომატური შევსების შემოთავაზებების გამოცხადება</string>
+    <string name="no_field_suggestions_announcement">ავტომატური შევსების შემოთავაზებები არ არის</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ავტომატური შევსების შემოთავაზება</item>
+        <item quantity="other">%d ავტომატური შევსების შემოთავაზება</item>
+    </plurals>
 </resources>

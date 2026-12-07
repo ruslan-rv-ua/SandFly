@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">कीबोर्ड</string>
   <string name="not_enough_touch_points_dialog_title">आपके डिवाइस पर ब्रेल कीबोर्ड काम नहीं करता</string>
   <string name="not_enough_touch_points_dialog_message">आपके डिवाइस पर इतने टच पॉइंट काम नहीं करते. ज़्यादा जानकारी के लिए डिवाइस बनाने वाली कंपनी से संपर्क करें.</string>
-  <string name="talkback_off_dialog_title">ब्रेल कीबोर्ड इस्तेमाल करने के लिए \'SandFly\' चालू करें</string>
-  <string name="talkback_off_dialog_positive_button">\'सुलभता सेटिंग\' में जाकर, इसे चालू करें</string>
-  <string name="talkback_suspend_dialog_title">ब्रेल कीबोर्ड इस्तेमाल करने के लिए, SandFly की सुविधा फिर से चालू करें</string>
-  <string name="talkback_off_or_suspend_dialog_message">जब SandFly की सुविधा चालू होती है, तब आप ब्रेल के अक्षर लिखने के लिए अपनी स्क्रीन पर टैप कर सकते हैं.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">हाथ के जेस्चर बदलने के लिए, SandFly की सुविधा चालू करें</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly की सुविधा बंद है. ब्रेल कीबोर्ड के जेस्चर बदलने के लिए, इसे चालू करें.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">सेटिंग पर जाएं</string>
+  <string name="sandfly_off_dialog_title">ब्रेल कीबोर्ड इस्तेमाल करने के लिए \'SandFly\' चालू करें</string>
+  <string name="sandfly_off_dialog_positive_button">\'सुलभता सेटिंग\' में जाकर, इसे चालू करें</string>
+  <string name="sandfly_suspend_dialog_title">ब्रेल कीबोर्ड इस्तेमाल करने के लिए, SandFly की सुविधा फिर से चालू करें</string>
+  <string name="sandfly_off_or_suspend_dialog_message">जब SandFly की सुविधा चालू होती है, तब आप ब्रेल के अक्षर लिखने के लिए अपनी स्क्रीन पर टैप कर सकते हैं.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">हाथ के जेस्चर बदलने के लिए, SandFly की सुविधा चालू करें</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly की सुविधा बंद है. ब्रेल कीबोर्ड के जेस्चर बदलने के लिए, इसे चालू करें.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">सेटिंग पर जाएं</string>
   <string name="reset_gestures_dialog_title">क्या आपको हाथ के सभी जेस्चर रीसेट करने हैं?</string>
   <string name="reset_gestures_dialog_message">ब्रेल कीबोर्ड के सभी जेस्चर, डिफ़ॉल्ट पर रीसेट हो जाएंगे</string>
   <string name="reset_gestures_dialog_positive_button">रीसेट करें</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">टाइप करते समय बिंदु की जगह को बदलें</string>
     <string name="title_pref_return_to_previous_keyboard">पिछले कीबोर्ड पर वापस जाएं</string>
     <string name="title_pref_keep_open_after_sending">भेजने के बाद कीबोर्ड खुला रखें</string>
+    <string name="title_pref_one_dot_at_a_time">एक बार में एक बिंदु से सेल बनाएं</string>
+    <string name="one_handed_gestures_title">एक हाथ वाले जेस्चर</string>
+    <string name="title_pref_orientation_lock_screen_away">स्क्रीन-अवे मोड में ओरिएंटेशन लॉक</string>
+    <string name="title_pref_orientation_lock_tabletop">टेबलटॉप मोड में ओरिएंटेशन लॉक</string>
+    <string name="orientation_lock_unlocked">अनलॉक</string>
+    <string name="orientation_lock_rotation">स्क्रीन रोटेशन %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ऑटोकंप्लीट सुझाव बोलें</string>
+    <string name="no_field_suggestions_announcement">कोई ऑटोकंप्लीट सुझाव नहीं</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ऑटोकंप्लीट सुझाव</item>
+        <item quantity="other">%d ऑटोकंप्लीट सुझाव</item>
+    </plurals>
 </resources>

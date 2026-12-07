@@ -12,7 +12,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
 - **On-screen keyboard**: **Typing method**, **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
-- **Other ways to type**: **Dictation**, **Handwriting keyboard** and **Wait after writing**. See [](#typing-dictation) and [](#typing-handwriting).
+- **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
 
 ### Type on the on-screen keyboard {#typing-on-screen-keyboard}
 
@@ -56,7 +56,7 @@ Gboard and Pixelboard versions before 18.8 play key feedback only when a key rec
 
 #### Change the typing focus delay {#typing-focus-delay}
 
-**Typing** > **Typing focus delay** sets how soon SandFly reads a key after you touch the keyboard: 0.15, 0.2, 0.25 or 0.3 seconds. The default is 0.3 seconds. A shorter delay reads keys sooner. The setting is available on Android 13 and later.
+**Typing** > **Typing focus delay** sets how soon SandFly reads a key after you touch the keyboard: **No delay (0.01 seconds)**, 0.025, 0.05, 0.1, 0.15, 0.2, 0.25 or 0.3 seconds. The default is 0.3 seconds. A shorter delay reads keys sooner. While a key has focus, a swipe that starts moving after the delay is touch exploration instead, so the shortest delays are for typing without swipes. The setting is available on Android 13 and later.
 
 You can also change the delay while you type with the **Typing focus delay** reading control, in the **Touch** group of **Reading controls**. See [](#commands).
 
@@ -89,7 +89,7 @@ When focus is on a text field, the reading controls **Characters**, **Words**, *
 1. Swipe up then down, or down then up, to choose a reading control. You can also swipe up or down with three fingers.
 2. Swipe down to move the cursor forward, or swipe up to move it back.
 
-The commands **Move cursor to beginning** and **Move cursor to end** in the **Text editing** group of **Commands** move the cursor to the start or end of the text. They are also in the actions of a text field. See [](#typing-editing-actions).
+The commands **Start of text** and **End of text** in the **Navigate by text** group of **Commands** move the cursor to the start or end of the text. **Move cursor to beginning** and **Move cursor to end** in the actions of a text field do the same. See [](#typing-editing-actions).
 
 For the default gestures, see [](#appendix-gestures). For reading controls, see [](#commands).
 
@@ -116,6 +116,8 @@ In any other control, or in a text field without input focus and a shown keyboar
 In the NVDA keymap, **Start or end selection mode** is SandFly key + F9. In the SandFly keymap, it is SandFly key + Shift + S.
 
 **Select all** selects all the text in the field, and **Clear selection** removes the selection.
+
+**Start of text** and **End of text** also move to the start or end of the text of a focused item that isn't a text field, such as a message, or else of the text field with input focus or the first one on the screen. In selection mode, they select the text up to there.
 
 Selection mode also works in text that isn't in a text field, such as a message or a web page, and across items. SandFly keeps this selection itself: only the text that the cursor passes is selected, and moving to another item starts another range there. **Copy** then copies all the ranges, one range to a line.
 
@@ -145,6 +147,7 @@ The **Text editing** group of **Commands** also has:
 - **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and SandFly says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, SandFly says "No cursor in this field". These four commands don't work in password fields, and at the start or end already SandFly says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
 - **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
+- **Translate text field**: replaces the text of the text field, or the selected text, with its translation. See [](#translation-text-field).
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
@@ -156,7 +159,7 @@ None of these commands has a gesture by default. To give one a gesture, see [](#
 
 #### Commands with focus outside a text field {#typing-editing-no-field}
 
-When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Move cursor to beginning**, **Move cursor to end**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
+When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
 
 ### Clipboard history {#typing-clipboard-history}
 
@@ -231,11 +234,11 @@ Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the
 - **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
-A choice that can't be used falls back to the same order as **Automatic**. Google on-device and Android speech recognition start again after each pause until you stop dictation. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
+A choice that can't be used falls back to the same order as **Automatic**. Android speech recognition starts again after each pause until you stop dictation, and can play its start sound each time. Google on-device speech recognition, and Android speech recognition when Google's service is the one chosen in Android settings, go on through pauses on Android 13 and later, and start again every five minutes; on earlier versions they start again after each pause. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Whisper when a model is downloaded.
 
 **Dictate** recognizes the language of the keyboard, such as the language chosen in Gboard, when it differs from the language of the phone. Google on-device speech recognition then needs a language pack for the language of the keyboard; without one, the next way of recognizing speech in the **Automatic** order is used. Voice commands and other voice input use the language of the phone.
 
-With **Rambler live transcription** on, SandFly streams the recording while you speak, and receives the text of each phrase when you pause, so the text is typed sooner after you stop. If the stream fails, SandFly sends the whole recording when you stop. It's on by default, and shown only when there is a Gemini API key.
+With **Rambler live transcription** on, SandFly streams the recording while you speak, and receives the text so far each time you pause, so the text is typed sooner after you stop. If the stream fails, SandFly sends the whole recording when you stop. It's on by default, and shown only when there is a Gemini API key.
 
 Note: The recording is sent to Google with Rambler. With a free-tier Gemini API key, Google may use the audio and text to improve its products; with a paid-tier key, it doesn't.
 
@@ -272,6 +275,7 @@ With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly send
 
 - **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
 - **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt.
+- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script. None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
 
 If the service doesn't respond within 20 seconds (60 seconds for On-device AI), or returns text much longer than the speech, SandFly types the text as recognized. Running **Dictate** before the service responds does the same at once.
 
@@ -306,6 +310,8 @@ Write a letter, several letters or a whole word anywhere on the screen. Strokes 
 
 **Typing** > **Wait after writing** sets the wait, from 0.2 to 1 second; the default is 0.6 seconds. A shorter wait types sooner, but each stroke of a letter with several strokes, such as H, must start within it. The setting also applies to the commands **Write the letter of a reading control** and **Write an app's name to open it**. See [](#commands).
 
+One finger writes. Gestures with two to four fingers run actions. These are the default gestures; to change them, see [](#typing-handwriting-gestures).
+
 | Gesture | Action |
 | --- | --- |
 | Two-finger swipe right | Type a space |
@@ -320,6 +326,24 @@ Write a letter, several letters or a whole word anywhere on the screen. Strokes 
 **Typing** > **Keyboard echo** > **Handwriting keyboard** sets what the keyboard reads as you type: each piece of writing, each word when a space or new line ends it, both, or nothing. Deleted characters and the readings that replace the last writing are read whatever the echo. In text fields of SandFly, the text before the cursor isn't read, and a deletion is read only as "Deleted".
 
 While the handwriting keyboard is shown, only commands that open no window run, such as navigation and reading controls.
+
+#### Change the handwriting keyboard gestures {#typing-handwriting-gestures}
+
+**Typing** > **Handwriting keyboard gestures** sets the action of each gesture: a tap, double-tap or triple-tap, or a swipe up, down, left or right, with two, three or four fingers. Gestures that aren't in the table above have **No action** by default. The keyboard reads the gestures when it opens.
+
+When a double-tap or triple-tap has an action, a tap with as many fingers waits for the next tap before its action runs.
+
+The actions are:
+
+- **Type a space**, **Delete the character before the cursor**, **New line or field action** and **Next reading of the last writing**.
+- **Read the text before the cursor** and **Read all text**.
+- **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph** and **Move to the previous paragraph**. SandFly reads the character, word, sentence or paragraph passed, or "Beginning of field" or "End of field". A paragraph ends at a line break.
+- **Move to the start of the text** and **Move to the end of the text**.
+- **Turn selection mode on or off**. While selection mode is on, cursor moves select text, and SandFly reads the text selected or unselected. Typing, deleting, cut, copy and paste turn selection mode off.
+- **Select all**, which also turns selection mode on, **Cut**, **Copy**, **Paste** and **Select all and delete**. Cut and copy put the text in the clipboard history. See [](#typing-clipboard-history).
+- **Open the tutorial**, **Hide the keyboard**, **Next keyboard** and **Previous keyboard**.
+
+The tutorial teaches the default gestures. In text fields of SandFly, only **Select all**, **Cut**, **Copy**, **Paste** and **Select all and delete** run, and nothing is read.
 
 ### Physical keyboards {#typing-physical-keyboard}
 

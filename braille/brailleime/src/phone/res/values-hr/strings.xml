@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Tipkovnica</string>
   <string name="not_enough_touch_points_dialog_title">Vaš uređaj ne podržava brajičnu tipkovnicu</string>
   <string name="not_enough_touch_points_dialog_message">Vaš uređaj ne podržava dovoljno dodirnih točaka. Za više informacija obratite se proizvođaču uređaja.</string>
-  <string name="talkback_off_dialog_title">Uključite SandFly da biste koristili brajičnu tipkovnicu</string>
-  <string name="talkback_off_dialog_positive_button">Uključi u postavkama pristupačnosti</string>
-  <string name="talkback_suspend_dialog_title">Ponovo pokrenite SandFly da biste koristili brajičnu tipkovnicu</string>
-  <string name="talkback_off_or_suspend_dialog_message">Kad je SandFly uključen, možete dodirnuti zaslon da biste unosili brajične simbole.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Uključite SandFly da biste promijenili pokret</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly je isključen. Uključite ga da biste promijenili pokrete za brajičnu tipkovnicu.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Postavke</string>
+  <string name="sandfly_off_dialog_title">Uključite SandFly da biste koristili brajičnu tipkovnicu</string>
+  <string name="sandfly_off_dialog_positive_button">Uključi u postavkama pristupačnosti</string>
+  <string name="sandfly_suspend_dialog_title">Ponovo pokrenite SandFly da biste koristili brajičnu tipkovnicu</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Kad je SandFly uključen, možete dodirnuti zaslon da biste unosili brajične simbole.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Uključite SandFly da biste promijenili pokret</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly je isključen. Uključite ga da biste promijenili pokrete za brajičnu tipkovnicu.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Postavke</string>
   <string name="reset_gestures_dialog_title">Želite li vratiti sve pokrete na zadano?</string>
   <string name="reset_gestures_dialog_message">Svi pokreti za brajičnu tipkovnicu vratit će se na zadano</string>
   <string name="reset_gestures_dialog_positive_button">Vrati na zadano</string>
@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Ažuriraj položaje točaka tijekom tipkanja</string>
     <string name="title_pref_return_to_previous_keyboard">Vrati se na prethodnu tipkovnicu</string>
     <string name="title_pref_keep_open_after_sending">Zadrži tipkovnicu otvorenom nakon slanja</string>
+    <string name="title_pref_one_dot_at_a_time">Izrada ćelija točku po točku</string>
+    <string name="one_handed_gestures_title">Pokreti jednom rukom</string>
+    <string name="title_pref_orientation_lock_screen_away">Zaključavanje orijentacije u načinu Zaslon prema dolje</string>
+    <string name="title_pref_orientation_lock_tabletop">Zaključavanje orijentacije u stolnom načinu</string>
+    <string name="orientation_lock_unlocked">Otključano</string>
+    <string name="orientation_lock_rotation">Zakretanje zaslona %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Najavljuj prijedloge za automatsko dovršavanje</string>
+    <string name="no_field_suggestions_announcement">Nema prijedloga za automatsko dovršavanje</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d prijedlog za automatsko dovršavanje</item>
+        <item quantity="few">%d prijedloga za automatsko dovršavanje</item>
+        <item quantity="other">%d prijedloga za automatsko dovršavanje</item>
+    </plurals>
 </resources>

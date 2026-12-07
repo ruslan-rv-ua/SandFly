@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">कीबोर्ड</string>
   <string name="not_enough_touch_points_dialog_title">तुमचे डिव्हाइस ब्रेल कीबोर्डला सपोर्ट करत नाही</string>
   <string name="not_enough_touch_points_dialog_message">तुमचे डिव्हाइस पुरेशा स्पर्शबिंदूंना सपोर्ट करत नाही. अधिक माहितीसाठी, तुमच्या डिव्हाइस निर्मात्याशी संपर्क साधा.</string>
-  <string name="talkback_off_dialog_title">ब्रेल कीबोर्ड वापरण्यासाठी SandFly सुरू करा</string>
-  <string name="talkback_off_dialog_positive_button">अ‍ॅक्सेसिबिलिटी सेटिंग्जमध्ये सुरू करा</string>
-  <string name="talkback_suspend_dialog_title">ब्रेल कीबोर्ड वापरण्यासाठी SandFly पुन्‍हा सुरू करा</string>
-  <string name="talkback_off_or_suspend_dialog_message">SandFly सुरू असेल तेव्हा ब्रेल चिन्हे एंटर करण्यासाठी तुम्ही तुमच्या स्क्रीनवर टॅप करू शकता.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">जेश्चर बदलण्यासाठी SandFly सुरू करा</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly बंद आहे. ब्रेल कीबोर्ड जेश्चर बदलण्यासाठी ते सुरू करा.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">सेटिंग्ज वर जा</string>
+  <string name="sandfly_off_dialog_title">ब्रेल कीबोर्ड वापरण्यासाठी SandFly सुरू करा</string>
+  <string name="sandfly_off_dialog_positive_button">अ‍ॅक्सेसिबिलिटी सेटिंग्जमध्ये सुरू करा</string>
+  <string name="sandfly_suspend_dialog_title">ब्रेल कीबोर्ड वापरण्यासाठी SandFly पुन्‍हा सुरू करा</string>
+  <string name="sandfly_off_or_suspend_dialog_message">SandFly सुरू असेल तेव्हा ब्रेल चिन्हे एंटर करण्यासाठी तुम्ही तुमच्या स्क्रीनवर टॅप करू शकता.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">जेश्चर बदलण्यासाठी SandFly सुरू करा</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly बंद आहे. ब्रेल कीबोर्ड जेश्चर बदलण्यासाठी ते सुरू करा.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">सेटिंग्ज वर जा</string>
   <string name="reset_gestures_dialog_title">सर्व जेश्चर रीसेट करायचे आहेत का?</string>
   <string name="reset_gestures_dialog_message">सर्व ब्रेल कीबोर्ड जेश्चर डीफॉल्टवर रीसेट केली जातील</string>
   <string name="reset_gestures_dialog_positive_button">रीसेट करा</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">टाइप करताना बिंदूंची स्थिती अपडेट करा</string>
     <string name="title_pref_return_to_previous_keyboard">मागील कीबोर्डवर परत जा</string>
     <string name="title_pref_keep_open_after_sending">पाठवल्यानंतर कीबोर्ड उघडा ठेवा</string>
+    <string name="title_pref_one_dot_at_a_time">एका वेळी एक बिंदू जोडून सेल तयार करा</string>
+    <string name="one_handed_gestures_title">एका हाताचे जेश्चर</string>
+    <string name="title_pref_orientation_lock_screen_away">स्क्रीन-अवे मोडमध्ये ओरिएंटेशन लॉक</string>
+    <string name="title_pref_orientation_lock_tabletop">टेबलटॉप मोडमध्ये ओरिएंटेशन लॉक</string>
+    <string name="orientation_lock_unlocked">अनलॉक केलेले</string>
+    <string name="orientation_lock_rotation">स्क्रीन रोटेशन %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ऑटोकंप्लीट सूचना सांगा</string>
+    <string name="no_field_suggestions_announcement">ऑटोकंप्लीट सूचना नाहीत</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ऑटोकंप्लीट सूचना</item>
+        <item quantity="other">%d ऑटोकंप्लीट सूचना</item>
+    </plurals>
 </resources>

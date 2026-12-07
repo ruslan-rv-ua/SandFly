@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Lyklaborð</string>
   <string name="not_enough_touch_points_dialog_title">Tækið þitt styður ekki blindraleturslyklaborð</string>
   <string name="not_enough_touch_points_dialog_message">Tækið þitt styður ekki nógu marga snertipunkta. Hafðu samband við framleiðanda tækisins til að fá frekari upplýsingar.</string>
-  <string name="talkback_off_dialog_title">Kveikja á SandFly til að nota blindraleturslyklaborð</string>
-  <string name="talkback_off_dialog_positive_button">Kveikja á í aðgengisstillingum</string>
-  <string name="talkback_suspend_dialog_title">Kveiktu aftur á SandFly til að nota blindraleturslyklaborð</string>
-  <string name="talkback_off_or_suspend_dialog_message">Þegar kveikt er á SandFly geturðu ýtt á skjáinn til að slá inn blindraletur.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Kveikja á SandFly til að breyta bendingu</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Slökkt er á SandFly. Kveiktu á því til að breyta bendingum blindraleturslyklaborðs.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Opna stillingar</string>
+  <string name="sandfly_off_dialog_title">Kveikja á SandFly til að nota blindraleturslyklaborð</string>
+  <string name="sandfly_off_dialog_positive_button">Kveikja á í aðgengisstillingum</string>
+  <string name="sandfly_suspend_dialog_title">Kveiktu aftur á SandFly til að nota blindraleturslyklaborð</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Þegar kveikt er á SandFly geturðu ýtt á skjáinn til að slá inn blindraletur.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Kveikja á SandFly til að breyta bendingu</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Slökkt er á SandFly. Kveiktu á því til að breyta bendingum blindraleturslyklaborðs.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Opna stillingar</string>
   <string name="reset_gestures_dialog_title">Endurstilla allar bendingar?</string>
   <string name="reset_gestures_dialog_message">Allar bendingar blindraleturslyklaborðs verða endurstillar sem sjálfgefnar</string>
   <string name="reset_gestures_dialog_positive_button">Endurstilla</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Uppfæra staðsetningu punkta við innslátt</string>
     <string name="title_pref_return_to_previous_keyboard">Fara aftur í fyrra lyklaborð</string>
     <string name="title_pref_keep_open_after_sending">Halda lyklaborðinu opnu eftir sendingu</string>
+    <string name="title_pref_one_dot_at_a_time">Byggja sellur einn punkt í einu</string>
+    <string name="one_handed_gestures_title">Einhentar bendingar</string>
+    <string name="title_pref_orientation_lock_screen_away">Stefnulás í stillingunni Skjá snúið frá</string>
+    <string name="title_pref_orientation_lock_tabletop">Stefnulás í borðstillingu</string>
+    <string name="orientation_lock_unlocked">Ólæst</string>
+    <string name="orientation_lock_rotation">Skjásnúningur %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Tilkynna tillögur að sjálfvirkri útfyllingu</string>
+    <string name="no_field_suggestions_announcement">Engar tillögur að sjálfvirkri útfyllingu</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d tillaga að sjálfvirkri útfyllingu</item>
+        <item quantity="other">%d tillögur að sjálfvirkri útfyllingu</item>
+    </plurals>
 </resources>

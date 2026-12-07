@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">ក្ដារចុច</string>
   <string name="not_enough_touch_points_dialog_title">ឧបករណ៍​របស់អ្នក​មិនស្គាល់​ក្ដារចុច​អក្សរស្ទាបទេ</string>
   <string name="not_enough_touch_points_dialog_message">ឧបករណ៍​របស់អ្នក​មិនស្គាល់​ចំណុចប៉ះ​គ្រប់គ្រាន់ទេ។ សម្រាប់​ព័ត៌មាន​បន្ថែម សូម​ទាក់ទង​ក្រុមហ៊ុនផលិត​ឧបករណ៍​របស់អ្នក។</string>
-  <string name="talkback_off_dialog_title">បើក SandFly ដើម្បីប្រើក្ដារចុចអក្សរស្ទាប</string>
-  <string name="talkback_off_dialog_positive_button">បើក​ការកំណត់​ភាពងាយស្រួល</string>
-  <string name="talkback_suspend_dialog_title">បន្ត SandFly ដើម្បីប្រើក្តារចុចអក្សរស្ទាប</string>
-  <string name="talkback_off_or_suspend_dialog_message">នៅពេល SandFly បើក អ្នកអាចប៉ះអេក្រង់របស់អ្នក ដើម្បីបញ្ចូលនិមិត្តសញ្ញាអក្សរស្ទាប។</string>
-  <string name="talkback_off_custom_gestures_dialog_title">បើក SandFly ដើម្បីផ្លាស់ប្ដូរចលនា</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly ត្រូវបានបិទ។ សូមបើកវា ដើម្បីផ្លាស់ប្ដូរចលនាក្ដារចុចអក្សរស្ទាប។</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">ចូលទៅការកំណត់</string>
+  <string name="sandfly_off_dialog_title">បើក SandFly ដើម្បីប្រើក្ដារចុចអក្សរស្ទាប</string>
+  <string name="sandfly_off_dialog_positive_button">បើក​ការកំណត់​ភាពងាយស្រួល</string>
+  <string name="sandfly_suspend_dialog_title">បន្ត SandFly ដើម្បីប្រើក្តារចុចអក្សរស្ទាប</string>
+  <string name="sandfly_off_or_suspend_dialog_message">នៅពេល SandFly បើក អ្នកអាចប៉ះអេក្រង់របស់អ្នក ដើម្បីបញ្ចូលនិមិត្តសញ្ញាអក្សរស្ទាប។</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">បើក SandFly ដើម្បីផ្លាស់ប្ដូរចលនា</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly ត្រូវបានបិទ។ សូមបើកវា ដើម្បីផ្លាស់ប្ដូរចលនាក្ដារចុចអក្សរស្ទាប។</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">ចូលទៅការកំណត់</string>
   <string name="reset_gestures_dialog_title">កំណត់ចលនាទាំងអស់ឡើងវិញឬ?</string>
   <string name="reset_gestures_dialog_message">ចលនាក្ដារចុចអក្សរស្ទាបទាំងអស់នឹងត្រូវបានកំណត់ឡើងវិញទៅលំនាំដើម</string>
   <string name="reset_gestures_dialog_positive_button">កំណត់​ឡើងវិញ</string>
@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">ធ្វើបច្ចុប្បន្នភាព​ទីតាំងចំណុចពេលកំពុងវាយ</string>
     <string name="title_pref_return_to_previous_keyboard">ត្រឡប់ទៅក្ដារចុចមុនវិញ</string>
     <string name="title_pref_keep_open_after_sending">ទុកក្ដារចុចឱ្យបើកបន្ទាប់ពីផ្ញើ</string>
+    <string name="title_pref_one_dot_at_a_time">បង្កើតក្រឡាម្ដងមួយចំណុច</string>
+    <string name="one_handed_gestures_title">ចលនាដៃម្ខាង</string>
+    <string name="title_pref_orientation_lock_screen_away">ការចាក់សោទិសក្នុងរបៀបអេក្រង់បែរចេញ</string>
+    <string name="title_pref_orientation_lock_tabletop">ការចាក់សោទិសក្នុងរបៀបលើតុ</string>
+    <string name="orientation_lock_unlocked">មិនបានចាក់សោ</string>
+    <string name="orientation_lock_rotation">ការបង្វិលអេក្រង់ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ប្រកាសការណែនាំបំពេញស្វ័យប្រវត្តិ</string>
+    <string name="no_field_suggestions_announcement">គ្មានការណែនាំបំពេញស្វ័យប្រវត្តិ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">ការណែនាំបំពេញស្វ័យប្រវត្តិ %d</item>
+    </plurals>
 </resources>

@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">키보드</string>
   <string name="not_enough_touch_points_dialog_title">기기에서 점자 키보드가 지원되지 않음</string>
   <string name="not_enough_touch_points_dialog_message">기기에서 충분한 터치 포인트를 지원하지 않습니다. 자세한 내용은 기기 제조업체에 문의하세요.</string>
-  <string name="talkback_off_dialog_title">점자 키보드 사용을 위해 SandFly을 사용 설정해야 함</string>
-  <string name="talkback_off_dialog_positive_button">접근성 설정 사용</string>
-  <string name="talkback_suspend_dialog_title">점자 키보드를 사용하려면 SandFly을 재개하세요.</string>
-  <string name="talkback_off_or_suspend_dialog_message">SandFly이 켜져 있으면 화면을 탭하여 점자 기호를 입력할 수 있습니다.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">동작을 변경하려면 SandFly을 사용 설정하세요</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly이 사용 중지되어 있습니다. 점자 키보드 동작을 변경하려면 SandFly을 사용 설정하세요.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">설정으로 이동</string>
+  <string name="sandfly_off_dialog_title">점자 키보드 사용을 위해 SandFly을 사용 설정해야 함</string>
+  <string name="sandfly_off_dialog_positive_button">접근성 설정 사용</string>
+  <string name="sandfly_suspend_dialog_title">점자 키보드를 사용하려면 SandFly을 재개하세요.</string>
+  <string name="sandfly_off_or_suspend_dialog_message">SandFly이 켜져 있으면 화면을 탭하여 점자 기호를 입력할 수 있습니다.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">동작을 변경하려면 SandFly을 사용 설정하세요</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly이 사용 중지되어 있습니다. 점자 키보드 동작을 변경하려면 SandFly을 사용 설정하세요.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">설정으로 이동</string>
   <string name="reset_gestures_dialog_title">모든 동작을 재설정하시겠습니까?</string>
   <string name="reset_gestures_dialog_message">모든 점자 키보드 동작이 기본값으로 재설정됩니다.</string>
   <string name="reset_gestures_dialog_positive_button">재설정</string>
@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">입력하는 동안 점 위치 업데이트</string>
     <string name="title_pref_return_to_previous_keyboard">이전 키보드로 돌아가기</string>
     <string name="title_pref_keep_open_after_sending">보낸 후 키보드 열어 두기</string>
+    <string name="title_pref_one_dot_at_a_time">점을 하나씩 입력하여 셀 만들기</string>
+    <string name="one_handed_gestures_title">한 손 동작</string>
+    <string name="title_pref_orientation_lock_screen_away">화면 반대 방향 모드의 방향 잠금</string>
+    <string name="title_pref_orientation_lock_tabletop">탁상 모드의 방향 잠금</string>
+    <string name="orientation_lock_unlocked">잠금 해제됨</string>
+    <string name="orientation_lock_rotation">화면 회전 %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">자동 완성 추천 알림</string>
+    <string name="no_field_suggestions_announcement">자동 완성 추천 없음</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">자동 완성 추천 %d개</item>
+    </plurals>
 </resources>

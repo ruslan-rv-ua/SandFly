@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Пернетақта</string>
   <string name="not_enough_touch_points_dialog_title">Құрылғыңыз Брайль пернетақтасын қолдамайды.</string>
   <string name="not_enough_touch_points_dialog_message">Құрылғыңыз жеткілікті түрту орындарын қолдамайды. Қосымша ақпарат алу үшін құрылғы өндірушісіне хабарласыңыз.</string>
-  <string name="talkback_off_dialog_title">Брайль пернетақтасын пайдалану үшін SandFly функциясын іске қосыңыз.</string>
-  <string name="talkback_off_dialog_positive_button">\"Арнайы мүмкіндіктер\" параметрлерін іске қосу</string>
-  <string name="talkback_suspend_dialog_title">Брайль пернетақтасын пайдалану үшін SandFly жұмысын жалғастырыңыз</string>
-  <string name="talkback_off_or_suspend_dialog_message">SandFly қосылған кезде, Брайль таңбаларын енгізу үшін экранды түртіңіз.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Қимылды өзгерту үшін SandFly функциясын қосыңыз</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly өшірулі. Брайль пернетақтасының қимылдарын өзгерту үшін оны қосыңыз.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Параметрлерге өту</string>
+  <string name="sandfly_off_dialog_title">Брайль пернетақтасын пайдалану үшін SandFly функциясын іске қосыңыз.</string>
+  <string name="sandfly_off_dialog_positive_button">\"Арнайы мүмкіндіктер\" параметрлерін іске қосу</string>
+  <string name="sandfly_suspend_dialog_title">Брайль пернетақтасын пайдалану үшін SandFly жұмысын жалғастырыңыз</string>
+  <string name="sandfly_off_or_suspend_dialog_message">SandFly қосылған кезде, Брайль таңбаларын енгізу үшін экранды түртіңіз.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Қимылды өзгерту үшін SandFly функциясын қосыңыз</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly өшірулі. Брайль пернетақтасының қимылдарын өзгерту үшін оны қосыңыз.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Параметрлерге өту</string>
   <string name="reset_gestures_dialog_title">Барлық қимылды бастапқы күйге қайтару қажет пе?</string>
   <string name="reset_gestures_dialog_message">Брайль пернетақтасының қимылдары әдепкі параметрлерге қайтарылады.</string>
   <string name="reset_gestures_dialog_positive_button">Бастапқы күйге қайтару</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Теру кезінде нүктенің орындарын жаңарту</string>
     <string name="title_pref_return_to_previous_keyboard">Алдыңғы пернетақтаға оралу</string>
     <string name="title_pref_keep_open_after_sending">Жібергеннен кейін пернетақтаны ашық қалдыру</string>
+    <string name="title_pref_one_dot_at_a_time">Ұяшықтарды бір-бір нүктеден құру</string>
+    <string name="one_handed_gestures_title">Бір қолмен орындалатын қимылдар</string>
+    <string name="title_pref_orientation_lock_screen_away">Экран сыртқа қаратылған режимдегі бағдар құлпы</string>
+    <string name="title_pref_orientation_lock_tabletop">Үстел режиміндегі бағдар құлпы</string>
+    <string name="orientation_lock_unlocked">Құлыпталмаған</string>
+    <string name="orientation_lock_rotation">Экран бұрылысы %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Автотолтыру ұсыныстарын хабарлау</string>
+    <string name="no_field_suggestions_announcement">Автотолтыру ұсыныстары жоқ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d автотолтыру ұсынысы</item>
+        <item quantity="other">%d автотолтыру ұсынысы</item>
+    </plurals>
 </resources>

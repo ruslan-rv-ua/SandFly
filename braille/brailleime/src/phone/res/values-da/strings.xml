@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Tastatur</string>
   <string name="not_enough_touch_points_dialog_title">Din enhed understøtter ikke brailletastatur</string>
   <string name="not_enough_touch_points_dialog_message">Din enhed understøtter ikke nok trykpunkter. Kontakt producenten af din enhed for at få flere oplysninger.</string>
-  <string name="talkback_off_dialog_title">Aktivér SandFly for at bruge braille-tastaturet</string>
-  <string name="talkback_off_dialog_positive_button">Aktivér funktionen i indstillingerne for hjælpefunktioner</string>
-  <string name="talkback_suspend_dialog_title">Aktivér SandFly igen for at bruge braille-tastaturet</string>
-  <string name="talkback_off_or_suspend_dialog_message">Når SandFly er aktiveret, kan du trykke på din skærm for at indtaste braille-tegn</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Aktivér SandFly for at ændre bevægelsen</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly er deaktiveret. Aktivér funktionen for at ændre bevægelser på brailletastaturet.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Gå til Indstillinger</string>
+  <string name="sandfly_off_dialog_title">Aktivér SandFly for at bruge braille-tastaturet</string>
+  <string name="sandfly_off_dialog_positive_button">Aktivér funktionen i indstillingerne for hjælpefunktioner</string>
+  <string name="sandfly_suspend_dialog_title">Aktivér SandFly igen for at bruge braille-tastaturet</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Når SandFly er aktiveret, kan du trykke på din skærm for at indtaste braille-tegn</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Aktivér SandFly for at ændre bevægelsen</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly er deaktiveret. Aktivér funktionen for at ændre bevægelser på brailletastaturet.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Gå til Indstillinger</string>
   <string name="reset_gestures_dialog_title">Vil du nulstille alle bevægelser?</string>
   <string name="reset_gestures_dialog_message">Alle bevægelser på brailletastaturet nulstilles til standard</string>
   <string name="reset_gestures_dialog_positive_button">Nulstil</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Opdater punkternes placering under indtastning</string>
     <string name="title_pref_return_to_previous_keyboard">Vend tilbage til det forrige tastatur</string>
     <string name="title_pref_keep_open_after_sending">Hold tastaturet åbent efter afsendelse</string>
+    <string name="title_pref_one_dot_at_a_time">Byg celler ét punkt ad gangen</string>
+    <string name="one_handed_gestures_title">Enhåndsbevægelser</string>
+    <string name="title_pref_orientation_lock_screen_away">Retningslås i tilstanden Skærm vendt væk</string>
+    <string name="title_pref_orientation_lock_tabletop">Retningslås i tilstanden Skærm vendt op</string>
+    <string name="orientation_lock_unlocked">Ikke låst</string>
+    <string name="orientation_lock_rotation">Skærmrotation %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Annoncér forslag til autofuldførelse</string>
+    <string name="no_field_suggestions_announcement">Ingen forslag til autofuldførelse</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d forslag til autofuldførelse</item>
+        <item quantity="other">%d forslag til autofuldførelse</item>
+    </plurals>
 </resources>

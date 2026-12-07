@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">键盘</string>
   <string name="not_enough_touch_points_dialog_title">您的设备不支持盲文键盘</string>
   <string name="not_enough_touch_points_dialog_message">您的设备支持的接触点不够多。如需了解详情，请与您的设备制造商联系。</string>
-  <string name="talkback_off_dialog_title">开启 SandFly 即可使用盲文键盘</string>
-  <string name="talkback_off_dialog_positive_button">在无障碍设置中开启</string>
-  <string name="talkback_suspend_dialog_title">恢复启用 SandFly 以使用盲文键盘</string>
-  <string name="talkback_off_or_suspend_dialog_message">开启 SandFly 后，只需点击屏幕即可输入盲文符号。</string>
-  <string name="talkback_off_custom_gestures_dialog_title">开启 SandFly 即可更改手势</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly 已关闭。必须将其开启，才能更改盲文键盘手势。</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">进入“设置”</string>
+  <string name="sandfly_off_dialog_title">开启 SandFly 即可使用盲文键盘</string>
+  <string name="sandfly_off_dialog_positive_button">在无障碍设置中开启</string>
+  <string name="sandfly_suspend_dialog_title">恢复启用 SandFly 以使用盲文键盘</string>
+  <string name="sandfly_off_or_suspend_dialog_message">开启 SandFly 后，只需点击屏幕即可输入盲文符号。</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">开启 SandFly 即可更改手势</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly 已关闭。必须将其开启，才能更改盲文键盘手势。</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">进入“设置”</string>
   <string name="reset_gestures_dialog_title">要重置所有手势吗？</string>
   <string name="reset_gestures_dialog_message">所有盲文键盘手势都将重置为默认设置</string>
   <string name="reset_gestures_dialog_positive_button">重置</string>
@@ -325,4 +325,15 @@
     <string name="title_pref_dot_tracking">输入时更新圆点位置</string>
     <string name="title_pref_return_to_previous_keyboard">返回上一个键盘</string>
     <string name="title_pref_keep_open_after_sending">发送后保持键盘打开</string>
+    <string name="title_pref_one_dot_at_a_time">逐点构建盲文方</string>
+    <string name="one_handed_gestures_title">单手手势</string>
+    <string name="title_pref_orientation_lock_screen_away">屏幕背向模式下的方向锁定</string>
+    <string name="title_pref_orientation_lock_tabletop">桌面模式下的方向锁定</string>
+    <string name="orientation_lock_unlocked">未锁定</string>
+    <string name="orientation_lock_rotation">屏幕旋转 %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">播报自动补全建议</string>
+    <string name="no_field_suggestions_announcement">没有自动补全建议</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">%d 个自动补全建议</item>
+    </plurals>
 </resources>

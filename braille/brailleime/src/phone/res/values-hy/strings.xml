@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Ստեղնաշար</string>
   <string name="not_enough_touch_points_dialog_title">Ձեր սարքում չի աջակցվում բրայլյան ստեղնաշար</string>
   <string name="not_enough_touch_points_dialog_message">Ձեր սարքում սեղմման կետերի քանակը բավարար չէ։ Լրացուցիչ տեղեկությունների համար կապվեք սարքի արտադրողի հետ։</string>
-  <string name="talkback_off_dialog_title">Բրայլյան ստեղնաշարն օգտագործելու համար միացրեք SandFly-ը</string>
-  <string name="talkback_off_dialog_positive_button">Միացրեք այն հատուկ գործառույթների կարգավորումներում</string>
-  <string name="talkback_suspend_dialog_title">Բրայլյան ստեղնաշարն օգտագործելու համար նորից միացրեք SandFly-ը</string>
-  <string name="talkback_off_or_suspend_dialog_message">Երբ SandFly-ը միացված է, դուք կարող եք հպել ձեր էկրանին և մուտքագրել բրայլյան գրանշանները։</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Ժեստը փոխելու համար միացրեք SandFly-ը</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly-ն անջատված է։ Բրայլյան ստեղնաշարի ժեստերը փոխելու համար միացրեք SandFly-ը։</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Անցնել Կարգավորումներ</string>
+  <string name="sandfly_off_dialog_title">Բրայլյան ստեղնաշարն օգտագործելու համար միացրեք SandFly-ը</string>
+  <string name="sandfly_off_dialog_positive_button">Միացրեք այն հատուկ գործառույթների կարգավորումներում</string>
+  <string name="sandfly_suspend_dialog_title">Բրայլյան ստեղնաշարն օգտագործելու համար նորից միացրեք SandFly-ը</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Երբ SandFly-ը միացված է, դուք կարող եք հպել ձեր էկրանին և մուտքագրել բրայլյան գրանշանները։</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Ժեստը փոխելու համար միացրեք SandFly-ը</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly-ն անջատված է։ Բրայլյան ստեղնաշարի ժեստերը փոխելու համար միացրեք SandFly-ը։</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Անցնել Կարգավորումներ</string>
   <string name="reset_gestures_dialog_title">Զրոյացնե՞լ բոլոր ժեստերը</string>
   <string name="reset_gestures_dialog_message">Բրայլյան ստեղնաշարի բոլոր ժեստերը կզրոյացվեն</string>
   <string name="reset_gestures_dialog_positive_button">Զրոյացնել</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Թարմացնել կետերի դիրքը մուտքագրելիս</string>
     <string name="title_pref_return_to_previous_keyboard">Վերադառնալ նախորդ ստեղնաշարին</string>
     <string name="title_pref_keep_open_after_sending">Ուղարկելուց հետո ստեղնաշարը բաց պահել</string>
+    <string name="title_pref_one_dot_at_a_time">Կազմել բջիջները մեկական կետով</string>
+    <string name="one_handed_gestures_title">Մեկ ձեռքի ժեստեր</string>
+    <string name="title_pref_orientation_lock_screen_away">Կողմնորոշման կողպում էկրանը դեպի դուրս ռեժիմում</string>
+    <string name="title_pref_orientation_lock_tabletop">Կողմնորոշման կողպում սեղանի ռեժիմում</string>
+    <string name="orientation_lock_unlocked">Ապակողպված</string>
+    <string name="orientation_lock_rotation">Էկրանի պտույտ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Հայտարարել ինքնալրացման առաջարկները</string>
+    <string name="no_field_suggestions_announcement">Ինքնալրացման առաջարկներ չկան</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ինքնալրացման առաջարկ</item>
+        <item quantity="other">%d ինքնալրացման առաջարկ</item>
+    </plurals>
 </resources>

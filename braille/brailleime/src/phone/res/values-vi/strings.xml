@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Bàn phím</string>
   <string name="not_enough_touch_points_dialog_title">Thiết bị của bạn không hỗ trợ bàn phím chữ nổi</string>
   <string name="not_enough_touch_points_dialog_message">Thiết bị của bạn không hỗ trợ đầy đủ điểm cảm ứng. Để biết thêm thông tin, hãy liên hệ với nhà sản xuất thiết bị của bạn.</string>
-  <string name="talkback_off_dialog_title">Bật SandFly để dùng bàn phím chữ nổi</string>
-  <string name="talkback_off_dialog_positive_button">Bật trong phần cài đặt hỗ trợ tiếp cận</string>
-  <string name="talkback_suspend_dialog_title">Tiếp tục SandFly để dùng bàn phím chữ nổi</string>
-  <string name="talkback_off_or_suspend_dialog_message">Khi SandFly đang bật, bạn có thể nhấn vào màn hình để nhập các biểu tượng chữ nổi.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Bật SandFly để thay đổi cử chỉ</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly đang tắt. Hãy bật tính năng này để thay đổi cử chỉ trên bàn phím chữ nổi.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Chuyển đến phần Cài đặt</string>
+  <string name="sandfly_off_dialog_title">Bật SandFly để dùng bàn phím chữ nổi</string>
+  <string name="sandfly_off_dialog_positive_button">Bật trong phần cài đặt hỗ trợ tiếp cận</string>
+  <string name="sandfly_suspend_dialog_title">Tiếp tục SandFly để dùng bàn phím chữ nổi</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Khi SandFly đang bật, bạn có thể nhấn vào màn hình để nhập các biểu tượng chữ nổi.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Bật SandFly để thay đổi cử chỉ</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly đang tắt. Hãy bật tính năng này để thay đổi cử chỉ trên bàn phím chữ nổi.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Chuyển đến phần Cài đặt</string>
   <string name="reset_gestures_dialog_title">Đặt lại mọi cử chỉ?</string>
   <string name="reset_gestures_dialog_message">Mọi cử chỉ trên bàn phím chữ nổi sẽ được đặt lại về mặc định</string>
   <string name="reset_gestures_dialog_positive_button">Đặt lại</string>
@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">Cập nhật vị trí dấu chấm khi nhập</string>
     <string name="title_pref_return_to_previous_keyboard">Quay lại bàn phím trước đó</string>
     <string name="title_pref_keep_open_after_sending">Giữ bàn phím mở sau khi gửi</string>
+    <string name="title_pref_one_dot_at_a_time">Tạo ô từng chấm một</string>
+    <string name="one_handed_gestures_title">Cử chỉ một tay</string>
+    <string name="title_pref_orientation_lock_screen_away">Khoá hướng ở chế độ úp màn hình</string>
+    <string name="title_pref_orientation_lock_tabletop">Khoá hướng ở chế độ đặt trên bàn</string>
+    <string name="orientation_lock_unlocked">Đã mở khoá</string>
+    <string name="orientation_lock_rotation">Xoay màn hình %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Thông báo đề xuất tự động hoàn thành</string>
+    <string name="no_field_suggestions_announcement">Không có đề xuất tự động hoàn thành</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">%d đề xuất tự động hoàn thành</item>
+    </plurals>
 </resources>

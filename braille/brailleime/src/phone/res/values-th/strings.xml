@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">แป้นพิมพ์</string>
   <string name="not_enough_touch_points_dialog_title">อุปกรณ์ของคุณไม่รองรับแป้นพิมพ์อักษรเบรลล์</string>
   <string name="not_enough_touch_points_dialog_message">อุปกรณ์ของคุณไม่รองรับจุดที่สัมผัสจำนวนมากพอ โปรดติดต่อผู้ผลิตอุปกรณ์เพื่อสอบถามข้อมูลเพิ่มเติม</string>
-  <string name="talkback_off_dialog_title">เปิด SandFly เพื่อใช้แป้นพิมพ์อักษรเบรลล์</string>
-  <string name="talkback_off_dialog_positive_button">เปิดในการตั้งค่าการช่วยเหลือพิเศษ</string>
-  <string name="talkback_suspend_dialog_title">ใช้ SandFly ต่อเพื่อใช้งานแป้นพิมพ์อักษรเบรลล์</string>
-  <string name="talkback_off_or_suspend_dialog_message">เมื่อ SandFly เปิดอยู่ คุณจะแตะหน้าจอเพื่อป้อนสัญลักษณ์อักษรเบรลล์ได้</string>
-  <string name="talkback_off_custom_gestures_dialog_title">เปิด SandFly เพื่อเปลี่ยนท่าทางสัมผัส</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly ปิดอยู่ โปรดเปิดเพื่อเปลี่ยนท่าทางสัมผัสแป้นพิมพ์อักษรเบรลล์</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">ไปที่การตั้งค่า</string>
+  <string name="sandfly_off_dialog_title">เปิด SandFly เพื่อใช้แป้นพิมพ์อักษรเบรลล์</string>
+  <string name="sandfly_off_dialog_positive_button">เปิดในการตั้งค่าการช่วยเหลือพิเศษ</string>
+  <string name="sandfly_suspend_dialog_title">ใช้ SandFly ต่อเพื่อใช้งานแป้นพิมพ์อักษรเบรลล์</string>
+  <string name="sandfly_off_or_suspend_dialog_message">เมื่อ SandFly เปิดอยู่ คุณจะแตะหน้าจอเพื่อป้อนสัญลักษณ์อักษรเบรลล์ได้</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">เปิด SandFly เพื่อเปลี่ยนท่าทางสัมผัส</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly ปิดอยู่ โปรดเปิดเพื่อเปลี่ยนท่าทางสัมผัสแป้นพิมพ์อักษรเบรลล์</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">ไปที่การตั้งค่า</string>
   <string name="reset_gestures_dialog_title">รีเซ็ตท่าทางสัมผัสทั้งหมดไหม</string>
   <string name="reset_gestures_dialog_message">ระบบจะรีเซ็ตท่าทางสัมผัสแป้นพิมพ์อักษรเบรลล์ทั้งหมดเป็นค่าเริ่มต้น</string>
   <string name="reset_gestures_dialog_positive_button">รีเซ็ต</string>
@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">อัปเดตตำแหน่งจุดขณะพิมพ์</string>
     <string name="title_pref_return_to_previous_keyboard">กลับไปใช้แป้นพิมพ์ก่อนหน้า</string>
     <string name="title_pref_keep_open_after_sending">เปิดแป้นพิมพ์ค้างไว้หลังจากส่ง</string>
+    <string name="title_pref_one_dot_at_a_time">สร้างเซลล์ทีละจุด</string>
+    <string name="one_handed_gestures_title">ท่าทางสัมผัสมือเดียว</string>
+    <string name="title_pref_orientation_lock_screen_away">การล็อกการวางแนวในโหมดหันหน้าจอออก</string>
+    <string name="title_pref_orientation_lock_tabletop">การล็อกการวางแนวในโหมดวางบนโต๊ะ</string>
+    <string name="orientation_lock_unlocked">ปลดล็อกแล้ว</string>
+    <string name="orientation_lock_rotation">การหมุนหน้าจอ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ประกาศคำแนะนำการเติมข้อความอัตโนมัติ</string>
+    <string name="no_field_suggestions_announcement">ไม่มีคำแนะนำการเติมข้อความอัตโนมัติ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">คำแนะนำการเติมข้อความอัตโนมัติ %d รายการ</item>
+    </plurals>
 </resources>

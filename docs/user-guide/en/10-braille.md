@@ -196,7 +196,7 @@ In **Braille** > **Braille keyboard**:
 - **Say "Submitting text"**: announces "Submitting text" when you submit text with a two-finger swipe up. On by default.
 - **Keep the keyboard open after sending**: the braille keyboard stays open after Submit text presses the send button next to the field. Off, it hides after every Submit text. Off by default.
 - **Announce autocomplete suggestions**: announces the number of autocomplete suggestions of the app when it changes. On by default. See [](#braille-keyboard-suggestions).
-- **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
+- **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. **Switch to next keyboard** changes back to it too. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 
 The braille keyboard uses the same vibration effects as the rest of SandFly. Submitting text vibrates as closing or switching the keyboard does. Deleting in an empty field plays a soft vibration that fades out.
@@ -321,6 +321,7 @@ The **General** group has:
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Show captions on braille display**: shows captions of videos and other media.
 - **Displays from other apps**: see [](#braille-displays-other-apps).
+- **Apps that use the braille display**: see [](#braille-display-for-apps).
 - **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium** or **Long**), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5, 7 and 8.
 
 The **Navigate to braille display settings** command, in the **Braille** group of **Commands**, opens these settings. The keyboard shortcuts **Switch between contracted (grade 2) and uncontracted (grade 1)** and **Show or hide on-screen braille for connected braille displays** change the braille grade and **Show braille output on screen** from a physical keyboard. See [](#appendix-keyboard-shortcuts).
@@ -336,7 +337,7 @@ If the keys already run another command, a dialog offers to move them to the new
 
 **SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. Commands without keys on the connected display are listed with "No keys".
 
-Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays. Keys without Space still type their dots in text fields.
+Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays. Keys without Space still type their dots in text fields. Enter and dot 8 alone start a new line in fields with several lines, such as message fields; in other fields, such as search fields, they press Enter.
 
 On EuroBraille displays, Space with dot 2, 3, 5 or 6, and Backspace with dots, run nothing until you assign them a command. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, and left and right on it pan. On the left joystick, left and right move by character, and up and down by word.
 
@@ -350,6 +351,16 @@ A display connected through Bluetooth or USB comes first. SandFly uses a display
 
 For developers, the API is described in [](#api-braille-display).
 
+#### Apps that use the braille display {#braille-display-for-apps}
+
+An app can use the connected braille display with a BRLTTY of its own, such as LinDeck, which gives the display to the screen reader of its Linux desktop. While the app has the display, SandFly doesn't use it, and the app receives the display's keys as BRLTTY on a computer does, with the key bindings of its own screen reader.
+
+SandFly lends the display to an app only after you allow it. The first time an app asks, SandFly shows the notification "Allow" (app) "to use your braille display?". It opens a warning that the app will receive every key pressed on the display, including what you type. Choose **Allow** or **Don't allow**. **Braille** > **Braille display** > **Apps that use the braille display** lists these apps, to allow or stop allowing each one.
+
+SandFly takes the display back when the app gives it back or stops, and while the device is locked.
+
+For developers, the API is described in [Using the braille display from another app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
+
 ### Braille dictionary and symbol dictionary {#braille-dictionaries}
 
 **Braille** > **Braille dictionary** changes text on a braille display, such as a symbol into a word, or text left off the display. Its entries are separate from the speech dictionary, which changes how text is spoken.
@@ -359,6 +370,6 @@ For developers, the API is described in [](#api-braille-display).
 3. Choose **Whole words only** or **Regular expression** if needed.
 4. Choose **All apps** or **Choose an app**.
 
-Entries apply in order. Text being typed and the screens of SandFly are shown as they are. **Export to file** and **Import from file** save and read the list.
+Entries apply in order. Text being typed and the speech, symbol and braille dictionary screens are shown as they are. **Export to file** and **Import from file** save and read the list.
 
 **Braille** > **Symbol dictionary** opens the same list as **Speech** > **Symbol dictionary**: symbols or sequences of symbols to replace in speech and on a braille display, such as a period replaced by a space. An entry matches its exact text anywhere, including directly after a word, and applies after the braille dictionary. See [](#speech).

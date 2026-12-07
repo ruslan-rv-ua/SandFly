@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Tastatură</string>
   <string name="not_enough_touch_points_dialog_title">Dispozitivul tău nu acceptă tastatura Braille</string>
   <string name="not_enough_touch_points_dialog_message">Dispozitivul tău nu acceptă destule puncte tactile. Pentru mai multe informații, contactează producătorul dispozitivului.</string>
-  <string name="talkback_off_dialog_title">Activează SandFly ca să folosești tastatura Braille</string>
-  <string name="talkback_off_dialog_positive_button">Activează în setările de accesibilitate</string>
-  <string name="talkback_suspend_dialog_title">Reia SandFly ca să folosești tastatura Braille</string>
-  <string name="talkback_off_or_suspend_dialog_message">Când SandFly este activat, poți atinge ecranul ca să introduci simboluri Braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Activează SandFly pentru a schimba gestul</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly este dezactivat. Activează-l ca să schimbi gesturile pentru tastatura Braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Accesează Setările</string>
+  <string name="sandfly_off_dialog_title">Activează SandFly ca să folosești tastatura Braille</string>
+  <string name="sandfly_off_dialog_positive_button">Activează în setările de accesibilitate</string>
+  <string name="sandfly_suspend_dialog_title">Reia SandFly ca să folosești tastatura Braille</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Când SandFly este activat, poți atinge ecranul ca să introduci simboluri Braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Activează SandFly pentru a schimba gestul</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly este dezactivat. Activează-l ca să schimbi gesturile pentru tastatura Braille.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Accesează Setările</string>
   <string name="reset_gestures_dialog_title">Resetezi toate gesturile?</string>
   <string name="reset_gestures_dialog_message">Toate gesturile pentru tastatura Braille vor fi resetate la valorile prestabilite</string>
   <string name="reset_gestures_dialog_positive_button">Resetează</string>
@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Actualizează pozițiile punctelor în timpul tastării</string>
     <string name="title_pref_return_to_previous_keyboard">Revino la tastatura anterioară</string>
     <string name="title_pref_keep_open_after_sending">Păstrează tastatura deschisă după trimitere</string>
+    <string name="title_pref_one_dot_at_a_time">Construiește celulele punct cu punct</string>
+    <string name="one_handed_gestures_title">Gesturi cu o mână</string>
+    <string name="title_pref_orientation_lock_screen_away">Blocarea orientării în modul cu ecranul spre exterior</string>
+    <string name="title_pref_orientation_lock_tabletop">Blocarea orientării în modul pe masă</string>
+    <string name="orientation_lock_unlocked">Deblocată</string>
+    <string name="orientation_lock_rotation">Rotirea ecranului %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Anunță sugestiile de completare automată</string>
+    <string name="no_field_suggestions_announcement">Nicio sugestie de completare automată</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d sugestie de completare automată</item>
+        <item quantity="few">%d sugestii de completare automată</item>
+        <item quantity="other">%d de sugestii de completare automată</item>
+    </plurals>
 </resources>

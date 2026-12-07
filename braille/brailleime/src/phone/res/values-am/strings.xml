@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">የቁልፍ ሰሌዳ</string>
   <string name="not_enough_touch_points_dialog_title">የእርስዎ መሣሪያ የብሬይል ቁልፍ ሰሌዳን አይደግፍም</string>
   <string name="not_enough_touch_points_dialog_message">የእርስዎ መሣሪያ በቂ የንክኪ ነጥቦችን አይደግፍም። ተጨማሪ መረጃ ለማግኜት የመሣሪያዎን አምራች ያነጋግሩ።</string>
-  <string name="talkback_off_dialog_title">የብሬይል ቁልፍ ሰሌዳን ለመጠቀም SandFlyን ያብሩ</string>
-  <string name="talkback_off_dialog_positive_button">በተደራሽነት ቅንብሮች ውስጥ ያብሩ</string>
-  <string name="talkback_suspend_dialog_title">የብሬይል ቁልፍ ሰሌዳን ለመጠቀም SandFly ካቆመበት ይቀጥሉ</string>
-  <string name="talkback_off_or_suspend_dialog_message">SandFly ሲበራ የብሬይል ምልክቶችን ለማስገባት ማያ ገጽዎን መታ ማድረግ ይችላሉ።</string>
-  <string name="talkback_off_custom_gestures_dialog_title">የእጅ ምልክትን ለመቀየር SandFly ያብሩ</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly ጠፍቷል። የብሬይል ቁልፍ ሰሌዳ ምልክቶችን ለመለወጥ ያብሩት።</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">ወደ ቅንብሮች ሂድ</string>
+  <string name="sandfly_off_dialog_title">የብሬይል ቁልፍ ሰሌዳን ለመጠቀም SandFlyን ያብሩ</string>
+  <string name="sandfly_off_dialog_positive_button">በተደራሽነት ቅንብሮች ውስጥ ያብሩ</string>
+  <string name="sandfly_suspend_dialog_title">የብሬይል ቁልፍ ሰሌዳን ለመጠቀም SandFly ካቆመበት ይቀጥሉ</string>
+  <string name="sandfly_off_or_suspend_dialog_message">SandFly ሲበራ የብሬይል ምልክቶችን ለማስገባት ማያ ገጽዎን መታ ማድረግ ይችላሉ።</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">የእጅ ምልክትን ለመቀየር SandFly ያብሩ</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">SandFly ጠፍቷል። የብሬይል ቁልፍ ሰሌዳ ምልክቶችን ለመለወጥ ያብሩት።</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">ወደ ቅንብሮች ሂድ</string>
   <string name="reset_gestures_dialog_title">ሁሉም ምልክቶች ዳግም ይጀምሩ?</string>
   <string name="reset_gestures_dialog_message">ሁሉም የብሬይል ቁልፍ ሰሌዳ ምልክቶች ወደ ነባሪ ዳግም ይጀምራሉ</string>
   <string name="reset_gestures_dialog_positive_button">ዳግም አስጀምር</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">በሚተይቡበት ጊዜ የነጥብ አቀማመጦችን ያዘምኑ</string>
     <string name="title_pref_return_to_previous_keyboard">ወደ ቀዳሚው የቁልፍ ሰሌዳ ተመለስ</string>
     <string name="title_pref_keep_open_after_sending">ከመላክ በኋላ የቁልፍ ሰሌዳውን ክፍት አቆይ</string>
+    <string name="title_pref_one_dot_at_a_time">ሕዋሶችን በአንድ ነጥብ በአንድ ጊዜ ገንባ</string>
+    <string name="one_handed_gestures_title">የአንድ እጅ የእጅ ምልክቶች</string>
+    <string name="title_pref_orientation_lock_screen_away">በማያ ገጽ-ወደ-ውጭ ሁነታ የአቅጣጫ ቁልፍ</string>
+    <string name="title_pref_orientation_lock_tabletop">በጠረጴዛ ላይ ሁነታ የአቅጣጫ ቁልፍ</string>
+    <string name="orientation_lock_unlocked">አልተቆለፈም</string>
+    <string name="orientation_lock_rotation">የማያ ገጽ ማሽከርከር %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">የራስ-ሙላ አስተያየቶችን አሳውቅ</string>
+    <string name="no_field_suggestions_announcement">ምንም የራስ-ሙላ አስተያየቶች የሉም</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d የራስ-ሙላ አስተያየት</item>
+        <item quantity="other">%d የራስ-ሙላ አስተያየቶች</item>
+    </plurals>
 </resources>

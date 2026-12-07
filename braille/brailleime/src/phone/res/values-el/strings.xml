@@ -101,13 +101,13 @@
   <string name="bk_pref_category_title_keyboard">Πληκτρολόγιο</string>
   <string name="not_enough_touch_points_dialog_title">Η συσκευή σας δεν υποστηρίζει πληκτρολόγιο μπράιγ</string>
   <string name="not_enough_touch_points_dialog_message">Η συσκευή σας δεν υποστηρίζει αρκετά σημεία επαφής. Για περισσότερες πληροφορίες, επικοινωνήστε με τον κατασκευαστή της συσκευής σας.</string>
-  <string name="talkback_off_dialog_title">Ενεργοποιήστε το SandFly για χρήση πληκτρολογίου μπράιγ</string>
-  <string name="talkback_off_dialog_positive_button">Ενεργοποιήστε το στις ρυθμίσεις προσβασιμότητας.</string>
-  <string name="talkback_suspend_dialog_title">Συνέχιση του SandFly για χρήση πληκτρολογίου μπράιγ</string>
-  <string name="talkback_off_or_suspend_dialog_message">Όταν το SandFly είναι ενεργοποιημένο, μπορείτε να πατήσετε στην οθόνη για εισαγωγή συμβόλων μπράιγ.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Ενεργοποίηση του SandFly για αλλαγή κίνησης</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Το SandFly είναι απενεργοποιημένο. Ενεργοποιήστε το για να αλλάξετε τις κινήσεις πληκτρολογίου μπράιγ.</string>
-  <string name="talkback_off_custom_gestures_dialog_positive_button">Μετάβαση στις Ρυθμίσεις</string>
+  <string name="sandfly_off_dialog_title">Ενεργοποιήστε το SandFly για χρήση πληκτρολογίου μπράιγ</string>
+  <string name="sandfly_off_dialog_positive_button">Ενεργοποιήστε το στις ρυθμίσεις προσβασιμότητας.</string>
+  <string name="sandfly_suspend_dialog_title">Συνέχιση του SandFly για χρήση πληκτρολογίου μπράιγ</string>
+  <string name="sandfly_off_or_suspend_dialog_message">Όταν το SandFly είναι ενεργοποιημένο, μπορείτε να πατήσετε στην οθόνη για εισαγωγή συμβόλων μπράιγ.</string>
+  <string name="sandfly_off_custom_gestures_dialog_title">Ενεργοποίηση του SandFly για αλλαγή κίνησης</string>
+  <string name="sandfly_off_custom_gestures_dialog_message">Το SandFly είναι απενεργοποιημένο. Ενεργοποιήστε το για να αλλάξετε τις κινήσεις πληκτρολογίου μπράιγ.</string>
+  <string name="sandfly_off_custom_gestures_dialog_positive_button">Μετάβαση στις Ρυθμίσεις</string>
   <string name="reset_gestures_dialog_title">Επαναφορά όλων των κινήσεων;</string>
   <string name="reset_gestures_dialog_message">Θα γίνει επαναφορά όλων των κινήσεων πληκτρολογίου μπράιγ στις προεπιλογές</string>
   <string name="reset_gestures_dialog_positive_button">Επαναφορά</string>
@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Ενημέρωση θέσεων κουκκίδων κατά την πληκτρολόγηση</string>
     <string name="title_pref_return_to_previous_keyboard">Επιστροφή στο προηγούμενο πληκτρολόγιο</string>
     <string name="title_pref_keep_open_after_sending">Διατήρηση του πληκτρολογίου ανοιχτού μετά την αποστολή</string>
+    <string name="title_pref_one_dot_at_a_time">Δημιουργία κελιών μία κουκκίδα τη φορά</string>
+    <string name="one_handed_gestures_title">Κινήσεις με ένα χέρι</string>
+    <string name="title_pref_orientation_lock_screen_away">Κλείδωμα προσανατολισμού, οθόνη προς τα έξω</string>
+    <string name="title_pref_orientation_lock_tabletop">Κλείδωμα προσανατολισμού σε επιτραπέζια λειτουργία</string>
+    <string name="orientation_lock_unlocked">Ξεκλείδωτο</string>
+    <string name="orientation_lock_rotation">Περιστροφή οθόνης %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Ανακοίνωση προτάσεων αυτόματης συμπλήρωσης</string>
+    <string name="no_field_suggestions_announcement">Καμία πρόταση αυτόματης συμπλήρωσης</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d πρόταση αυτόματης συμπλήρωσης</item>
+        <item quantity="other">%d προτάσεις αυτόματης συμπλήρωσης</item>
+    </plurals>
 </resources>
