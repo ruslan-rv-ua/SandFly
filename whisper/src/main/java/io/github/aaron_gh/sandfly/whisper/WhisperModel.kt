@@ -37,28 +37,72 @@ private constructor(
   private val transcribeLock = Any()
   private val handleLock = Any()
 
+  // The audio of the last successful [detectLanguage], until the next [transcribe], [cancel] or
+  // [close]: whisper.cpp still holds its mel spectrogram and encoder output.
+  @Volatile private var detectedSamples: FloatArray? = null
+
+  /** Whether the model knows more languages than English. */
+  val multilingual: Boolean = native.nativeIsMultilingual(handle)
+
+  /**
+   * The probability that the speech in [samples] is in each of [languages], two-letter codes, in
+   * their order, or -1 for one the model doesn't know; null when detection failed or was cancelled.
+   * Starts a transcription: [transcribe] of the same audio follows with `detected` true.
+   * [shortContext] is as for [transcribe].
+   */
+  fun detectLanguage(
+    samples: FloatArray,
+    languages: List<String>,
+    threads: Int,
+    shortContext: Boolean = false,
+  ): FloatArray? =
+    synchronized(transcribeLock) {
+      val current = synchronized(handleLock) { handle }
+      check(current != 0L) { "Closed" }
+      val ids = IntArray(languages.size) { native.nativeLanguageId(languages[it]) }
+      val context = if (shortContext) audioContext(samples.size) else 0
+      detectedSamples = null
+      native.nativeDetectLanguage(current, samples, ids, threads, context)?.also {
+        detectedSamples = samples
+      }
+    }
+
   /**
    * The text spoken in [samples], 16 kHz mono audio from -1 to 1. [language] is a two-letter code,
    * or "auto" to detect it. With [shortContext], for models fine-tuned for it, the encoder takes
-   * only as much audio as was spoken rather than 30 seconds. Returns null when cancelled.
+   * only as much audio as was spoken rather than 30 seconds. [detected] is true after
+   * [detectLanguage] of the same audio, so that a [cancel] since then holds and the first 30
+   * seconds, or the shorter context, aren't encoded again. Returns null when cancelled.
    */
   fun transcribe(
     samples: FloatArray,
     language: String,
     threads: Int,
     shortContext: Boolean = false,
+    detected: Boolean = false,
   ): String? =
     synchronized(transcribeLock) {
       val current = synchronized(handleLock) { handle }
       check(current != 0L) { "Closed" }
       val context = if (shortContext) audioContext(samples.size) else 0
+      val detectedAudio = detected && samples === detectedSamples
+      detectedSamples = null
       val bytes =
-        native.nativeTranscribe(current, samples, language, threads, context) ?: return null
+        native.nativeTranscribe(
+          current,
+          samples,
+          language,
+          threads,
+          context,
+          clearCancel = !detected,
+          detectedAudio = detectedAudio,
+        ) ?: return null
       String(bytes, Charsets.UTF_8).trim()
     }
 
   /** Stops [transcribe], which then returns null. */
   fun cancel() {
+    detectedSamples = null
     synchronized(handleLock) { if (handle != 0L) native.nativeCancel(handle) }
   }
 

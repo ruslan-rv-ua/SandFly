@@ -27,16 +27,24 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 - **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service for descriptions, or to the on-device model, for a full description.
 - **AI service for descriptions**: the AI service and model that describe images and screens, answer questions about them and describe the camera view in Live recognition. See [](#descriptions-service-per-use).
 - **Automatic descriptions for text in images**: SandFly reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
-- **Cyrillic text recognition**: downloads and deletes the text recognition models for languages written in Cyrillic, such as Russian, Ukrainian and Serbian. See [](#descriptions-cyrillic-text). Not on watches.
+- **Text recognition models**: downloads and deletes the text recognition models for languages written in Cyrillic, Arabic, Hebrew, Greek, Thai and other scripts. See [](#descriptions-text-models). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
 - **Take picture and describe** > **Framing guidance** (off by default) and **Turn on the torch when dark** (off by default): see [](#descriptions-take-picture-framing). Only on devices with a camera.
 
-### Cyrillic text recognition {#descriptions-cyrillic-text}
+### Text recognition models {#descriptions-text-models}
 
-Text recognition reads Cyrillic text with a model for the language, which you download first. SandFly uses the model of the speech language, or of the first phone language, that is written in Cyrillic. Without the model, only Latin letters are read, and SandFly says once that the model isn't downloaded.
+Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and Devanagari. For other scripts, it uses a model for the language, which you download first. Models are available for:
 
-1. Go to **Image and screen descriptions** > **Cyrillic text recognition**.
-2. Choose the language. Its model, a few megabytes, is downloaded, with the model of Latin letters the first time, so that text in both is read. On mobile data, a confirmation dialog opens first.
+- Cyrillic: Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Kyrgyz, Tajik, Mongolian, Tatar, and Uzbek and Azerbaijani in Cyrillic. Other languages written in Cyrillic use the Russian model.
+- Arabic script: Arabic, Persian, Urdu, Pashto, Sindhi and Uyghur.
+- Hebrew script: Hebrew and Yiddish.
+- Scripts of South and Southeast Asia: Bangla, Assamese, Punjabi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burmese, Tibetan, Dzongkha and Dhivehi.
+- Other scripts: Greek, Armenian, Georgian, Amharic, Tigrinya, Syriac, Cherokee and Inuktitut.
+
+SandFly uses the model of the speech language, or of the first phone language, that is written in one of these scripts. Without the model, only Latin letters are read, and SandFly says once that the model isn't downloaded.
+
+1. Go to **Image and screen descriptions** > **Text recognition models**.
+2. Choose the language. The size of its model is shown under it. The model is downloaded, with the model of Latin letters the first time, so that text in both is read. On mobile data, a confirmation dialog with the size opens first.
 
 To stop a download, choose the language again. To delete a model, choose a downloaded language, then **Delete**. The model of Latin letters is deleted with the last language.
 
@@ -60,6 +68,19 @@ Run **Describe screen**. SandFly takes a screenshot, sends it with the items on 
 To have the description read aloud without the window, run **Speak screen description** instead.
 
 **Describe screen** is available only in phone languages that it supports. Screenshots of secure windows, such as some banking apps, can't be taken.
+
+### Read the text in an image or on the screen {#descriptions-read-text}
+
+**Read text in image** reads the text in the focused item, and **Read text on screen** the text on the whole screen. SandFly takes a screenshot, recognizes the text on the phone and reads it, from top to bottom. Text in Cyrillic, Arabic, Hebrew, Greek, Thai and other scripts needs the model of the language. See [](#descriptions-text-models).
+
+The AI service for descriptions, SandFly Pro or the on-device model transcribes the screenshot instead:
+
+- when no text is recognized on the phone
+- first, when the speech language, the language of SandFly or the phone language is written in a script that isn't recognized on the phone: a script with a model that isn't downloaded, such as Arabic before its model is downloaded, or a script without a model
+
+SandFly plays progress sounds until the text is read. The screenshot is sent only after you have agreed to send images, for **Read text in image**, or screenshots, for **Read text on screen**: turn on **Detailed image descriptions**, or choose **Turn on** in the **Screen description** dialog. See [](#descriptions-set-up). With on-device AI, nothing is sent. When there is no text, or none of these can transcribe it, SandFly says "No text found".
+
+Both commands need Android 11 or later. Screenshots of secure windows, such as some banking apps, can't be taken.
 
 ### Ask questions about an image or the screen {#descriptions-questions}
 
@@ -87,6 +108,7 @@ These commands are in the **Image and screen descriptions** category in **Comman
 - **Take picture and describe**: takes a picture with the rear camera and describes it. See [](#descriptions-take-picture).
 - **Describe image**, **Speak image description** and **Ask about image**: describe the focused image in a window, describe it aloud, or answer a spoken question about it.
 - **Describe screen**, **Speak screen description** and **Ask about screen**: the same for the whole screen.
+- **Read text in image** and **Read text on screen**: read the text in the focused item or on the whole screen. See [](#descriptions-read-text).
 - **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Needs Android 11 or later. Secure windows are black in the screenshot.
 - **Report AI response**: opens a problem report with the last text an AI model gave, such as a description or an answer. See [](#help).
 
@@ -98,7 +120,7 @@ For default gestures and keyboard shortcuts, see [](#appendix-gestures) and [](#
 
 #### AI actions reading control {#descriptions-ai-actions}
 
-The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
+The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Read text in image**, **Read text on screen**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
 
 1. Choose the **AI actions** reading control.
 2. Swipe up or down to choose an action.
@@ -204,7 +226,9 @@ While **Use on-device AI** is on, **Describe image**, **Describe screen**, quest
 
 **Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. Experimental models may not work well.
 
-Some models support only some languages. For example, the **SmolVLM2** models support only English, and **LFM2.5-VL 450M** doesn't support Russian. When the phone language isn't supported by the model and the language is downloaded in **Translation** > **On-device languages**, SandFly translates questions into English on the phone and the answers back into the phone language, for **Describe image**, **Describe screen**, questions and Live recognition. Without the downloaded language, questions and answers go to the model untranslated. See [](#translation-on-device).
+**LFM3-VL 2B** replaces the **LFM2.5-VL** models, which are no longer in the list. When an LFM2.5-VL model is the chosen model, **Model** shows **LFM3-VL 2B**, and the downloaded LFM2.5-VL model describes images until **LFM3-VL 2B** is downloaded. SandFly then deletes the LFM2.5-VL model. **LFM3-VL 2B** needs about 6 GB of memory. On a phone with less, a downloaded **LFM2.5-VL 450M** or **LFM2.5-VL 1.6B** stays in use until you delete it in **Manage models**; without one, the default is the largest model that fits, such as **Qwen2-VL 2B** on a phone with 4 GB and **LLaVA-OneVision 0.5B** on a phone with 3 GB.
+
+Some models support only some languages. For example, the **SmolVLM2** models support only English, and **LFM3-VL 2B** doesn't support Dutch. When the phone language isn't supported by the model and the language is downloaded in **Translation** > **On-device languages**, SandFly translates questions into English on the phone and the answers back into the phone language, for **Describe image**, **Describe screen**, questions and Live recognition. Without the downloaded language, questions and answers go to the model untranslated. See [](#translation-on-device).
 
 While the model downloads, the item shows how far it is and the time left, and SandFly announces each quarter of the download and "Model downloaded" at the end. A notification shows the progress. Tap the item to stop; the download continues where it stopped when you start it again. SandFly checks the downloaded file and deletes it if it doesn't match the model.
 

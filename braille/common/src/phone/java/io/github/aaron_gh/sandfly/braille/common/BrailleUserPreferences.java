@@ -76,6 +76,8 @@ public class BrailleUserPreferences {
   private static final boolean SPEAK_SUBMITTING_DEFAULT = true;
   private static final boolean KEEP_OPEN_AFTER_SENDING_DEFAULT = false;
   private static final boolean ANNOUNCE_FIELD_SUGGESTIONS_DEFAULT = true;
+  private static final boolean WORD_SUGGESTIONS_DEFAULT = false;
+  private static final boolean NEXT_WORD_SUGGESTIONS_DEFAULT = false;
   private static final boolean RETURN_TO_PREVIOUS_KEYBOARD_DEFAULT = false;
   private static final boolean CAPITALIZE_SENTENCES_DEFAULT = false;
   private static final boolean QUICK_CALIBRATION_DEFAULT = true;
@@ -435,6 +437,44 @@ public class BrailleUserPreferences {
   }
 
   /**
+   * Reads whether the autocomplete suggestion gestures of the braille keyboard go through word
+   * suggestions for the word typed where the app shows no suggestions.
+   */
+  public static boolean readWordSuggestions(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_brailleime_word_suggestions),
+            WORD_SUGGESTIONS_DEFAULT);
+  }
+
+  /** Writes whether the braille keyboard has word suggestions. */
+  public static void writeWordSuggestions(Context context, boolean on) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_brailleime_word_suggestions), on)
+        .apply();
+  }
+
+  /**
+   * Reads whether word suggestions offer the words most likely to come next where no word is
+   * typed before the cursor.
+   */
+  public static boolean readNextWordSuggestions(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_brailleime_next_word_suggestions),
+            NEXT_WORD_SUGGESTIONS_DEFAULT);
+  }
+
+  /** Writes whether the braille keyboard has next word suggestions. */
+  public static void writeNextWordSuggestions(Context context, boolean on) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_brailleime_next_word_suggestions), on)
+        .apply();
+  }
+
+  /**
    * Reads whether the braille keyboard changes back to the previous keyboard when it's hidden or
    * its text field is left.
    */
@@ -478,6 +518,33 @@ public class BrailleUserPreferences {
         .edit()
         .putBoolean(context.getString(R.string.pref_brailleime_quick_calibration), quickCalibration)
         .apply();
+  }
+
+  /** The largest ignored edge of the braille keyboard, in millimeters. */
+  public static final int IGNORED_EDGE_MAX_MM = 30;
+
+  /**
+   * Reads the widths of the ignored edges of the braille keyboard, in millimeters, for the top,
+   * right, bottom and left edges as the user holds the device. 0 ignores none.
+   */
+  public static int[] readIgnoredEdgesMm(Context context) {
+    SharedPreferences prefs = getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME);
+    int[] keys = {
+      R.string.pref_brailleime_ignored_edge_top,
+      R.string.pref_brailleime_ignored_edge_right,
+      R.string.pref_brailleime_ignored_edge_bottom,
+      R.string.pref_brailleime_ignored_edge_left
+    };
+    int[] mm = new int[keys.length];
+    for (int i = 0; i < keys.length; i++) {
+      String value = prefs.getString(context.getString(keys[i]), "0");
+      try {
+        mm[i] = Math.max(0, Math.min(IGNORED_EDGE_MAX_MM, Integer.parseInt(value)));
+      } catch (NumberFormatException e) {
+        mm[i] = 0;
+      }
+    }
+    return mm;
   }
 
   /** Reads whether the braille keyboard dots move toward where the fingers land while typing. */

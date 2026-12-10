@@ -21,12 +21,15 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONObject
 
 /**
- * The actions scripts add to an item's Actions menu. [windowRoots] gives the top item of each app
- * window, top first, where a step finds a menu entry; [back] presses Back.
+ * The actions scripts add to an item's Actions menu, and those their reading controls list for an
+ * item. [windowRoots] gives the top item of each app window, top first, where a step finds a menu
+ * entry; [back] presses Back.
  */
 class ScriptItemActions(
   private val handler: Handler,
@@ -35,6 +38,8 @@ class ScriptItemActions(
   private val back: () -> Unit = {},
   /** Holds a touch on an item, passed through to the app; gives whether it was performed. */
   private val touchHold: (AccessibilityNodeInfoCompat) -> Boolean = { false },
+  /** Runs a SandFly command, as a macro's step does; gives whether it ran. */
+  private val runCommand: (String) -> Boolean = { false },
 ) {
   private class Offered(
     val node: AccessibilityNodeInfoCompat,
@@ -44,6 +49,10 @@ class ScriptItemActions(
 
   @Volatile private var scripts: List<ScriptRuntime> = emptyList()
   @Volatile private var offered: Offered? = null
+  // The actions each reading control of a running script last listed, by the key of the control.
+  private val controlOffers = ConcurrentHashMap<String, Offered>()
+  // The wait for the reading controls' lists of one gesture, which asks each control in turn.
+  private val controlWait = WaitBudget(WAIT_MS, BURST_MS, SystemClock::uptimeMillis)
 
   fun update(runtimes: List<ScriptRuntime>) {
     scripts =
@@ -51,11 +60,44 @@ class ScriptItemActions(
         HOOK in it.hooks && it.allowed(ScriptPermission.INPUT, ScriptRuntime.handlerName(HOOK))
       }
     offered = null
+    controlOffers.clear()
   }
 
   fun clear() {
     scripts = emptyList()
     offered = null
+    controlOffers.clear()
+  }
+
+  /**
+   * The actions the reading control [controlId] of [runtime] lists for [node], as its
+   * `sf.onReadingControl` handler gives them within [WAIT_MS] for all controls asked together. The
+   * list is kept for the same node for [REUSE_MS], and longer when the wait is used up.
+   */
+  fun ofControl(
+    runtime: ScriptRuntime,
+    controlId: String,
+    node: AccessibilityNodeInfoCompat,
+  ): List<ScriptItemAction> {
+    val key = ScriptActionControl.keyOf(runtime.id, controlId)
+    val now = SystemClock.uptimeMillis()
+    val kept = controlOffers[key]?.takeIf { it.node == node }
+    kept?.takeIf { now - it.time < REUSE_MS }?.let { return it.actions }
+    val wait = controlWait.left()
+    // The script's offer of a kept list stays until the control offers again.
+    if (wait <= 0 || ScriptThread.heldUpFor(WAIT_MS)) return kept?.actions.orEmpty()
+    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
+    val data = { jsonObject("id" to controlId, "node" to runtime.snapshotIfAllowed(copy)) }
+    return try {
+      handler
+        .await(wait, CONTROL_HOOK) {
+          if (runtime.isLoaded) offer(runtime, CONTROL_HOOK, data()) else emptyList()
+        }
+        .orEmpty()
+        .also { controlOffers[key] = Offered(node, now, it) }
+    } finally {
+      controlWait.spend(SystemClock.uptimeMillis() - now)
+    }
   }
 
   fun of(node: AccessibilityNodeInfoCompat, rules: ScriptRules): List<ScriptItemAction> {
@@ -118,16 +160,15 @@ class ScriptItemActions(
     if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
     return handler
-      .await(WAIT_MS, HOOK) { chain.filter { it.isLoaded }.flatMap { offer(it, copy) } }
+      .await(WAIT_MS, HOOK) {
+        chain.filter { it.isLoaded }.flatMap { offer(it, HOOK, jsonObject("node" to it.snapshotIfAllowed(copy))) }
+      }
       .orEmpty()
   }
 
-  private fun offer(
-    runtime: ScriptRuntime,
-    node: AccessibilityNodeInfoCompat,
-  ): List<ScriptItemAction> {
-    val data = jsonObject("node" to runtime.snapshotIfAllowed(node))
-    val result = runtime.dispatch(HOOK, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
+  /** The actions the script's [hook] gives for [data], each run by the script when chosen. */
+  private fun offer(runtime: ScriptRuntime, hook: String, data: JSONObject): List<ScriptItemAction> {
+    val result = runtime.dispatch(hook, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
     val offer = result.optInt("offer")
     val first = result.optJSONArray("first").strings().toSet()
     return result.optJSONArray("titles").strings().map { title ->
@@ -164,14 +205,36 @@ class ScriptItemActions(
 
   /**
    * Does the steps of [action] in order. A step waits up to [STEP_WAIT_MS] for its item, such as an
-   * entry of the menu the step before opened. When one isn't found, what the steps opened is closed
-   * with Back, and the step is logged at warning level, which problem reports include.
+   * entry of the menu the step before opened, or, after a command, which can open the notification
+   * shade or Quick Settings, as long as a macro's step waits. When one isn't found, what the steps
+   * opened is closed with Back, and the step is logged at warning level, which problem reports
+   * include. An action with a command it may not run does nothing.
    */
   private fun runSteps(runtime: ScriptRuntime, action: RuleItemAction, node: AccessibilityNodeInfoCompat) {
+    if (action.steps.any { step -> step.command?.let { !runtime.mayRunStepCommand(it, action.title) } == true }) {
+      feedback.playSound(R.raw.complete)
+      return
+    }
     // SandFly's Actions menu closes first; a long click under it would not reach the app.
     Thread.sleep(MENU_CLOSE_MS)
+    var afterCommand = false
     action.steps.forEachIndexed { index, step ->
-      val deadline = SystemClock.uptimeMillis() + STEP_WAIT_MS
+      val command = step.command
+      if (command != null) {
+        if (!runCommand(command)) {
+          ScriptLog.add(runtime.id, ScriptLog.Level.WARN, "${action.title}: step ${index + 1} didn't run $command")
+          Log.w(TAG, "Action of a rule stopped at step ${index + 1} of ${action.steps.size}: command not run")
+          feedback.playSound(R.raw.complete)
+          if (index > 0) back()
+          return
+        }
+        // The window the command opens appears; the next step waits for its item as well.
+        Thread.sleep(COMMAND_GAP_MS)
+        afterCommand = true
+        return@forEachIndexed
+      }
+      val deadline = SystemClock.uptimeMillis() + if (afterCommand) Macros.DEFAULT_TAP_TIMEOUT_MS else STEP_WAIT_MS
+      afterCommand = false
       var found: AccessibilityNodeInfoCompat?
       while (true) {
         found = step.targets.firstNotNullOfOrNull { query -> findForStep(node, step, index, query) }
@@ -234,17 +297,50 @@ class ScriptItemActions(
       ?: AccessibilityNodeInfoUtils.getRoot(node)?.let { query.firstIn(it, deadline) }
   }
 
+  /**
+   * A wait of [totalMs] shared by the requests that start within [burstMs] of the first, such as
+   * those of one gesture. Used on one thread.
+   */
+  internal class WaitBudget(
+    private val totalMs: Long,
+    private val burstMs: Long,
+    private val clock: () -> Long,
+  ) {
+    private var start = Long.MIN_VALUE / 2
+    private var left = totalMs
+
+    /** The time left to wait, starting a new burst when the last one is over. */
+    fun left(): Long {
+      val now = clock()
+      if (now - start >= burstMs) {
+        start = now
+        left = totalMs
+      }
+      return left
+    }
+
+    /** Takes [ms] off the time left. */
+    fun spend(ms: Long) {
+      left -= ms.coerceAtLeast(0)
+    }
+  }
+
   private companion object {
     const val TAG = "ScriptItemActions"
     const val HOOK = "actions"
+    const val CONTROL_HOOK = "controlActions"
     const val WAIT_MS = 50L
     const val LIMIT_MS = 250L
     const val REUSE_MS = 1000L
+    /** Requests this close to the first of a gesture's share its wait. */
+    const val BURST_MS = 300L
     const val FIND_LIMIT_MS = 1000L
     const val MAX_PARENTS = 6
     const val MENU_CLOSE_MS = 400L
     const val STEP_WAIT_MS = 2000L
     const val STEP_POLL_MS = 100L
+    /** As long as a macro waits after a command before its next step. */
+    const val COMMAND_GAP_MS = 300L
   }
 }
 

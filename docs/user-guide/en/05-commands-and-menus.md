@@ -8,7 +8,7 @@ For gestures and gesture profiles, see [](#gestures). For keyboard shortcuts and
 
 **Commands** in SandFly settings lists every command, in categories. Each category opens the list of its commands. Under the name of a command, SandFly lists the gestures and the keyboard shortcut that run it.
 
-**Search commands**, at the top of the screen, stays in place while the list scrolls. As you type, the list shows the commands of every category that have each word you typed in their names, also inside a word, with the category under each name. Names that start with what you typed come first. Case and accents are ignored. SandFly says how many commands it found. Clear the field to see the categories again.
+**Search commands**, at the top of the screen, stays in place while the list scrolls. As you type, the list shows the commands of every category that have each word you typed in their names, also inside a word, with the category under each name. Names that start with what you typed come first. Case and accents are ignored. SandFly says how many commands it found. The **Search** key of the keyboard closes the keyboard. Clear the field to see the categories again.
 
 The list holds only the commands that the device supports. For example, commands that need Android 11 or later, a vibrator or a braille display aren't listed on devices without them.
 
@@ -26,13 +26,13 @@ Commands and SandFly menu items that open a settings screen, such as **Speech hi
 - **Place markers**: next and previous marker, **Return from marker**, **Set marker**, **Delete marker**, **Delete all markers on this screen**, **Manage place markers**, and **Go to marker** and **Set marker** for each number from 1 to 10. See [](#reading-place-markers).
 - **Web**: **Turn browse mode on or off**, lists of headings, landmarks, links, controls and tables, and the address of a link or page. See [](#web).
 - **Reading**: **Read from top**, **Read from focused item**, **Read from focused item by reading control**, repeat, spell and translate the last spoken phrase, **Speech history**, **Speak status**, **Speak position**, **Speak coordinates**, **Read new items in this list**, the date and time, the battery level, **Say caller** and the window title.
-- **Speech**: **Pause or resume speech**, **Turn speech on or off**, speech rate, pitch and volume, spoken language, voice profiles, punctuation, keyboard echo, **Turn speech dictionary on or off**, **Use voice effects**, **Audio ducking** and **Vibration feedback**.
+- **Speech**: **Pause or resume speech**, **Turn speech on or off**, speech rate, pitch and volume, spoken language, voice profiles, punctuation, keyboard echo, **Turn speech dictionary on or off**, **Speech on earpiece**, **Use voice effects**, **Audio ducking** and **Vibration feedback**.
 - **Reading controls**: next and previous reading control, **First reading control**, **Move reading control down or forward** and **Move reading control up or backward**, **Write the letter of a reading control**, next and previous reading control list, and a **Set reading control to** command for each reading control in the list. See [](#commands-reading-controls).
 - **Text editing**: selection mode, cursor movement, select all, copy, cut, paste, **Clipboard history**, **Editing menu**, **Submit text**, **New line**, **Clear text**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Translate text field**, **Copy last spoken phrase**, **Add last spoken phrase to clipboard**, **Copy text from screen**, **Continuous copy**, **Granular editing**, **Spelling / grammar suggestions**, **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Turn braille input on or off**, **Next word suggestion**, **Previous word suggestion**, **Type word suggestion**, **Dictate**, **Start voice editing**, **Switch keyboard** and **Previous keyboard**. See [](#typing).
 - **System actions**: **Home**, **Back**, **Overview**, previous and next app, **Go to last app**, **Take screenshot**, **Answer call**, **End call**, **Split screen**, notifications, Quick Settings, **Lock screen**, **Power menu**, **Restart phone**, **Power off phone**, **All apps**, the accessibility shortcut, magnification, color inversion, **Write an app's name to open it**, **Type an app's name in braille to open it**, and **Start voice command**.
 - **Media and volume**: play or pause, next and previous track, rewind, fast forward, and volume.
 - **Notifications**: read notifications, read the last notification again, stop reading, and turn notification speech and time announcements on or off. See [](#notifications).
-- **Image and screen descriptions**: **Take picture and describe**, **Describe image**, **Describe screen**, their **Speak** and **Ask about** versions, **Share image of focused item**, **Share screenshot** and **Report AI response**. With SandFly Pro, also the screen recognition commands. See [](#descriptions).
+- **Image and screen descriptions**: **Take picture and describe**, **Describe image**, **Describe screen**, their **Speak** and **Ask about** versions, **Read text in image**, **Read text on screen**, **Share image of focused item**, **Share screenshot** and **Report AI response**. With SandFly Pro, also the screen recognition commands. See [](#descriptions).
 - **Live recognition**: a command for each Live recognition mode, and **Stop Live recognition**.
 - **Braille**: **Switch to braille keyboard**, **Braille commands**, **Find text**, braille command profiles, and braille display commands. See [](#braille).
 - **SandFly**: **Pause SandFly**, **Hide or show screen**, **Keep screen on or allow screen timeout**, **Show the focus indicator**, **Screen search**, gesture and settings profiles, **Gestures for this app**, **List gestures**, **List gestures in this app**, **Quick Tasks**, **Turn BlackBerry mode on or off**, **Turn arrow key navigation on or off**, **Lock or unlock touch**, **Turn explore by touch on or off**, **Turn all scripts on or off**, **Script commands**, **Verbosity**, **Turn off SandFly**, **Open tutorial**, **Practice gestures** and **Turn keyboard practice on or off**. With SandFly Pro, also **Start or stop AI agent task**.
@@ -126,7 +126,9 @@ Some items appear only when they apply to the focused item or the screen:
 
 #### Circle menu {#commands-circle-menu}
 
-**SandFly menu** > **Circle menu** shows the SandFly menu as a circle in the middle of the screen. Each item is a slice of the screen around the middle. Slide your finger to an item and lift it to choose the item, or lift in the middle of the circle to close the menu. An item that opens more items shows them in a new circle. Off by default.
+**SandFly menu** > **Circle menu** shows the SandFly menu as a circle. Each item is a slice of the screen around the middle of the circle. Slide your finger to an item and lift it to choose the item, or lift in the middle of the circle to close the menu. An item that opens more items shows them in a new circle at the same place. Off by default.
+
+The middle of the circle is where the gesture that opened the menu ended; for a gesture with more than one finger, the point between the fingers. Near an edge of the screen, the circle moves only as far as needed to stay clear of the status bar, the navigation bar and the camera cutout. A menu opened with a keyboard, a braille display or a voice command, or on Android 12 and earlier, opens in the middle of the screen.
 
 If you open the menu with a gesture that ends with your fingers on the screen, such as a double-tap and hold, slide those fingers to an item and lift them. The place where your fingers were is the middle of the circle.
 
@@ -135,8 +137,8 @@ If you open the menu with a gesture that ends with your fingers on the screen, s
 The SandFly menu is a list of commands and submenus. Any command can be in it.
 
 1. In SandFly settings, choose **SandFly menu**.
-2. Choose **Add command**. The commands are listed by category. Categories are collapsed; double-tap a category to expand it.
-3. Double-tap a command. SandFly adds it at the end of the menu and announces "added". The command leaves the list, and focus stays in the category.
+2. Choose **Add command**. The commands are listed by category. Categories are collapsed; double-tap a category to expand it. To find a command by name, type in the **Search** field at the top.
+3. Double-tap a command. SandFly adds it at the end of the menu and announces "added". The command leaves the list, and focus stays in the category, or, among the commands that **Search** found, moves to the next one.
 
 You can also add a command from its screen in **Commands**, with **Add to SandFly menu**. See [](#commands-assign).
 
@@ -146,6 +148,8 @@ To add a submenu, choose **Add submenu** and enter its name. Choose the submenu 
 
 - **Open**: opens a submenu.
 - **Move up** and **Move down**: move the item one place.
+- **Move to top** and **Move to bottom**: move the item to the first or last place.
+- **Move before…**: lists the other items, and moves the item right before the one you choose.
 - **Move to**: moves the item to the end of another menu or submenu, named by its path, such as "SandFly menu > Reading". A command already there isn't added twice.
 - **Rename** and **Delete**: rename or delete a submenu. Deleting a submenu deletes everything in it.
 - **Remove**: removes a command from the menu.
@@ -186,7 +190,7 @@ Reading controls change what swipe up and swipe down do, such as moving by words
 
 The screen has these groups:
 
-- **Current**: the reading controls in the list, in order. Choose a control for **Move up**, **Move down** and **Remove**, which are also accessibility actions on the control.
+- **Current**: the reading controls in the list, in order. Choose a control for **Move up**, **Move down**, **Move to top**, **Move to bottom**, **Move before…** and **Remove**, which are also accessibility actions on the control. **Move before…** lists the other controls and moves the control right before the one you choose.
 - **Options**: the settings of the screen. See [](#commands-reading-control-options).
 - **Not in reading controls**: the reading controls that aren't in the list, in groups. Double-tap a control to add it at the end of **Current**. Groups are collapsed until you double-tap them.
 
@@ -208,10 +212,11 @@ When you change the reading control or its value with a gesture, SandFly also sh
 - **Display**: **Hide screen**, **Brightness**, and **Tablet held up faces away**, for the braille keyboard on a tablet or an unfolded phone.
 - **Touch**: **Focus delay**, **Typing focus delay**, **Lift to activate** and **Gesture profile**.
 - **Custom reading controls**: the reading controls that you make. See [](#commands-custom-reading-controls).
+- **Scripts**: the reading controls of turned on scripts that list actions for the focused item, named "Script name: control". Each is offered only while its script runs, for items it has actions for. With one selected, swipe up or down to choose an action, then double-tap to run it.
 
-By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions** and **Brightness**. Scripts can add reading controls of their own, which follow the list.
+By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions** and **Brightness**. Scripts can add reading controls of their own, which follow the list, except those under **Scripts**, which take their place in it.
 
-**Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, **Live recognition**, **AI actions** and custom reading controls need Android 11 or later.
+**Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, **Live recognition**, **AI actions**, custom reading controls and the reading controls under **Scripts** need Android 11 or later.
 
 Some controls have options, which follow the control in **Current** and are hidden while it isn't in the list:
 
@@ -257,6 +262,6 @@ Each list adds two commands to the **Reading control lists** category: **Next it
 
 #### AI actions {#commands-ai-actions}
 
-The **AI actions** reading control holds the AI commands: **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. Swipe up or down to choose a command, then double-tap to run it. The control offers only the commands that the device and the AI services settings support, and isn't shown when there are none.
+The **AI actions** reading control holds the AI commands: **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Read text in image**, **Read text on screen**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. Swipe up or down to choose a command, then double-tap to run it. The control offers only the commands that the device and the AI services settings support, and isn't shown when there are none.
 
 **AI actions to include**, after **AI actions** in **Current**, chooses which commands the control offers. All are included until you change it. For the commands, see [](#descriptions) and [](#pro).

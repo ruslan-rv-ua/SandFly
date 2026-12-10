@@ -61,6 +61,7 @@ class ManifestParser(private val strict: Boolean) {
       commands = commands(obj.optJSONArray("commands"), permissions),
       navigation = navigation(obj.optJSONArray("navigation"), permissions),
       json = obj.toString(),
+      readingControls = readingControls(obj.optJSONArray("readingControls"), permissions),
       onDemand = obj.optBoolean("onDemand", false),
       keepLoaded = obj.optBoolean("keepLoaded", false),
     ).also {
@@ -80,9 +81,12 @@ class ManifestParser(private val strict: Boolean) {
   private fun checkOnDemand(manifest: ScriptManifest) {
     manifestCheck(manifest.commands.isNotEmpty()) { "An onDemand script needs commands" }
     manifestCheck(
-      manifest.apps.isEmpty() && manifest.rules.isEmpty() && manifest.navigation.isEmpty()
+      manifest.apps.isEmpty() &&
+        manifest.rules.isEmpty() &&
+        manifest.navigation.isEmpty() &&
+        manifest.readingControls.isEmpty()
     ) {
-      "An onDemand script can't have apps, rules or navigation"
+      "An onDemand script can't have apps, rules, navigation or readingControls"
     }
     manifestCheck(manifest.commands.all { it.bindings.isEmpty() }) {
       "An onDemand script's commands have only id and title"
@@ -323,14 +327,22 @@ class ManifestParser(private val strict: Boolean) {
   /**
    * A step of the action [title]: { click = query, where = 'item' or 'screen' }, or longClick,
    * focus, scrollForward or scrollBackward; a list of queries are alternatives, the first found
-   * used.
+   * used. { command = id } runs a SandFly command.
    */
   private fun actionStep(title: String, json: JSONObject): RuleItemAction.Step {
     val verbs = RuleItemAction.Verb.entries.filter { it != RuleItemAction.Verb.SPEAK }
+    if (json.has(COMMAND_STEP)) {
+      json.allowOnly(setOf(COMMAND_STEP), "command step")
+      val command = json.opt(COMMAND_STEP) as? String
+      manifestCheck(!command.isNullOrBlank() && command.length <= MAX_COMMAND_ID) {
+        "command in a step of the action $title is the id of a command, as sf.commands.list() gives it"
+      }
+      return RuleItemAction.Step.command(command!!)
+    }
     json.allowOnly(verbs.map { it.key }.toSet() + "where", "step")
     val verb =
       verbs.singleOrNull { json.has(it.key) }
-        ?: manifestError("A step of the action $title needs one of ${verbs.joinToString { it.key }}")
+        ?: manifestError("A step of the action $title needs one of ${(verbs.map { it.key } + COMMAND_STEP).joinToString()}")
     val onScreen =
       when (val where = json.opt("where")) {
         null, JSONObject.NULL, "item" -> false
@@ -437,6 +449,24 @@ class ManifestParser(private val strict: Boolean) {
     }
   }
 
+  private fun readingControls(
+    array: JSONArray?,
+    permissions: Set<ScriptPermission>,
+  ): List<ScriptActionControl> {
+    val list = array.objects("reading control", MAX_NAVIGATION)
+    manifestCheck(list.isEmpty() || ScriptPermission.INPUT in permissions) {
+      "readingControls needs the input permission"
+    }
+    val ids = HashSet<String>()
+    return list.map { json ->
+      json.allowOnly(READING_CONTROL_KEYS, "reading control")
+      ScriptActionControl(
+        uniqueKey(json.requiredString("id"), ids, "Reading control ids"),
+        json.requiredString("title"),
+      )
+    }
+  }
+
   private fun uniqueKey(key: String, seen: MutableSet<String>, what: String): String =
     key.also {
       manifestCheck(KEY_PATTERN.matches(it) && seen.add(it)) {
@@ -484,6 +514,8 @@ class ManifestParser(private val strict: Boolean) {
     const val MAX_MATCH_RULES = 100
     const val MAX_RULE_ACTIONS = 10
     private const val MAX_ACTION_STEPS = 10
+    private const val COMMAND_STEP = "command"
+    private const val MAX_COMMAND_ID = 200
     private const val MAX_SKIP_BUTTONS = 20
     private const val MAX_READ_PARTS = 12
     private const val MAX_PATH = 12
@@ -494,6 +526,7 @@ class ManifestParser(private val strict: Boolean) {
     const val MIN_LONG_PRESS_AFTER = 100
     const val MAX_LONG_PRESS_AFTER = 10_000
     val NAVIGATION_KEYS = setOf("title", "id", "match")
+    val READING_CONTROL_KEYS = setOf("id", "title")
     val BINDING_KEYS = listOf("gesture", "keys", "menu", "control")
     val RULE_KEYS =
       setOf(

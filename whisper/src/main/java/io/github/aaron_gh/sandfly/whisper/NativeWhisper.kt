@@ -22,6 +22,16 @@ internal interface NativeWhisper {
 
   fun nativeLanguageId(code: String): Int
 
+  fun nativeIsMultilingual(handle: Long): Boolean
+
+  fun nativeDetectLanguage(
+    handle: Long,
+    samples: FloatArray,
+    ids: IntArray,
+    threads: Int,
+    audioContext: Int,
+  ): FloatArray?
+
   fun nativeFree(handle: Long)
 
   fun nativeCancel(handle: Long)
@@ -32,6 +42,8 @@ internal interface NativeWhisper {
     language: String,
     threads: Int,
     audioContext: Int,
+    clearCancel: Boolean,
+    detectedAudio: Boolean,
   ): ByteArray?
 }
 
@@ -45,6 +57,16 @@ internal object WhisperNative : NativeWhisper {
 
   external override fun nativeLanguageId(code: String): Int
 
+  external override fun nativeIsMultilingual(handle: Long): Boolean
+
+  external override fun nativeDetectLanguage(
+    handle: Long,
+    samples: FloatArray,
+    ids: IntArray,
+    threads: Int,
+    audioContext: Int,
+  ): FloatArray?
+
   external override fun nativeFree(handle: Long)
 
   external override fun nativeCancel(handle: Long)
@@ -55,6 +77,8 @@ internal object WhisperNative : NativeWhisper {
     language: String,
     threads: Int,
     audioContext: Int,
+    clearCancel: Boolean,
+    detectedAudio: Boolean,
   ): ByteArray?
 }
 
@@ -71,6 +95,16 @@ internal object WhisperOpenClNative : NativeWhisper {
 
   external override fun nativeLanguageId(code: String): Int
 
+  external override fun nativeIsMultilingual(handle: Long): Boolean
+
+  external override fun nativeDetectLanguage(
+    handle: Long,
+    samples: FloatArray,
+    ids: IntArray,
+    threads: Int,
+    audioContext: Int,
+  ): FloatArray?
+
   external override fun nativeFree(handle: Long)
 
   external override fun nativeCancel(handle: Long)
@@ -81,5 +115,7 @@ internal object WhisperOpenClNative : NativeWhisper {
     language: String,
     threads: Int,
     audioContext: Int,
+    clearCancel: Boolean,
+    detectedAudio: Boolean,
   ): ByteArray?
 }

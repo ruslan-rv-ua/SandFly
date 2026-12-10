@@ -23,8 +23,11 @@ import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.Conversation
+import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.ExperimentalApi
+import com.google.ai.edge.litertlm.ExperimentalFlags
 import io.github.aaron_gh.sandfly.screenreader.dictation.ModelRetention
 import java.io.File
 import java.util.concurrent.Executors
@@ -44,6 +47,8 @@ class LiteRtLmLocalLlm(
   private val npuLibraryDir: String? = null,
   /** The most tokens for a prompt plus its answer, or null to use what the model file says. */
   private val maxTokens: Int? = null,
+  /** Whether to turn off the thinking of a model whose template thinks by default. */
+  private val noThinking: Boolean = false,
   @Volatile var idleUnloadMs: Long = DEFAULT_IDLE_UNLOAD_MS,
   /** Runs before each load, and throws [LocalLlmMemoryException] to stop it. */
   private val beforeLoad: () -> Unit = {},
@@ -92,7 +97,7 @@ class LiteRtLmLocalLlm(
           if (jpeg != null) Contents.of(Content.ImageBytes(jpeg), Content.Text(prompt))
           else Contents.of(prompt)
         val answer =
-          loaded.createConversation().use { current ->
+          loaded.createConversation(conversationConfig()).use { current ->
             conversation = current
             if (isCancelled()) throw LocalLlmCancelledException()
             current.sendMessage(contents).toString()
@@ -154,6 +159,10 @@ class LiteRtLmLocalLlm(
     unloader.shutdown()
   }
 
+  private fun conversationConfig(): ConversationConfig =
+    if (noThinking) ConversationConfig(extraContext = mapOf("enable_thinking" to false))
+    else ConversationConfig()
+
   private fun loadEngine(): Engine {
     engine?.let {
       return it
@@ -174,10 +183,27 @@ class LiteRtLmLocalLlm(
         maxNumImages = 1,
         cacheDir = cacheDir,
       )
+    setNpuFlags(processor == OnDeviceAiSettings.Processor.NPU)
     return Engine(config).also {
       it.initialize()
       engine = it
     }
+  }
+
+  /**
+   * LiteRT-LM 0.20 turns the NPU's handwritten mask, KV-cache and per-layer embedding updates and
+   * NEON greedy sampling off for models without `LlmNpuExecutorMetadata`, such as the FastVLM
+   * Snapdragon files; 0.19 had them on for every model. They are set on for the NPU, as in 0.19,
+   * and back to the model's own settings otherwise. The flags are global and read when an engine
+   * is initialized.
+   */
+  @OptIn(ExperimentalApi::class)
+  private fun setNpuFlags(npu: Boolean) {
+    val value = if (npu) true else null
+    ExperimentalFlags.useHwMaskingForNpu = value
+    ExperimentalFlags.useHwCacheUpdateForNpu = value
+    ExperimentalFlags.useHwPleForNpu = value
+    ExperimentalFlags.enableNeonForNpuGreedySampling = value
   }
 
   private fun unload() {

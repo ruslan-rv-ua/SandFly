@@ -52,8 +52,9 @@ import kotlin.math.abs
  * of the top and bottom edges start anywhere along them. Before the first stage, a slide that moves
  * away from the edge more than a slop, and more than [MAX_ALONG_SIDEWAYS_RATIO] for each pixel along
  * it, is not the menu. The items divide the edge's length equally, from the top or from the left,
- * and the item is the one level with the finger. Moving more than [MENU_ZONE_FACTOR] edge zones away
- * from the edge leaves the menu, where lifting does nothing, and coming back returns to the items.
+ * and the item is the one level with the finger. Moving more than [MENU_ZONE_FACTOR] menu zones
+ * ([menuZonePx]) away from the edge leaves the menu, where lifting does nothing, and coming back
+ * returns to the items.
  * Slides along that edge, and scrolling along it, are not used, including from its corners.
  *
  * A menu for which [menuSlidesIn] is true goes in from its edge instead: the menu along the edge
@@ -62,8 +63,14 @@ import kotlin.math.abs
  * height for the top and bottom edges, beyond the first stage equally, from that edge
  * ([horizontalMenuItem]), so that each item has a fixed place: the first starts at the first stage
  * from the edge, and nearer the edge is the first item too. Moving more than [MENU_ZONE_FACTOR]
- * edge zones across the slide from where the menu took over leaves the menu. Slides along that
+ * menu zones across the slide from where the menu took over leaves the menu. Slides along that
  * edge, and scrolling along it, are used as when the edge is no menu.
+ *
+ * The menu of the left or right edge may be split into a top half and a bottom half
+ * ([menuTopHalfItems]), each with its own items. Along the edge, the top half's items divide the top
+ * half of the edge equally and the bottom half's the bottom half. A menu that goes in from the edge
+ * goes through the items of the half where the touch lands; a touch on a half without items is no
+ * menu. The items are counted from the first of the top half to the last of the bottom half.
  *
  * A finger that lands partly off the screen is reported at the screen's edge until enough of it is
  * on the screen, so a slide can stay at the edge, drifting sideways, for its first 100 ms or so.
@@ -86,7 +93,12 @@ class EdgeSwipeTracker(
   // Whether the menu of an edge goes in from the edge instead of along it. Asked only for an edge
   // that [menuItemCount] gives items.
   private val menuSlidesIn: (MenuEdge) -> Boolean = { false },
+  // How many of the items of a left or right edge menu are in its top half, the rest being in its
+  // bottom half, or [NOT_SPLIT]. Asked only for an edge that [menuItemCount] gives items.
+  private val menuTopHalfItems: (MenuEdge) -> Int = { NOT_SPLIT },
 ) {
+  /** The zone that leaving a menu counts in, [MENU_ZONE_FACTOR] of them from where it is. */
+  private var menuZonePx = edgeZonePx
 
   /** The edges that can be menus. [side] is true for the left and right edges. */
   enum class MenuEdge(val side: Boolean) {
@@ -126,6 +138,11 @@ class EdgeSwipeTracker(
     // The menu that this slide along an edge, or in from it, goes through, with its item count.
     val menu: MenuEdge? = null,
     val menuItems: Int = 0,
+    // For a menu that goes in from its edge, the index of its first item among those of the whole
+    // menu: that of the first item of the half the touch landed on.
+    val menuOffset: Int = 0,
+    // For a menu along its edge split into halves, the items of its top half, or [NOT_SPLIT].
+    val menuTopItems: Int = NOT_SPLIT,
   )
 
   /** Receives the stages and the end of a slide. */
@@ -210,6 +227,8 @@ class EdgeSwipeTracker(
   // finger is on.
   private var menuEdge: MenuEdge? = null
   private var menuItems = 0
+  private var menuOffset = 0
+  private var menuTopItems = NOT_SPLIT
   private var menuItem = NO_ITEM
   private var screenWidth = 0f
   private var screenHeight = 0f
@@ -232,6 +251,8 @@ class EdgeSwipeTracker(
     candidates.clear()
     menuEdge = null
     menuItems = 0
+    menuOffset = 0
+    menuTopItems = NOT_SPLIT
     menuItem = NO_ITEM
   }
 
@@ -327,8 +348,28 @@ class EdgeSwipeTracker(
       }
     // An edge that is a menu has no slides along it, not even from its corners, or, for a menu that
     // goes in from the edge, no slides in from it.
-    val sideMenuItems = sideEdge?.let(menuItemCount) ?: 0
+    var sideMenuItems = sideEdge?.let(menuItemCount) ?: 0
     val sideSlidesIn = sideEdge != null && sideMenuItems > 0 && menuSlidesIn(sideEdge)
+    val sideTopItems =
+      if (sideEdge != null && sideMenuItems > 0) {
+        menuTopHalfItems(sideEdge).takeIf { it in 0..sideMenuItems } ?: NOT_SPLIT
+      } else {
+        NOT_SPLIT
+      }
+    // A menu that goes in from a split edge has the items of the half the touch lands on; on a half
+    // without items, the edge is no menu for the touch.
+    var sideOffset = 0
+    var sideAlongTopItems = NOT_SPLIT
+    if (sideTopItems != NOT_SPLIT) {
+      if (!sideSlidesIn) {
+        sideAlongTopItems = sideTopItems
+      } else if (y < screenHeight / 2f) {
+        sideMenuItems = sideTopItems
+      } else {
+        sideOffset = sideTopItems
+        sideMenuItems -= sideTopItems
+      }
+    }
     val endMenuItems = endEdge?.let(menuItemCount) ?: 0
     val endSlidesIn = endEdge != null && endMenuItems > 0 && menuSlidesIn(endEdge)
     // In a corner, the top or bottom edge comes first, then slides in before slides along.
@@ -361,7 +402,16 @@ class EdgeSwipeTracker(
         // Like scrolling, the menu along a side edge is only away from the corners, which belong to
         // the top and bottom edges. The menu that goes in starts wherever the slide in does.
         if (sideSlidesIn || (!top && !bottom)) {
-          candidates.add(Candidate(candidate, listOf(1), menu = sideEdge, menuItems = sideMenuItems))
+          candidates.add(
+            Candidate(
+              candidate,
+              listOf(1),
+              menu = sideEdge,
+              menuItems = sideMenuItems,
+              menuOffset = sideOffset,
+              menuTopItems = sideAlongTopItems,
+            )
+          )
         }
         continue
       }
@@ -552,6 +602,8 @@ class EdgeSwipeTracker(
     stages = started.stages
     menuEdge = started.menu
     menuItems = started.menuItems
+    menuOffset = started.menuOffset
+    menuTopItems = started.menuTopItems
     menuLine = if (started.menu?.side == false) x else y
     debugLog(if (menuEdge != null) "started the menu" else "started")
     state = State.ACTIVE
@@ -577,7 +629,7 @@ class EdgeSwipeTracker(
 
   /**
    * Returns the menu item level with ([x], [y]): the edge's length divided equally among the items,
-   * from the top or the left. [NO_ITEM] once the finger is more than [MENU_ZONE_FACTOR] edge zones
+   * from the top or the left. [NO_ITEM] once the finger is more than [MENU_ZONE_FACTOR] menu zones
    * from the edge. A menu that goes in from its edge is the same turned a quarter: the screen's width
    * or height beyond the first stage, from its edge ([horizontalMenuItem]), and across the slide from
    * where it took over.
@@ -594,16 +646,17 @@ class EdgeSwipeTracker(
     val along = if (menu.side) y else x
     val length = if (menu.side) screenHeight else screenWidth
     if (!edge.along) {
-      if (abs(along - menuLine) > edgeZonePx * MENU_ZONE_FACTOR) {
+      if (abs(along - menuLine) > menuZonePx * MENU_ZONE_FACTOR) {
         return NO_ITEM
       }
       val across = if (menu.side) screenWidth else screenHeight
-      return horizontalMenuItem(fromEdge, menuItems, across, stageDistancesPx[0])
+      val item = horizontalMenuItem(fromEdge, menuItems, across, stageDistancesPx[0])
+      return if (item == NO_ITEM) NO_ITEM else menuOffset + item
     }
-    if (fromEdge > edgeZonePx * MENU_ZONE_FACTOR || length <= 0f) {
+    if (fromEdge > menuZonePx * MENU_ZONE_FACTOR) {
       return NO_ITEM
     }
-    return (along * menuItems / length).toInt().coerceIn(0, menuItems - 1)
+    return alongMenuItem(along, length, menuItems, menuTopItems)
   }
 
   private fun updateMenuItem(x: Float, y: Float) {
@@ -617,12 +670,16 @@ class EdgeSwipeTracker(
     listener.onEdgeMenuItem(menu, item, previous)
   }
 
-  /** Sets how far a slide goes in to its [first] stage, and on from there to its [second]. */
-  /** Sets how far from an edge of the screen a touch starts to be an edge gesture. */
-  fun setEdgeZone(px: Float) {
+  /**
+   * Sets how far from an edge of the screen a touch starts to be an edge gesture, [px], and the
+   * zone the distance for leaving a menu counts in, [menuPx].
+   */
+  fun setEdgeZone(px: Float, menuPx: Float = px) {
     edgeZonePx = px
+    menuZonePx = menuPx
   }
 
+  /** Sets how far a slide goes in to its [first] stage, and on from there to its [second]. */
   fun setStageDistances(first: Float, second: Float) {
     stageDistancesPx[0] = first
     stageDistancesPx[1] = first + second
@@ -653,11 +710,45 @@ class EdgeSwipeTracker(
     /** No menu item: the finger is away from the edge. */
     const val NO_ITEM = -1
 
+    /** A menu not split into a top half and a bottom half. */
+    const val NOT_SPLIT = -1
+
     /**
-     * How many edge zones from its edge the finger may move and stay in a menu. Further in, lifting
+     * The item, of [items], of a menu along an edge [length] long, at [along] from the top or the
+     * left. The length is divided equally among the items, or, when [topItems] is not [NOT_SPLIT],
+     * its first half among the first [topItems] items and its second half among the rest. [NO_ITEM]
+     * on a half without items.
+     */
+    @JvmStatic
+    fun alongMenuItem(along: Float, length: Float, items: Int, topItems: Int): Int {
+      if (items <= 0 || length <= 0f) {
+        return NO_ITEM
+      }
+      if (topItems == NOT_SPLIT) {
+        return (along * items / length).toInt().coerceIn(0, items - 1)
+      }
+      val half = length / 2f
+      val inTop = along < half
+      val halfItems = if (inTop) topItems else items - topItems
+      if (halfItems <= 0) {
+        return NO_ITEM
+      }
+      val first = if (inTop) 0 else topItems
+      val position = if (inTop) along else along - half
+      return first + (position * halfItems / half).toInt().coerceIn(0, halfItems - 1)
+    }
+
+    /**
+     * How many menu zones from its edge the finger may move and stay in a menu. Further in, lifting
      * does nothing.
      */
     private const val MENU_ZONE_FACTOR = 3f
+
+    /**
+     * The narrowest zone, in millimetres, for the distances that follow Edge width: leaving a menu,
+     * and corners that are the edge width. A narrower edge would leave too little room for them.
+     */
+    const val MIN_FOLLOWING_ZONE_MM = 5
 
     /**
      * The item, of [items], of a menu that goes in [width] across the screen, at [fromEdge] from the menu's

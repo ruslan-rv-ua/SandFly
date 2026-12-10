@@ -8,7 +8,7 @@ By default, touching an item focuses it and SandFly reads it, and a double-tap a
 
 #### Focus delay {#touch-focus-delay}
 
-**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from **No delay** (0.01 seconds) to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe; with 0.05 seconds or less, a movement of 0.4 mm within the delay already counts. These short delays are never shorter than the time the touch screen takes to report that a swipe's finger has moved, which SandFly learns from the swipes it recognizes; on some phones that is about 0.05 seconds. Choosing a delay shorter than 0.1 seconds turns on **Single-tap to activate**, after a warning, as a double-tap's first tap would already focus the item under the finger. Needs Android 13 or later.
+**Touch** > **Focus delay** sets how long the finger rests on an item before SandFly focuses it and reads it, from **No delay** (0.01 seconds) to 2 seconds. The default is 0.1 seconds. A shorter delay makes SandFly speak sooner after you touch the screen. A swipe that starts moving within the delay is still a swipe; with 0.05 seconds or less, a movement of 0.4 mm within the delay already counts. These short delays are never shorter than the time the touch screen takes to report that a swipe's finger has moved, which SandFly learns from the swipes it recognizes; on some phones that is about 0.05 seconds. Choosing a delay shorter than 0.1 seconds turns on **Single-tap to activate** and **Double-tap after a swipe**, after a warning, as a tap focuses the item under the finger at once. Choosing 0.1 seconds or longer again turns off whichever of them it turned on, unless you changed it yourself in the meantime. With **Single-tap to activate** turned off again, a tap only focuses the item under the finger and two quick taps are two taps, so items are activated by another gesture, such as a corner tap; on the keyboard, the typing method applies. Needs Android 13 or later.
 
 **Focus delay** is also a reading control, off by default; see [](#commands).
 
@@ -18,7 +18,7 @@ With **Touch** > **Single-tap to activate** on, a single tap on or near the focu
 
 - **Single-tap distance**: how far from the focused item a tap still counts: **On the item**, 0.5 cm, 1 cm, 1.5 cm or 2 cm. The default is 0.5 cm. Around an item that covers more than half of the screen, only taps on the item count. A tap on another item within the distance, or on a control inside the focused item, focuses that item. Only an item you focused yourself counts, not one SandFly or the app focused, such as the first item of a new screen, and only while it still shows the same item.
 - **Single-tap only within the time between taps**: a tap counts only within **Time between one-finger taps** after the touch before it; a later tap focuses the item under the finger. It's off by default.
-- **Double-tap after a swipe**: after a swipe or a command focuses an item, a double-tap anywhere on the screen runs the double-tap command on it. A tap away from the item then waits for a possible second tap before it's explored, and a finger held on the screen is explored only once it's down longer than a tap, even with a shorter **Focus delay**. This ends when you touch an item. It's off by default.
+- **Double-tap after a swipe**: after a swipe or a command focuses an item, or a one-finger swipe moves within the focused item, such as by word or line, a double-tap anywhere on the screen runs the double-tap command on it. A tap away from the item then waits for a possible second tap before it's explored, and a finger held on the screen is explored only once it's down longer than a tap, even with a shorter **Focus delay**. This ends when you touch an item. It's off by default, and turns on with a **Focus delay** shorter than 0.1 seconds.
 - **Stop waiting for a double-tap after**: ends **Double-tap after a swipe** 1, 2, 3 or 5 seconds after the swipe or command, even if you haven't touched an item. The default is **Off**.
 
 #### Lift to activate {#touch-lift-to-activate}
@@ -122,7 +122,7 @@ An app can declare that it needs direct touch. SandFly turns on such an app the 
 
 ### Screen grid {#touch-screen-grid}
 
-Some apps, such as games, draw their controls in a way that SandFly can't read, so touch exploration finds nothing on their screens. The screen grid divides the screen into cells that you can explore and tap, and saves named points for each app. It needs Android 11 or later and isn't on watches or TVs.
+Some apps, such as games, draw their controls in a way that SandFly can't read, so touch exploration finds nothing on their screens. The screen grid divides the screen into cells that you can explore and tap, and saves named points for each screen of an app. It needs Android 11 or later and isn't on watches or TVs.
 
 #### Use the screen grid {#touch-screen-grid-use}
 
@@ -131,14 +131,18 @@ Some apps, such as games, draw their controls in a way that SandFly can't read, 
 
 - Each cell reads as its row and column, such as "Row 3, column 2", followed by the names of the saved points in it. Explore by touch, or swipe to move cell by cell, left to right and top to bottom.
 - Double-tap a cell to close the grid and tap the screen at the centre of the cell, so that you can explore what the app shows next.
-- To save a cell as a point of the app, focus the cell, open the SandFly menu and choose **Name this point**. Enter a name and choose **OK**. SandFly saves the centre of the cell. When the centre of the cell is already a point, its name is filled in and the new name replaces it. **Name this point** is in the SandFly menu only on a cell of the grid. It is also a command in the **Activation** category.
+- To save a cell as a point of the screen, focus the cell, open the SandFly menu and choose **Name this point**. Enter a name and choose **OK**. SandFly saves the centre of the cell for the screen of the app under the grid. When the centre of the cell is already a point of the screen, its name is filled in and the new name replaces it. **Name this point** is in the SandFly menu only on a cell of the grid. It is also a command in the **Activation** category.
 - To close the grid, use the **Back** gesture, press Back or Escape, or run **Screen grid** again. SandFly says "Screen grid closed".
 
-The grid covers the whole screen, including the status bar and the navigation bar. It shows the lines of the cells and the text of each cell, so a sighted person can tell you which cell a control is in. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
+The grid covers the whole screen, including the status bar and the navigation bar. It draws only thin, translucent lines between the cells, so the app stays visible under it and a sighted person can tell you which cell a control is in. The rows, columns and point names are spoken, not shown. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
+
+When the on-screen keyboard is shown, **Screen grid** hides it before the grid opens, and **Saved points** hides it before the tap, as Back does. An app can move its controls while the keyboard is shown, so points are saved and tapped with the keyboard hidden. A keyboard window lower than a sixth of the screen, such as a toolbar shown with a hardware keyboard, stays.
 
 #### Tap a saved point {#touch-screen-grid-tap-point}
 
-The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the app in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the app under the grid, and the grid stays open after the tap. When the app has no points, SandFly says "No saved points in this app".
+The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the screen in front. Choose a point to tap the screen there; SandFly says "Tapped" and the name of the point, such as "Tapped Play". While the grid is open, the menu has the points of the screen under the grid, and choosing a point closes the grid before the tap. When the app has no points, SandFly says "No saved points in this app"; when the screen has none, "No saved points".
+
+Each screen of an app, such as its main screen and a chat screen, has its own points. A point saved where SandFly doesn't know the screen, such as an app that was open before SandFly started, is shown on every screen of the app, except where a point of the screen is at the same place. An app that shows all of its screens in one window, such as many games, has one set of points.
 
 A point is kept as a part of the width and the height of the screen, so it is at the same place of the screen after the screen turns or the phone unfolds. An app that places its controls differently on a screen of another shape needs points of its own for that shape.
 
@@ -154,9 +158,9 @@ Go to **Screen grid** in SandFly settings:
 
 #### Manage saved points {#touch-screen-grid-saved-points}
 
-**Screen grid** > **Saved points** lists the saved points under the name of each app. Each point shows its name and its position on this screen in pixels, such as "Tap at 540, 1200". Double-tap a point and choose **Rename** or **Delete**. Both are also in the **Actions** of each point.
+**Screen grid** > **Saved points** lists the saved points under the name of each app: first the points of every screen, then those of each screen. Each point shows its name, the name of its screen, and its position on this screen in pixels, such as "Main, Tap at 540, 1200". Double-tap a point and choose **Rename** or **Delete**. Both are also in the **Actions** of each point.
 
-Each app keeps up to 100 points, and points are kept for up to 200 apps; the app that got a point longest ago is removed first. Saved points are included in settings backups, and settings profiles don't change them.
+Each app keeps up to 100 points, of all its screens together, and points are kept for up to 200 apps; the app that got a point longest ago is removed first. Saved points are included in settings backups, and settings profiles don't change them.
 
 ### Fix stuck touch exploration {#touch-stuck}
 

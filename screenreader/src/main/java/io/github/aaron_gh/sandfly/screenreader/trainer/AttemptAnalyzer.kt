@@ -778,10 +778,10 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     check.atMost(
       FindingKind.MENU_LEFT_EDGE,
       limits.toMm(fromEdge(end)),
-      limits.toMm(limits.edgeZonePx * MENU_ZONE_FACTOR),
+      limits.toMm(limits.edgeMenuZonePx * MENU_ZONE_FACTOR),
     )
-    val items = shape.names.size
-    val liftedAt = (end.y * items / h).toInt().coerceIn(0, items - 1)
+    val liftedAt =
+      EdgeSwipeTracker.alongMenuItem(end.y, h, shape.names.size, shape.topHalfItems).coerceAtLeast(0)
     check.measure(MeasureKind.MENU_ITEM, (liftedAt + 1).toFloat())
     if (liftedAt != shape.item) {
       check.problem(FindingKind.MENU_WRONG_ITEM, (liftedAt + 1).toFloat(), (shape.item + 1).toFloat())
@@ -816,17 +816,24 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     check.atMost(
       FindingKind.MENU_LEFT_LINE,
       limits.toMm(abs(end.y - opened.y)),
-      limits.toMm(limits.edgeZonePx * MENU_ZONE_FACTOR),
+      limits.toMm(limits.edgeMenuZonePx * MENU_ZONE_FACTOR),
     )
-    val items = shape.names.size
+    // A menu split into halves goes through the items of the half the slide started in.
+    val half =
+      when {
+        shape.half == null -> null
+        start.y < limits.screenHeight / 2f -> ScreenHalf.TOP
+        else -> ScreenHalf.BOTTOM
+      }
     val liftedAt =
-      EdgeSwipeTracker.horizontalMenuItem(
-          fromEdge(end),
-          items,
-          limits.screenWidth.toFloat(),
-          limits.edgeFirstStagePx,
-        )
-        .coerceAtLeast(0)
+      shape.firstOf(half) +
+        EdgeSwipeTracker.horizontalMenuItem(
+            fromEdge(end),
+            shape.countOf(half),
+            limits.screenWidth.toFloat(),
+            limits.edgeFirstStagePx,
+          )
+          .coerceAtLeast(0)
     check.measure(MeasureKind.MENU_ITEM, (liftedAt + 1).toFloat())
     if (liftedAt != shape.item) {
       check.problem(FindingKind.MENU_WRONG_ITEM, (liftedAt + 1).toFloat(), (shape.item + 1).toFloat())

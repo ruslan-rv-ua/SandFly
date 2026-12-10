@@ -280,7 +280,15 @@ Settings for the list:
 
 - **List notifications newest first, without groups**: each notification is an item of its own, newest first, read as app, time, title and text. Off by default.
 - **Leave media players out of the notification list**: leaves out media player notifications. The notification count read when the screen turns on leaves them out too. Off by default.
-- **Notification details**: which parts of a notification the list reads, and in what order: **Title**, **Text**, **App name**, **Time** and **Playing or paused**. Each part is a check box, all checked by default, and has the actions **Move up** and **Move down**.
+- **Notification details**: which parts of a notification the list reads, and in what order: **Title**, **Text**, **App name**, **Time** and **Playing or paused**. Each part is a check box, all checked by default, and has the actions **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…**.
+
+#### Sensitive notification content {#notifications-sensitive}
+
+From Android 15, Android hides the text of notifications that it finds sensitive, such as notifications with a sign-in code, from apps with notification access. Such a notification has the app name as its title and the text "Sensitive notification content hidden".
+
+SandFly lists the whole text of these notifications from what Android tells screen readers when a notification arrives. That doesn't work for a notification that arrived while the phone was locked, or while SandFly was off.
+
+**Notifications** > **Show sensitive notification content** lets SandFly receive the whole text of every notification. Turning it on allows the app op through Shizuku; see [](#updates-shizuku). Without Shizuku, run the command that the setting shows with adb, then open the **Notifications** settings again; the actions menu of the setting has **Copy command**. The setting is on while Android allows it, and can't be turned off in SandFly. It isn't shown before Android 15.
 
 ### Notifications Android doesn't announce {#notifications-not-announced}
 

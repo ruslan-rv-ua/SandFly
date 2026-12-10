@@ -29,12 +29,15 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextCursor;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -318,6 +321,7 @@ public class CursorGranularityManager {
       selectionModeActive = active;
       globalVariables.setSelectionModeActive(active);
       userInterface.setSelectionMode(active);
+      SettingsProfiles.onSelectionMode(active);
     }
   }
 
@@ -415,7 +419,10 @@ public class CursorGranularityManager {
    * Moves on from the same place in the text when the granularity changes between sentences and
    * another text granularity. Android moves through a text view's characters, words, lines and
    * paragraphs from its own cursor, and sentences are moved through from a position kept here, so
-   * without this the next move starts from the beginning of the text.
+   * without this the next move starts from the beginning of the text. A browser keeps its own
+   * position in web text that isn't editable, which a selection doesn't move: SandFly moves through
+   * that text from the sentence's place at every granularity from then on, as after Start of text,
+   * and sentences start where the browser's last move ended (report 949).
    */
   private void carryPosition(@Nullable CursorGranularity previous, EventId eventId) {
     CursorGranularity next = currentGranularity;
@@ -430,15 +437,20 @@ public class CursorGranularityManager {
       return;
     }
     AccessibilityNodeInfoCompat node = navigableNodes.get(currentNodeIndex);
-    // Text SandFly moves through keeps one position for every granularity, and a focused edit
-    // text moves by sentence from the field's cursor.
-    if (GranularityTraversal.shouldHandleGranularityTraversalInSandFly(node)
+    // Text SandFly moves through, web text included, keeps one position for every granularity, and
+    // a focused edit text moves by sentence from the field's cursor.
+    if (granularityTraversal.handles(node)
         || (Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused())) {
       return;
     }
+    boolean webText = WebInterfaceUtils.isWebContainer(node) && !node.isEditable();
     if (previous == CursorGranularity.SENTENCE) {
       int position = granularityTraversal.getCursorPosition(node);
       if (position < 0) {
+        return;
+      }
+      if (webText && granularityTraversal.moveCursorTo(node, position)) {
+        LogUtils.d(TAG, "Web text moved through by SandFly from the sentence's place %d", position);
         return;
       }
       Bundle arguments = new Bundle();
@@ -447,8 +459,15 @@ public class CursorGranularityManager {
       pipeline.returnFeedback(
           eventId, Feedback.nodeAction(node, ACTION_SET_SELECTION, arguments));
       frameworkTextMoves.onCursorSet(node);
-    } else if (node.refresh() && node.getTextSelectionEnd() >= 0) {
-      granularityTraversal.restoreSentencePosition(node, node.getTextSelectionEnd());
+    } else {
+      // Web text that isn't editable has no selection; the browser's position is where its last
+      // move ended.
+      int selection = node.refresh() ? node.getTextSelectionEnd() : -1;
+      int moved = frameworkTextMoves.position(node);
+      int position = (webText && moved >= 0) || selection < 0 ? moved : selection;
+      if (position >= 0) {
+        granularityTraversal.restoreSentencePosition(node, position);
+      }
     }
   }
 
@@ -569,11 +588,14 @@ public class CursorGranularityManager {
             && (lockedNode.isEditable() || (Role.getRole(lockedNode) == Role.ROLE_EDIT_TEXT))
             && lockedNode.isFocused();
     int result = navigateInternal(action, eventId, isEditing, focus);
-    if (result == SUCCESS
-        && isEditing
-        && currentGranularity != null
-        && !currentGranularity.supportsWebGranularity()) {
-      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.insertion_point_moved));
+    if (result == SUCCESS && currentGranularity != null) {
+      // A sound the theme gives to moving by the unit plays in place of the insertion point sound.
+      int moveSound = EventSounds.moveSound(currentGranularity);
+      if (moveSound != 0) {
+        pipeline.returnFeedback(eventId, Feedback.sound(moveSound));
+      } else if (isEditing && !currentGranularity.supportsWebGranularity()) {
+        pipeline.returnFeedback(eventId, Feedback.sound(R.raw.insertion_point_moved));
+      }
     }
     return result;
   }
@@ -635,6 +657,11 @@ public class CursorGranularityManager {
       }
     }
 
+    if (count == 0) {
+      TextMoveNotes.noteMove(
+          requestedGranularity.name(), forward, lockedNode, -1, 0, "nobody, no text items", false);
+    }
+
     // increase coverage to check edge and play earcon.
     while ((currentNodeIndex >= -1) && (currentNodeIndex <= count)) {
       if (currentNodeIndex == -1 || currentNodeIndex == count) {
@@ -662,24 +689,34 @@ public class CursorGranularityManager {
       final AccessibilityNodeInfoCompat currentNode = navigableNodes.get(currentNodeIndex);
 
       if (requestedGranularity == CursorGranularity.SENTENCE) {
-        if (granularityTraversal.traverseAtSentenceGranularity(currentNode, forward, eventId)) {
+        boolean moved =
+            granularityTraversal.traverseAtSentenceGranularity(currentNode, forward, eventId);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly", moved);
+        if (moved) {
           return SUCCESS;
         }
       } else if (granularityTraversal.handles(currentNode)) {
-        if (granularityTraversal.traverseAtGranularity(
-            currentNode, requestedGranularity.value, forward, eventId)) {
+        boolean moved =
+            granularityTraversal.traverseAtGranularity(
+                currentNode, requestedGranularity.value, forward, eventId);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly", moved);
+        if (moved) {
           return SUCCESS;
         }
       } else if (requestedGranularity.value == AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_LINE
           && GranularityTraversal.shouldHandleLineGranularityTraversalInSandFly(
               currentNode, forward)) {
-        if (granularityTraversal.traverseAtLineGranularity(currentNode, forward, eventId)) {
+        boolean moved =
+            granularityTraversal.traverseAtLineGranularity(currentNode, forward, eventId);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly's cursor", moved);
+        if (moved) {
           return SUCCESS;
         }
       } else if (requestedGranularity == CursorGranularity.WORD
           && !isSelectionModeActive()
           && granularityTraversal.traverseEmojiWordInFrameworkText(currentNode, forward, eventId)) {
         frameworkTextMoves.onCursorSet(currentNode);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly over an emoji", true);
         return SUCCESS;
       } else {
         showWebTextOnScreen(currentNode, eventId);
@@ -694,6 +731,13 @@ public class CursorGranularityManager {
         boolean moved =
             pipeline.returnFeedback(eventId, Feedback.nodeAction(currentNode, action, arguments));
         frameworkTextMoves.onMoveDone(currentNode, spoken, moved);
+        noteMove(
+            requestedGranularity,
+            forward,
+            currentNode,
+            count,
+            (spoken == null) ? "the app" : "the app, said first by SandFly",
+            moved);
         if (moved) {
           LogUtils.d(TAG, "Granularity traversal handled by framework");
           return SUCCESS;
@@ -713,6 +757,17 @@ public class CursorGranularityManager {
     // Microgranularity traversal can't navigate out of a focused editable node. For non-editable
     // nodes, allow traversal out of the focused node.
     return isEditing ? HIT_EDGE : NOT_SUPPORTED;
+  }
+
+  /** Notes a move through {@code node}, the current navigable node, for problem reports. */
+  private void noteMove(
+      CursorGranularity granularity,
+      boolean forward,
+      AccessibilityNodeInfoCompat node,
+      int count,
+      String mover,
+      boolean moved) {
+    TextMoveNotes.noteMove(granularity.name(), forward, node, currentNodeIndex, count, mover, moved);
   }
 
   /**

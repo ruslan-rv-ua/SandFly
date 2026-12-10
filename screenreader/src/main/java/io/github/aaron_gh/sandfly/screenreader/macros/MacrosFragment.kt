@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFra
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.moveOptions
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -47,8 +48,9 @@ import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /**
- * Macros: the macros the user made, those for all apps first, then the apps that have macros, each
- * opening the same screen with [ARG_APP], which lists that app's macros.
+ * Macros: the macros the user made, the folders and macros for all apps first, then the apps that
+ * have macros, each opening the same screen with [ARG_APP], which lists that app's folders and
+ * macros. A folder opens the same screen with [ARG_FOLDER], which lists the macros in it.
  */
 class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
 
@@ -57,12 +59,21 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   /** The app whose macros the screen lists, or null for the Macros screen. */
   private val app: String? by lazy { arguments?.getString(ARG_APP)?.ifEmpty { null } }
 
+  /** The folder whose macros the screen lists, or null. Renaming the folder changes it. */
+  private val folder: String?
+    get() = arguments?.getString(ARG_FOLDER)?.ifEmpty { null }
+
   override fun getTitle(): CharSequence =
-    app?.let { Macros.appName(requireContext(), it) } ?: getText(R.string.title_pref_macros)
+    folder ?: app?.let { Macros.appName(requireContext(), it) } ?: getText(R.string.title_pref_macros)
 
   override fun build(screen: PreferenceGroup) {
     val app = app
+    folder?.let {
+      buildFolder(screen, app, it)
+      return
+    }
     screen.action(getString(R.string.macro_add)) { add() }
+    screen.action(getString(R.string.macro_add_folder)) { addFolder() }
     if (app == null) screen.action(getString(R.string.macro_add_app)) { addApp() }
     val all = Macros.read(prefs)
     val macros = all.filter { it.app == app }
@@ -81,21 +92,33 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
         }
       }
     }
+    val folders = Macros.folders(prefs, app)
+    if (folders.isNotEmpty()) {
+      val list = screen.category(R.string.macro_folders)
+      for (name in folders) {
+        val count = macros.count { Macros.isIn(it, name) }
+        list.link(name, resources.getQuantityString(R.plurals.macro_count, count, count), MacrosFragment::class.java) {
+          app?.let { putString(ARG_APP, it) }
+          putString(ARG_FOLDER, name)
+        }
+      }
+    }
+    val outside = macros.filter { it.folder == null }
     if (app != null) {
-      for (macro in macros) screen.macroLink(macro)
+      val list = if (folders.isNotEmpty() && outside.isNotEmpty()) screen.category(R.string.title_pref_macros) else screen
+      for (macro in outside) list.macroLink(macro)
       return
     }
-    if (macros.isNotEmpty()) {
+    if (outside.isNotEmpty()) {
       val general = screen.category(R.string.macro_all_apps)
-      for (macro in macros) general.macroLink(macro)
+      for (macro in outside) general.macroLink(macro)
     }
     val context = requireContext()
+    val counts = all.mapNotNull { it.app }.groupingBy { it }.eachCount()
+    // An app with a folder made for it and no macros yet is listed too, so the folder can be reached.
     val apps =
-      all
-        .mapNotNull { it.app }
-        .groupingBy { it }
-        .eachCount()
-        .map { (packageName, count) -> Triple(packageName, Macros.appName(context, packageName), count) }
+      (counts.keys + Macros.appsWithFolders(prefs))
+        .map { packageName -> Triple(packageName, Macros.appName(context, packageName), counts[packageName] ?: 0) }
         .sortedBy { it.second.lowercase() }
     if (apps.isNotEmpty()) {
       val list = screen.category(R.string.macro_apps)
@@ -104,6 +127,59 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
           putString(ARG_APP, packageName)
         }
       }
+    }
+  }
+
+  /** The screen of the folder [folder] of the macros of [app]: its actions, then its macros. */
+  private fun buildFolder(screen: PreferenceGroup, app: String?, folder: String) {
+    val macros = Macros.read(prefs).filter { it.app == app && Macros.isIn(it, folder) }
+    screen.action(getString(R.string.macro_add)) { add() }
+    if (ItemFileLauncher.isAvailable && macros.isNotEmpty()) {
+      val ids = macros.map { it.id }.toSet()
+      screen.action(getString(R.string.item_file_export)) {
+        files.export(folder) { ItemFiles.exportMacros(it, ids) }
+      }
+    }
+    screen.action(getString(R.string.menu_rename)) { renameFolder(app, folder) }
+    screen.action(getString(R.string.macro_delete_folder)) {
+      confirm(getString(R.string.macro_delete_folder_confirm, folder), R.string.menu_delete) {
+        Macros.deleteFolder(prefs, app, folder)
+        requireActivity().onBackPressedDispatcher.onBackPressed()
+      }
+    }
+    if (macros.isNotEmpty()) {
+      val list = screen.category(R.string.title_pref_macros)
+      for (macro in macros) list.macroLink(macro)
+    }
+  }
+
+  private fun renameFolder(app: String?, folder: String) {
+    askText(getString(R.string.menu_rename), folder, hint = getString(R.string.menu_name)) { name, _, _ ->
+      val renamed = Macros.folderName(name) ?: return@askText ""
+      val target = Macros.renameFolder(prefs, app, folder, renamed)
+      arguments?.putString(ARG_FOLDER, target)
+      activity?.title = target
+      rebuild()
+      null
+    }
+  }
+
+  /** Asks for the name of a folder, adds it to the folders of this list and opens it. */
+  private fun addFolder() {
+    askText(getString(R.string.macro_add_folder), hint = getString(R.string.menu_name)) { name, _, _ ->
+      val trimmed = Macros.folderName(name) ?: return@askText ""
+      val added =
+        Macros.addFolder(prefs, trimmed, app)
+          ?: return@askText getString(R.string.macro_folders_full, Macros.MAX_FOLDERS)
+      rebuild()
+      onPreferenceTreeClick(
+        Preference(requireContext()).apply {
+          fragment = MacrosFragment::class.java.name
+          app?.let { extras.putString(ARG_APP, it) }
+          extras.putString(ARG_FOLDER, added)
+        }
+      )
+      null
     }
   }
 
@@ -131,7 +207,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
       if (trimmed.isEmpty()) {
         ""
       } else {
-        val macro = Macros.add(prefs, trimmed, app)
+        val macro = Macros.add(prefs, trimmed, app, folder)
         rebuild()
         onPreferenceTreeClick(
           Preference(requireContext()).apply {
@@ -147,6 +223,9 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   companion object {
     /** The argument with the package of the app whose macros the screen lists. */
     const val ARG_APP = "app"
+
+    /** The argument with the name of the folder whose macros the screen lists. */
+    const val ARG_FOLDER = "folder"
   }
 }
 
@@ -326,7 +405,10 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
     choose(getString(R.string.macro_item_kind), names, kinds.indexOf(old)) { then(kinds[it]) }
   }
 
-  /** A row of a list that can be moved, edited and deleted from its accessibility actions. */
+  /**
+   * A row of a list that can be moved, edited and deleted from its accessibility actions. [names]
+   * are the names of the rows of the list, for Move before.
+   */
   protected open inner class ListRow(
     context: Context,
     rowKey: String,
@@ -334,6 +416,7 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
     private val count: Int,
     name: CharSequence,
     private val level: Int = 0,
+    private val names: List<CharSequence>? = null,
   ) : Preference(context) {
     init {
       key = rowKey
@@ -360,7 +443,7 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
           ?: row.paddingStart.also { row.setTag(R.id.macro_step_base_padding, it) }
       val indent = (INDENT_DP * row.resources.displayMetrics.density).toInt()
       row.setPaddingRelative(base + level * indent, row.paddingTop, row.paddingEnd, row.paddingBottom)
-      setMoveActions(row, index, count) { move(it) }
+      setMoveActions(row, index, count, names?.let { { it } }) { move(it) }
       val editText = getString(R.string.notification_edit)
       if (editable) {
         ViewCompat.replaceAccessibilityAction(
@@ -446,9 +529,16 @@ class MacroFragment : MacroEditorFragment() {
         macro.app?.let { Macros.appName(context, it) } ?: getString(R.string.macro_all_apps),
       ) {
         chooseApp(getString(R.string.macro_all_apps)) { packageName, _ ->
-          macro()?.let { Macros.update(prefs, it.copy(app = packageName.ifEmpty { null })) }
+          macro()?.let {
+            val app = packageName.ifEmpty { null }
+            // The folders are those of the list of the app, so the macro leaves its folder.
+            if (app != it.app) Macros.update(prefs, it.copy(app = app, folder = null))
+          }
           rebuild()
         }
+      }
+      screen.action(getString(R.string.macro_folder), macro.folder ?: getString(R.string.macro_no_folder)) {
+        chooseFolder()
       }
       screen.switch(getString(R.string.macro_in_actions), macro.inActions) { checked ->
         macro()?.let { Macros.update(prefs, it.copy(inActions = checked)) }
@@ -479,11 +569,13 @@ class MacroFragment : MacroEditorFragment() {
     }
     // The names of the commands, looked up together.
     val commands = Commands.labels(context, macro.steps.map { (it as? Macros.RunCommand)?.value.orEmpty() })
-    macro.steps.forEachIndexed { index, step ->
-      val name =
+    val names =
+      macro.steps.mapIndexed { index, step ->
         if (step is Macros.RunCommand) commands[index] ?: getString(R.string.macro_step_unavailable)
         else Macros.describe(context, step)
-      list.addPreference(StepRow(context, macro.steps, index, name, flow.level[index]))
+      }
+    macro.steps.indices.forEach { index ->
+      list.addPreference(StepRow(context, macro.steps, names, index, flow.level[index]))
     }
     // A script's commands are assigned on the script's page.
     val external = Macros.isExternal(macro.id)
@@ -629,12 +721,11 @@ class MacroFragment : MacroEditorFragment() {
       step !== Macros.ExitLoop &&
       step !== Macros.StopMacro
 
-  private fun showActions(steps: List<Macros.Step>, index: Int, name: CharSequence) {
+  private fun showActions(steps: List<Macros.Step>, names: List<CharSequence>, index: Int, name: CharSequence) {
     val actions = ArrayList<Pair<Int, () -> Unit>>()
     if (isEditable(steps[index])) actions += R.string.notification_edit to { editStep(index) }
     if (steps.size < Macros.MAX_STEPS) actions += R.string.macro_add_step_after to { addStep(index + 1) }
-    if (index > 0) actions += R.string.action_move_up to { move(steps, index, -1) }
-    if (index < steps.size - 1) actions += R.string.action_move_down to { move(steps, index, 1) }
+    actions += moveOptions(requireContext(), index, steps.size, { names }) { move(steps, index, it) }
     actions += R.string.menu_delete to { delete(index, name) }
     choose(name, actions.map { getString(it.first) }) { actions[it].second() }
   }
@@ -1257,6 +1348,35 @@ class MacroFragment : MacroEditorFragment() {
     }
   }
 
+  /** Asks for the folder of the macro among the folders of its list, or no folder, or a new one. */
+  private fun chooseFolder() {
+    val macro = macro() ?: return
+    val folders = Macros.folders(prefs, macro.app)
+    val items = listOf(getString(R.string.macro_no_folder)) + folders + getString(R.string.macro_add_folder)
+    val checked = if (macro.folder == null) 0 else folders.indexOfFirst { Macros.isIn(macro, it) } + 1
+    choose(getString(R.string.macro_folder), items, checked) { index ->
+      when {
+        index == 0 -> setFolder(null)
+        index <= folders.size -> setFolder(folders[index - 1])
+        else ->
+          askText(getString(R.string.macro_add_folder), hint = getString(R.string.menu_name)) { name, _, _ ->
+            val trimmed = Macros.folderName(name) ?: return@askText ""
+            val app = macro()?.app
+            val added =
+              Macros.addFolder(prefs, trimmed, app)
+                ?: return@askText getString(R.string.macro_folders_full, Macros.MAX_FOLDERS)
+            setFolder(added)
+            null
+          }
+      }
+    }
+  }
+
+  private fun setFolder(folder: String?) {
+    macro()?.let { Macros.update(prefs, it.copy(folder = folder)) }
+    rebuild()
+  }
+
   private fun addToHomeScreen() {
     when (MacroShortcuts.request(requireContext(), prefs, macroId)) {
       MacroShortcuts.Result.REQUESTED -> {}
@@ -1275,17 +1395,19 @@ class MacroFragment : MacroEditorFragment() {
     }
   }
 
-  /** A step, at [index] of [steps], indented by the [level] of blocks it is in. */
+  /** A step, at [index] of [steps], whose names are [names], indented by the [level] of blocks it is in. */
   private inner class StepRow(
     context: Context,
     private val steps: List<Macros.Step>,
+    private val names: List<CharSequence>,
     index: Int,
-    private val name: CharSequence,
     level: Int,
-  ) : ListRow(context, rowKey(index), index, steps.size, name, level) {
+  ) : ListRow(context, rowKey(index), index, steps.size, names[index], level, names) {
+    private val name: CharSequence = names[index]
+
     init {
       setOnPreferenceClickListener {
-        showActions(steps, index, name)
+        showActions(steps, names, index, name)
         true
       }
     }
@@ -1396,9 +1518,8 @@ class MacroConditionFragment : MacroEditorFragment() {
         }
       )
     }
-    clauses.forEachIndexed { index, clause ->
-      list.addPreference(ClauseRow(context, clauses, index, clauseText(index, clause)))
-    }
+    val names = clauses.mapIndexed { index, clause -> clauseText(index, clause) }
+    clauses.indices.forEach { index -> list.addPreference(ClauseRow(context, clauses, names, index)) }
   }
 
   /** Asks for a test and adds it at the end, joined to the tests before it with or when [or]. */
@@ -1476,7 +1597,12 @@ class MacroConditionFragment : MacroEditorFragment() {
     return true
   }
 
-  private fun showActions(clauses: List<Macros.Clause>, index: Int, name: CharSequence) {
+  private fun showActions(
+    clauses: List<Macros.Clause>,
+    names: List<CharSequence>,
+    index: Int,
+    name: CharSequence,
+  ) {
     val clause = clauses[index]
     val reversed = Macros.describe(requireContext(), clause.copy(not = !clause.not))
     val actions = ArrayList<Pair<String, () -> Unit>>()
@@ -1487,22 +1613,25 @@ class MacroConditionFragment : MacroEditorFragment() {
         getString(if (clause.or) R.string.macro_join_with_and else R.string.macro_join_with_or) to
           { change(clauses, index) { it.copy(or = !it.or) } }
     }
-    if (index > 0) actions += getString(R.string.action_move_up) to { move(clauses, index, -1) }
-    if (index < clauses.size - 1) actions += getString(R.string.action_move_down) to { move(clauses, index, 1) }
+    actions +=
+      moveOptions(requireContext(), index, clauses.size, { names }) { move(clauses, index, it) }
+        .map { (text, action) -> getString(text) to action }
     actions += getString(R.string.menu_delete) to { delete(clauses, index, name) }
     choose(name, actions.map { it.first }) { actions[it].second() }
   }
 
-  /** A test, at [index] of [clauses]. */
+  /** A test, at [index] of [clauses], whose names are [names]. */
   private inner class ClauseRow(
     context: Context,
     private val clauses: List<Macros.Clause>,
+    private val names: List<CharSequence>,
     index: Int,
-    private val name: CharSequence,
-  ) : ListRow(context, rowKey(index), index, clauses.size, name) {
+  ) : ListRow(context, rowKey(index), index, clauses.size, names[index], names = names) {
+    private val name: CharSequence = names[index]
+
     init {
       setOnPreferenceClickListener {
-        showActions(clauses, index, name)
+        showActions(clauses, names, index, name)
         true
       }
     }

@@ -60,11 +60,14 @@ abstract class ItemListFragment(xmlResId: Int) :
   /** Returns the key of every item, in the list's default order. */
   protected abstract fun defaultOrder(context: Context): List<String>
 
-  /** The title of the group of items that aren't in the XML screen, 0 without such items. */
-  @StringRes protected open fun extraGroupTitle(): Int = 0
+  /** The titles of the groups of items that aren't in the XML screen, none without such items. */
+  protected open fun extraGroupTitles(): List<Int> = emptyList()
 
-  /** The key and title of each item that isn't in the XML screen, in the list by default. */
-  protected open fun extraItems(context: Context): List<Pair<String, CharSequence>> = emptyList()
+  /**
+   * The key and title of each item that isn't in the XML screen, in the list by default: a list for
+   * each group of [extraGroupTitles], in the same order.
+   */
+  protected open fun extraItems(context: Context): List<List<Pair<String, CharSequence>>> = emptyList()
 
   /** Hides the items and options of [screen], the XML screen, that this device can't use. */
   protected open fun hideUnavailable(screen: PreferenceScreen) {}
@@ -92,9 +95,9 @@ abstract class ItemListFragment(xmlResId: Int) :
   private val groups = ArrayList<AccessibilitySuitePreferenceCategory>()
   // The options of items, each with the keys of its items.
   private val itemOptions = LinkedHashMap<Preference, List<String>>()
-  // The items that aren't in the XML screen, and the index of their group.
+  // The items that aren't in the XML screen, and the index of the first of their groups.
   private val extraKeys = LinkedHashSet<String>()
-  private var extraGroup = -1
+  private var firstExtraGroup = -1
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
@@ -136,14 +139,14 @@ abstract class ItemListFragment(xmlResId: Int) :
       }
     }
     read(xmlScreen, -1)
-    if (extraGroupTitle() != 0) {
-      extraGroup = groupTitles.size
-      groupTitles += getString(extraGroupTitle())
-      for ((index, extra) in extraItems(context).withIndex()) {
-        items[extra.first] = Item(extra.first, extra.second, null, extraGroup, index)
-        extraKeys += extra.first
-        if (prefs.getBoolean(extra.first, true)) {
-          enabled += extra.first
+    if (extraGroupTitles().isNotEmpty()) {
+      firstExtraGroup = groupTitles.size
+      extraGroupTitles().forEach { groupTitles += getString(it) }
+      for ((key, title, group, index) in extraEntries(context)) {
+        items[key] = Item(key, title, null, group, index)
+        extraKeys += key
+        if (prefs.getBoolean(key, true)) {
+          enabled += key
         }
       }
     }
@@ -213,15 +216,23 @@ abstract class ItemListFragment(xmlResId: Int) :
 
   override fun onResume() {
     super.onResume()
-    if (!FormFactorUtils.isAndroidWear() && extraGroupTitle() != 0) {
+    if (!FormFactorUtils.isAndroidWear() && extraGroupTitles().isNotEmpty()) {
       syncExtraItems()
     }
   }
 
+  private data class ExtraEntry(val key: String, val title: CharSequence, val group: Int, val index: Int)
+
+  /** The items of [extraItems], each with the index of its group among all groups. */
+  private fun extraEntries(context: Context): List<ExtraEntry> =
+    extraItems(context).take(extraGroupTitles().size).flatMapIndexed { group, list ->
+      list.mapIndexed { index, (key, title) -> ExtraEntry(key, title, firstExtraGroup + group, index) }
+    }
+
   /** Adds, renames and removes the items that aren't in the XML screen, which change elsewhere. */
   private fun syncExtraItems() {
     val context = requireContext()
-    val extras = extraItems(context).toMap()
+    val extras = extraEntries(context).associateBy { it.key }
     for (key in extraKeys.filter { it !in extras }) {
       extraKeys -= key
       items.remove(key)
@@ -231,21 +242,21 @@ abstract class ItemListFragment(xmlResId: Int) :
       }
     }
     var added = false
-    extras.entries.forEachIndexed { index, (key, title) ->
+    for ((key, title, group, index) in extras.values) {
       if (key in extraKeys) {
-        items[key] = Item(key, title, null, extraGroup, index)
+        items[key] = Item(key, title, null, group, index)
         findPreference<Preference>(rowKey(key))?.title = title
         findPreference<Preference>(availableKey(key))?.title = title
       } else {
         extraKeys += key
-        val item = Item(key, title, null, extraGroup, index)
+        val item = Item(key, title, null, group, index)
         items[key] = item
         if (prefs.getBoolean(key, true)) {
           current += key
           addRow(currentCategory, CurrentRow(context, key, current.size - 1))
           added = true
         } else {
-          addRow(groups[extraGroup], AvailableRow(context, item))
+          addRow(groups[group], AvailableRow(context, item))
         }
       }
     }
@@ -373,8 +384,7 @@ abstract class ItemListFragment(xmlResId: Int) :
   private fun showActions(key: String) {
     val index = current.indexOf(key)
     val actions = ArrayList<Pair<Int, () -> Unit>>()
-    if (index > 0) actions += R.string.action_move_up to { move(key, -1) }
-    if (index in 0 until current.size - 1) actions += R.string.action_move_down to { move(key, 1) }
+    actions += moveOptions(requireContext(), index, current.size, { current.map { title(it) } }) { move(key, it) }
     actions += R.string.quick_settings_remove to { remove(key) }
     AlertDialog.Builder(requireContext())
       .setTitle(title(key))
@@ -424,7 +434,7 @@ abstract class ItemListFragment(xmlResId: Int) :
       super.onBindViewHolder(holder)
       // Rows are reused for other items, so every bind replaces all the actions.
       val row = holder.itemView
-      setMoveActions(row, current.indexOf(itemKey), current.size) { move(itemKey, it) }
+      setMoveActions(row, current.indexOf(itemKey), current.size, { current.map { title(it) } }) { move(itemKey, it) }
       val removeText = getString(R.string.quick_settings_remove)
       ViewCompat.replaceAccessibilityAction(
         row,
@@ -455,7 +465,7 @@ abstract class ItemListFragment(xmlResId: Int) :
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
       super.onBindViewHolder(holder)
       // The row may have shown an item of the list before, with that item's actions.
-      ITEM_ACTIONS.forEach { ViewCompat.removeAccessibilityAction(holder.itemView, it) }
+      (ITEM_ACTIONS + MOVE_ACTION_IDS).forEach { ViewCompat.removeAccessibilityAction(holder.itemView, it) }
     }
   }
 

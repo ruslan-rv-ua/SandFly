@@ -102,6 +102,9 @@ interface ScriptHost {
   /** Ends every script's request to pass all keys, until a script asks again. */
   fun stopPassingAllKeys() {}
 
+  /** A SandFly command [value] about to run, by gesture, key, menu or a script or macro. */
+  fun onCommand(value: String) {}
+
   fun shutdown()
 }
 
@@ -186,14 +189,32 @@ class ScriptItemAction(
   fun run() = action()
 }
 
+/**
+ * A reading control of a script, or one the user made. A control with [actions] lists actions for
+ * the focused item, as Actions does: swiping steps through them and double-tap runs the one said.
+ * It is a reading control only for items it has actions for.
+ */
 class ScriptReadingControl(
   val key: String,
   val title: String,
   private val activator: (() -> Boolean)? = null,
   private val choice: (() -> CharSequence?)? = null,
-  private val adjuster: (Boolean) -> Unit,
+  private val actions: ((AccessibilityNodeInfoCompat) -> List<ScriptItemAction>)? = null,
+  private val adjuster: (Boolean) -> Unit = {},
 ) {
   fun adjust(isNext: Boolean) = adjuster(isNext)
+
+  /** Whether the control lists actions for the focused item. */
+  val listsActions: Boolean
+    get() = actions != null
+
+  /** The actions the control lists for [node]. */
+  fun actionsFor(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> =
+    actions?.invoke(node).orEmpty()
+
+  /** Whether the control can be used with [node] focused: a control with actions needs some. */
+  fun isAvailableFor(node: AccessibilityNodeInfoCompat?): Boolean =
+    actions == null || (node != null && actionsFor(node).isNotEmpty())
 
   /** Whether double-tap does something while this control is selected. */
   val activates: Boolean
@@ -335,6 +356,9 @@ object Scripts {
   @JvmStatic fun runCommand(value: String): Boolean = host?.runScriptCommand(value) == true
 
   @JvmStatic fun runsOverKeyboard(value: String): Boolean = host?.runsOverKeyboard(value) == true
+
+  /** Tells scripts that the SandFly command [value] is about to run. */
+  @JvmStatic fun onCommand(value: String) { host?.onCommand(value) }
 
   @JvmStatic
   fun readingControls(): List<ScriptReadingControl> = host?.readingControls().orEmpty()

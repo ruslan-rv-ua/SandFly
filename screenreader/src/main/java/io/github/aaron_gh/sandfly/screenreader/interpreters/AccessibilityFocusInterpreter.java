@@ -1098,6 +1098,12 @@ public class AccessibilityFocusInterpreter
     focusProcessorForTapAndTouchExploration.setHoldKeysDown(holdKeysDown);
   }
 
+  /** Sets how keys of a PIN pad outside the keyboard are typed. */
+  public void setPinPadTyping(
+      @FocusProcessorForTapAndTouchExploration.PinPadTyping int pinPadTyping) {
+    focusProcessorForTapAndTouchExploration.setPinPadTyping(pinPadTyping);
+  }
+
   /** Sets what presses a key down when keys are held down. */
   public void setKeyHolder(FocusProcessorForTapAndTouchExploration.@Nullable KeyHolder keyHolder) {
     focusProcessorForTapAndTouchExploration.setKeyHolder(keyHolder);
@@ -1121,6 +1127,11 @@ public class AccessibilityFocusInterpreter
   /** Sets whether the finger is at the edge of the screen, where lifting it activates nothing. */
   public void setFingerAtScreenEdge(boolean atEdge) {
     focusProcessorForTapAndTouchExploration.setFingerAtScreenEdge(atEdge);
+  }
+
+  /** Makes lifting the finger of the touch in progress activate and type nothing. */
+  public void dropLiftActivation() {
+    focusProcessorForTapAndTouchExploration.dropLiftActivation();
   }
 
   /** Forgets the item touched last, so that lifting the finger now activates nothing. */

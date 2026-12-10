@@ -173,6 +173,17 @@ data class ScriptRule(
 
 data class ScriptNavigation(val title: String, val query: NodeQuery)
 
+/**
+ * A reading control whose values are actions for the focused item, given by the script's
+ * `sf.onReadingControl` handler.
+ */
+data class ScriptActionControl(val id: String, val title: String) {
+  companion object {
+    /** The key of the control among the reading controls and in their settings. */
+    fun keyOf(scriptId: String, id: String): String = "$scriptId/control/$id"
+  }
+}
+
 data class RuleItemAction(
   val title: String,
   val verb: Verb,
@@ -188,9 +199,14 @@ data class RuleItemAction(
 ) {
   /**
    * A step of an action: [verb] on the first item found by one of [targets], in the action's item,
-   * or anywhere on screen for [onScreen]. An empty query is the action's item itself.
+   * or anywhere on screen for [onScreen]. An empty query is the action's item itself. A step with
+   * [command] runs that SandFly command instead, and has no targets.
    */
-  data class Step(val verb: Verb, val targets: List<NodeQuery>, val onScreen: Boolean)
+  data class Step(val verb: Verb, val targets: List<NodeQuery>, val onScreen: Boolean, val command: String? = null) {
+    companion object {
+      fun command(value: String) = Step(Verb.CLICK, emptyList(), onScreen = true, command = value)
+    }
+  }
 
   enum class Verb(val key: String) {
     CLICK("click"),
@@ -282,6 +298,7 @@ data class ScriptManifest(
   val commands: List<ScriptCommand>,
   val navigation: List<ScriptNavigation>,
   val json: String,
+  val readingControls: List<ScriptActionControl> = emptyList(),
   /** Whether the script is loaded only to run a command, and unloaded when it has finished. */
   val onDemand: Boolean = false,
   /**
@@ -329,6 +346,7 @@ data class ScriptManifest(
         },
       commands = commands.map { it.copy(title = text(it.title)) },
       navigation = navigation.map { it.copy(title = text(it.title)) },
+      readingControls = readingControls.map { it.copy(title = text(it.title)) },
     )
 
   fun runsIn(packageName: String?): Boolean = isGlobal || apps.any { it.packageName == packageName }

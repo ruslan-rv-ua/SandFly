@@ -76,7 +76,7 @@ Gestures that start with held dots, such as holding dot 4, 5 or 6 and swiping up
 | Hold dots 4, 5 and 6, swipe right | Search emoji |
 | Hold dots 4, 5 and 6, swipe left | Next braille mode |
 
-Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of the app; see [](#braille-keyboard-suggestions).
+Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of the app, or word suggestions; see [](#braille-keyboard-suggestions).
 
 Each gesture with held dots also works with the matching dots of the other hand, such as dots 1, 2 and 3 for dots 4, 5 and 6. A swipe counts when it goes up to about 35 degrees off the horizontal or vertical.
 
@@ -134,6 +134,19 @@ Limitations:
 - Turns on the table require a game rotation vector sensor. Devices without one still follow how they are held up.
 - Recording how the device is held keeps the accelerometer running while the screen is on.
 
+#### Ignored edges {#braille-keyboard-ignored-edges}
+
+To keep the hands that hold the device from typing, set a width for each edge of the braille keyboard in the **Ignored edges** group of **Braille** > **Braille keyboard**: **Top edge**, **Bottom edge**, **Left edge** and **Right edge**, from **Off** to 3 cm. A finger that goes down within that distance of the edge is ignored until it lifts, even if it moves inward: it types no dots, makes no gesture, and doesn't count toward the fingers of a gesture, a hold or an update of the dot positions. The other fingers type as usual. All four are off by default.
+
+The edges are named as you hold the device, as the swipes are: the top edge is the one that a swipe up moves toward.
+
+- In screen-away mode, the left edge is on your left as you hold the device, which is the right side of the screen seen from the front.
+- In tabletop mode, the bottom edge is the one nearest you.
+- In the slate and stylus modes, the edges are those of the screen as displayed.
+- When the dots turn with the device, the edges turn with them.
+
+Widths that together cover the whole width or the whole height of the keyboard aren't applied.
+
 #### Braille languages {#braille-keyboard-languages}
 
 - **Languages**: the braille tables that the keyboard and braille displays can use. Choose **Add a language** to add one. Japanese braille needs a dictionary of about 15 MB, which SandFly downloads when you add the language. **Romanian** is 6-dot uncontracted braille: dots 46 capital letter, dots 56 capital word, dots 3456 number sign, dots 2356 parentheses, and UEB signs for operators; **Romanian 8-dot Computer Braille** uses one 8-dot cell per character. **Indonesian** follows the Indonesian standard, with Tusing as its contracted braille: dot 6 capital letter, dots 3456 number sign, dot 2 thousands separator and dots 46 decimal comma. **Afrikaans** follows the Unified Braille Code of South Africa: uncontracted braille is UEB grade 1, and contracted braille has the Afrikaans contractions. **Add a language** > **Unicode Braille**, at the end of the list, has **Unicode Braille** and **Unicode 8-dot Braille**, which type each cell as its Unicode braille character, such as ⠞ for dots 2, 3, 4 and 5; a space is the blank braille cell U+2800, which SandFly speaks as "blank braille cell". They are for typing only and aren't choices for **Preferred reading language** on braille displays.
@@ -182,6 +195,12 @@ Some apps show suggestions for the text that you type, such as contacts filtered
 
 The next and previous gestures read the suggestion. At the first or last suggestion, SandFly reads it again. **Choose autocomplete suggestion** types the braille typed so far into the field, clicks the suggestion that you moved to, or the first one, and reads it. With no suggestions, SandFly announces "No autocomplete suggestions". Holding dots 2 and 3 works the same.
 
+With **Braille** > **Braille keyboard** > **Word suggestions** on, the same gestures go through word suggestions where the app shows no autocomplete suggestions: corrections and longer words for the word you type, such as "keyboard" for "keyb", from the word lists of the SandFly keyboard. **Choose autocomplete suggestion** types the braille typed so far into the field, puts the word suggestion that you moved to, or the first one, in place of the word, followed by a space, and reads it. Where the app shows autocomplete suggestions, the gestures go through those. **Word suggestions** is off by default.
+
+With **Braille** > **Braille keyboard** > **Next word suggestions** also on, after a word and a space, or at the start of a sentence, the gestures go through the words most likely to come next, such as "you" after "thank", and **Choose autocomplete suggestion** types the word with a space after it. It needs the context model of the language, which comes with the downloaded dictionary: set **Typing** > **Spelling** > **Spell checker** to **Downloaded dictionary** and choose **Download dictionary**. **Next word suggestions** is off by default.
+
+Word suggestions use the word list of the braille typing language, or the **Word list language** where it is the same language, such as English (UK) with Unified English Braille. Braille typing languages without a word list have no word suggestions. The spell checker settings in **Typing** > **Spelling** apply. Word suggestions aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions. See [](#keyboards-word-suggestions).
+
 When the number of suggestions changes while you type, SandFly announces it, such as "3 autocomplete suggestions". To turn this off, turn off **Braille** > **Braille keyboard** > **Announce autocomplete suggestions**. It's on by default.
 
 SandFly takes as suggestions a popup window over the app, such as a dropdown list, or else the first list after the text field in its window. Only the suggestions on the screen can be reached; the number announced can include ones further down the list. To change the gestures, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls**.
@@ -196,6 +215,8 @@ In **Braille** > **Braille keyboard**:
 - **Say "Submitting text"**: announces "Submitting text" when you submit text with a two-finger swipe up. On by default.
 - **Keep the keyboard open after sending**: the braille keyboard stays open after Submit text presses the send button next to the field. Off, it hides after every Submit text. Off by default.
 - **Announce autocomplete suggestions**: announces the number of autocomplete suggestions of the app when it changes. On by default. See [](#braille-keyboard-suggestions).
+- **Word suggestions**: the autocomplete suggestion gestures go through corrections and longer words for the word typed where the app shows no suggestions. Off by default. See [](#braille-keyboard-suggestions).
+- **Next word suggestions**: with **Word suggestions** on, the gestures go through the words likely to come next after a word and a space. Off by default. See [](#braille-keyboard-suggestions).
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. **Switch to next keyboard** changes back to it too. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 
@@ -337,9 +358,11 @@ If the keys already run another command, a dialog offers to move them to the new
 
 **SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. Commands without keys on the connected display are listed with "No keys".
 
-Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays. Keys without Space still type their dots in text fields. Enter and dot 8 alone start a new line in fields with several lines, such as message fields; in other fields, such as search fields, they press Enter.
+Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays, and navigation pad left and right on the Orbit Reader and Orbit Writer. Keys without Space still type their dots in text fields. Enter and dot 8 alone start a new line in fields with several lines, such as message fields; in other fields, such as search fields, they press Enter.
 
 On EuroBraille displays, Space with dot 2, 3, 5 or 6, and Backspace with dots, run nothing until you assign them a command. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, and left and right on it pan. On the left joystick, left and right move by character, and up and down by word.
+
+On the Orbit Reader and Orbit Writer, the center of the navigation pad activates, left and right pan, and up and down move by line. Each of the five keys can be assigned apart from the other keys of its command.
 
 #### Displays from other apps {#braille-displays-other-apps}
 

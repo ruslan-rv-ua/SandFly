@@ -98,6 +98,15 @@ class ScriptManager(
           performed
         }
       },
+      runCommand = { value ->
+        val ran = java.util.concurrent.atomic.AtomicBoolean()
+        val latch = java.util.concurrent.CountDownLatch(1)
+        feedback.runCommand(value) {
+          ran.set(it)
+          latch.countDown()
+        }
+        latch.await(COMMAND_WAIT_S, java.util.concurrent.TimeUnit.SECONDS) && ran.get()
+      },
     )
   private val navigator = ScriptNavigator(this)
   private val errors = ErrorCounter()
@@ -413,6 +422,15 @@ class ScriptManager(
             }
           }
         }
+      } +
+      bindings.actionControls.map { bound ->
+        ScriptReadingControl(
+          ScriptActionControl.keyOf(bound.runtime.id, bound.control.id),
+          bound.control.title,
+          actions = { node ->
+            if (activation.inSandFly) emptyList() else actions.ofControl(bound.runtime, bound.control.id, node)
+          },
+        )
       }
 
   // Not on the lock screen: when the screen turns on, the windows can still show the app that was
@@ -696,6 +714,7 @@ class ScriptManager(
     const val UNLOAD_LIMIT_MS = 250L
     const val WINDOWS_DEBOUNCE_MS = 100L
     const val TOUCH_HOLD_WAIT_S = 5L
+    const val COMMAND_WAIT_S = 2L
     const val LAYER_TIMEOUT_MS = 3000L
     const val KEY_WAIT_MS = 30L
     const val ON_DEMAND_IDLE_MS = 2000L

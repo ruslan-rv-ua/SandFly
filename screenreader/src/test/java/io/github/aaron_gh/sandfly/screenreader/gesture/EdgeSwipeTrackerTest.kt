@@ -39,6 +39,7 @@ class EdgeSwipeTrackerTest {
   private var stagesInUse = listOf(1, 2)
   private var menus = emptyMap<MenuEdge, Int>()
   private var horizontalMenus = emptySet<MenuEdge>()
+  private var topHalves = emptyMap<MenuEdge, Int>()
   private val tracker =
     EdgeSwipeTracker(
       edgeZonePx = 30f,
@@ -80,6 +81,7 @@ class EdgeSwipeTrackerTest {
         },
       menuItemCount = { menus[it] ?: 0 },
       menuSlidesIn = { it in horizontalMenus },
+      menuTopHalfItems = { topHalves[it] ?: EdgeSwipeTracker.NOT_SPLIT },
     )
   private var time = 0L
 
@@ -341,6 +343,21 @@ class EdgeSwipeTrackerTest {
   }
 
   @Test
+  fun narrowEdgeKeepsItsMenuZone() {
+    menus = mapOf(MenuEdge.LEFT to 4)
+    tracker.setEdgeZone(10f, 30f)
+    // Further from the edge than the edge zone: no menu.
+    slideThrough(20f, 100f, 20f, 210f, 20f, 230f)
+    assertEquals(listOf<String>(), events)
+    // Three menu zones, not three edge zones, from the edge leaves the menu.
+    slideThrough(5f, 100f, 5f, 210f, 60f, 210f, 100f, 210f, 60f, 220f)
+    assertEquals(
+      listOf("start", "LEFT -1>0", "LEFT 0>-1", "LEFT -1>0", "LEFT chose 0"),
+      events,
+    )
+  }
+
+  @Test
   fun secondFingerCancelsTheMenu() {
     menus = mapOf(MenuEdge.LEFT to 4)
     touch(MotionEvent.ACTION_DOWN, 100f, 5f)
@@ -384,6 +401,57 @@ class EdgeSwipeTrackerTest {
     menus = mapOf(MenuEdge.LEFT to 2)
     slideSideways(5f, 200f, 50f, 150f)
     assertEquals(listOf(Edge.LEFT_TOP to 1), ended)
+  }
+
+  @Test
+  fun splitMenuSlidingInGoesThroughTheHalfTheTouchLandsOn() {
+    // Two items in the top half and three in the bottom half, each across the 200 pixels beyond the
+    // first stage.
+    menus = mapOf(MenuEdge.LEFT to 5)
+    topHalves = mapOf(MenuEdge.LEFT to 2)
+    horizontalMenus = setOf(MenuEdge.LEFT)
+    slideSideways(5f, 200f, 50f, 110f, 250f)
+    slideSideways(5f, 700f, 50f, 110f, 250f)
+    assertEquals(
+      listOf(
+        "start", "LEFT -1>0", "LEFT 0>1", "LEFT chose 1",
+        "start", "LEFT -1>2", "LEFT 2>4", "LEFT chose 4",
+      ),
+      events,
+    )
+  }
+
+  @Test
+  fun splitMenuHalfWithoutItemsKeepsItsSlideIn() {
+    menus = mapOf(MenuEdge.LEFT to 2)
+    topHalves = mapOf(MenuEdge.LEFT to 2)
+    horizontalMenus = setOf(MenuEdge.LEFT)
+    slideSideways(5f, 700f, 50f, 150f)
+    assertEquals(listOf(Edge.LEFT_BOTTOM to 1), ended)
+    assertEquals(listOf("start", "0>1", "end 1"), events)
+  }
+
+  @Test
+  fun splitMenuAlongTheEdgeDividesEachHalfAmongItsItems() {
+    // One item in the top 500 pixels, two of 250 pixels in the bottom 500.
+    menus = mapOf(MenuEdge.LEFT to 3)
+    topHalves = mapOf(MenuEdge.LEFT to 1)
+    slideThrough(5f, 100f, 5f, 120f, 5f, 210f, 5f, 600f, 5f, 800f)
+    assertEquals(
+      listOf("start", "LEFT -1>0", "LEFT 0>1", "LEFT 1>2", "LEFT chose 2"),
+      events,
+    )
+  }
+
+  @Test
+  fun alongMenuItemSplitsTheEdgeIntoHalves() {
+    assertEquals(3, EdgeSwipeTracker.alongMenuItem(999f, 1000f, 4, EdgeSwipeTracker.NOT_SPLIT))
+    assertEquals(0, EdgeSwipeTracker.alongMenuItem(499f, 1000f, 4, 1))
+    assertEquals(1, EdgeSwipeTracker.alongMenuItem(500f, 1000f, 4, 1))
+    assertEquals(3, EdgeSwipeTracker.alongMenuItem(1000f, 1000f, 4, 1))
+    assertEquals(EdgeSwipeTracker.NO_ITEM, EdgeSwipeTracker.alongMenuItem(100f, 1000f, 2, 0))
+    assertEquals(0, EdgeSwipeTracker.alongMenuItem(600f, 1000f, 2, 0))
+    assertEquals(EdgeSwipeTracker.NO_ITEM, EdgeSwipeTracker.alongMenuItem(600f, 1000f, 2, 2))
   }
 
   @Test

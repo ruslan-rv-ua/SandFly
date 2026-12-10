@@ -290,6 +290,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSetting
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeChangeFeedback;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService;
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.SensitiveNotifications;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.HomeScreenApps;
 import io.github.aaron_gh.sandfly.screenreader.overview.AppSwitcherKeys;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
@@ -321,6 +322,8 @@ import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuClipboard;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSoundsMonitor;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.ThemeFeedback;
 import io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController;
@@ -343,6 +346,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportInbox;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.StallLog;
+import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.TurnOffLog;
 import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog;
@@ -416,12 +420,14 @@ import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.SpeechStateMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor;
 import io.github.aaron_gh.sandfly.utils.output.ActorStateProvider;
+import io.github.aaron_gh.sandfly.utils.output.BeforeUnlockSpeech;
 import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackProcessingUtils;
+import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
 import io.github.aaron_gh.sandfly.utils.output.SelectionStateReader;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
@@ -1109,20 +1115,47 @@ public class SandFlyService extends AccessibilityServiceCompat
         (volumeMonitor == null) ? -1 : volumeMonitor.getCachedAccessibilityMaxVolume());
   }
 
-  /** The user's speech volume, from 0 to 1, from the voice profile in use if any. */
+  /**
+   * The user's speech volume, from 0 to 1, from the voice profile in use if any, or the one set for
+   * before the first unlock until the user unlocks the device.
+   */
   private float userSpeechVolume() {
     @Nullable VoiceProfile voiceProfile = VoiceProfiles.readActive(prefs);
+    int usual =
+        (voiceProfile != null)
+            ? voiceProfile.volume()
+            : SharedPreferencesUtils.getIntFromStringPref(
+                prefs,
+                getResources(),
+                R.string.pref_speech_volume_key,
+                R.string.pref_speech_volume_default);
     int speechVolume =
         Math.max(
-            (voiceProfile != null)
-                ? voiceProfile.volume()
-                : SharedPreferencesUtils.getIntFromStringPref(
-                    prefs,
-                    getResources(),
-                    R.string.pref_speech_volume_key,
-                    R.string.pref_speech_volume_default),
+            BeforeUnlockSpeech.volume(prefs, BeforeUnlockSpeech.isBeforeFirstUnlock(this), usual),
             getResources().getInteger(R.integer.pref_speech_volume_min));
     return speechVolume / 100.0f;
+  }
+
+  /**
+   * Sets the speech rate and pitch of the voice profile in use if any, or the ones set for before
+   * the first unlock until the user unlocks the device.
+   */
+  private void applySpeechRateAndPitch() {
+    Resources res = getResources();
+    @Nullable VoiceProfile voiceProfile = VoiceProfiles.readActive(prefs);
+    boolean beforeFirstUnlock = BeforeUnlockSpeech.isBeforeFirstUnlock(this);
+    float pitch =
+        (voiceProfile != null)
+            ? voiceProfile.pitch()
+            : SharedPreferencesUtils.getFloatFromStringPref(
+                prefs, res, R.string.pref_speech_pitch_key, R.string.pref_speech_pitch_default);
+    pipeline.setSpeechPitch(BeforeUnlockSpeech.pitch(prefs, beforeFirstUnlock, pitch));
+    float rate =
+        (voiceProfile != null)
+            ? voiceProfile.rate()
+            : SharedPreferencesUtils.getFloatFromStringPref(
+                prefs, res, R.string.pref_speech_rate_key, R.string.pref_speech_rate_default);
+    pipeline.setSpeechRate(BeforeUnlockSpeech.rate(prefs, beforeFirstUnlock, rate));
   }
 
   @Override
@@ -1136,6 +1169,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     final long turningOffTime = SystemClock.uptimeMillis();
     cancelContinuousCopy();
     interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
+    // On a player of its own, since the sounds are shut down with the last speech queued below.
+    if (!PauseController.isPaused()) {
+      EventSounds.playDetached(this, R.id.sandfly_off);
+    }
     storeSandFlyUserUsage();
     if (pipeline != null) {
       pipeline.onUnbind(calculateFinalAnnouncementVolume(), disableSandFlyCompleteAction);
@@ -1202,6 +1239,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     AutomaticTranslation.stop();
     WordLanguageGuesser.stop();
+    EventSounds.setPlayer(null);
 
     if (keyboardWindowSounds != null) {
       keyboardWindowSounds.shutdown();
@@ -1436,13 +1474,13 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Says that Cyrillic text in {@code language} was read with the Latin recognizer, since its
+   * Says that text in {@code language} was read with the Latin recognizer, since its Tesseract
    * model isn't downloaded. Said once each time the screen reader starts. Called from any thread.
    */
   private void speakMissingTextModel(Locale language) {
     String text =
         getString(
-            R.string.cyrillic_text_model_missing, language.getDisplayLanguage(Locale.getDefault()));
+            R.string.text_recognition_model_missing, language.getDisplayLanguage(Locale.getDefault()));
     new Handler(Looper.getMainLooper())
         .post(
             () -> {
@@ -1498,6 +1536,8 @@ public class SandFlyService extends AccessibilityServiceCompat
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
     ProHooks.onAccessibilityEvent(event);
+    // Keeps the text of new notifications that Android hides from the notification list.
+    SensitiveNotifications.onAccessibilityEvent(this, event);
     // Before anything that drops the event or reads the cached root.
     if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
         || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
@@ -1622,6 +1662,8 @@ public class SandFlyService extends AccessibilityServiceCompat
         ScreenGrid.onAppWindowShown(lastWindowPackage);
         if (windowType != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
           RecentApps.onAppShown(this, lastWindowPackage);
+          LeftTaskRemover.onAppShown(
+              this, lastWindowPackage, windowType == AccessibilityWindowInfo.TYPE_APPLICATION);
         }
         appWindowId = event.getWindowId();
         appWindowSeen = false;
@@ -1631,11 +1673,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       // again, so the window list decides as well.
       updateFrontApp();
       // The keyboard window comes and goes with a windows change.
+      boolean keyboardShown = AccessibilityServiceCompatUtils.isInputWindowOnScreen(this);
+      LowLatencyAudio.setKeyboardShown(keyboardShown);
       if (SettingsProfiles.watchesKeyboards() || AppSpeechFilter.watchesKeyboards()) {
         @Nullable String keyboard =
-            AccessibilityServiceCompatUtils.isInputWindowOnScreen(this)
-                ? KeyboardUtils.getCurrentInputMethod(this)
-                : null;
+            keyboardShown ? KeyboardUtils.getCurrentInputMethod(this) : null;
         if (SettingsProfiles.watchesKeyboards()) {
           SettingsProfiles.onKeyboardShown(keyboard);
         }
@@ -1648,6 +1690,10 @@ public class SandFlyService extends AccessibilityServiceCompat
       if (AppSpeechFilter.onWindowsChanged(this)) {
         interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
       }
+    }
+    if (eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      // The screen grid waits for the keyboard's window to go.
+      ScreenGrid.onWindowsChanged(this);
     }
     if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && HomeScreenPages.isHomePackage(this, event.getPackageName())) {
@@ -2089,6 +2135,9 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Handles a key event and returns whether it should be considered consumed. */
   protected boolean onKeyEventInternal(KeyEvent keyEvent) {
+    if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
+      LowLatencyAudio.noteKeyPressed();
+    }
     if (volumeKeyCommands != null) {
       volumeKeyCommands.onKeyEventSeen(keyEvent);
     }
@@ -2196,6 +2245,16 @@ public class SandFlyService extends AccessibilityServiceCompat
                   && canUseVolumeKeyPresses(triggerModifierPressed)
                   && (accessibilityAudioVolumeKeys == null
                       || !accessibilityAudioVolumeKeys.isAppCall()));
+    }
+    // Volume up/down long press while touching the screen, before the speech volume change of a
+    // finger on the screen.
+    if (volumeKeyCommands != null
+        && volumeKeyCommands.onKeyEventWhileTouching(
+            keyEvent,
+            duringCall ->
+                volumeKeysTakenOffReason(
+                    triggerModifierPressed, duringCall, /* whileTouching= */ true))) {
+      return true;
     }
     // The lambda uses keyCode, not keyEvent: the event may be recycled by the time a long press
     // asks.
@@ -2388,6 +2447,16 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Why {@link #canTakeVolumeKeys} is false, or null when it is true. */
   private @Nullable String volumeKeysTakenOffReason(
       boolean triggerModifierPressed, boolean duringPhoneCall) {
+    return volumeKeysTakenOffReason(
+        triggerModifierPressed, duringPhoneCall, /* whileTouching= */ false);
+  }
+
+  /**
+   * Why {@link #canTakeVolumeKeys} is false, or null when it is true. {@code whileTouching} leaves
+   * out the finger on the screen, for the volume key long presses while touching the screen.
+   */
+  private @Nullable String volumeKeysTakenOffReason(
+      boolean triggerModifierPressed, boolean duringPhoneCall, boolean whileTouching) {
     if (!isServiceActive()) {
       return "service not active";
     }
@@ -2396,7 +2465,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SHORTCUT_MENU_PACKAGE.contentEquals(AppGestures.appShown())) {
       return "Shortcut Menu shown";
     }
-    if (isTouchInteracting) {
+    if (isTouchInteracting && !whileTouching) {
       return "touch interaction";
     }
     if (triggerModifierPressed) {
@@ -3350,6 +3419,13 @@ public class SandFlyService extends AccessibilityServiceCompat
     accessibilityEventProcessor = new AccessibilityEventProcessor(this, displayMonitor);
     feedbackController = new FeedbackController(this);
     feedbackController.setSoundHaptics(SoundVibrations.patternIds(this));
+    // Event sounds that SandFly plays outside the compositor, such as typing and Speech off.
+    EventSounds.setPlayer(
+        soundId -> {
+          if (feedbackController != null && isServiceActive() && !PauseController.isPaused()) {
+            feedbackController.playAuditoryWithoutHaptic(soundId, EVENT_ID_UNTRACKED);
+          }
+        });
     audioDeviceRouter = new AudioDeviceRouter(this);
     audioDeviceRouter.startMonitoring();
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -3875,7 +3951,21 @@ public class SandFlyService extends AccessibilityServiceCompat
                         && voiceActionMonitor.getCurrentCallState()
                             == TelephonyManager.CALL_STATE_OFFHOOK)
                     || isPhoneCallAudioModeWithoutCallState(),
-            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode));
+            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode),
+            () -> isTouchInteracting && isServiceActive(),
+            keyCode -> {
+              if (processorVolumeStream != null) {
+                processorVolumeStream.onPressKeptForCommand(keyCode);
+              }
+              return Unit.INSTANCE;
+            },
+            () -> {
+              // The finger held on the screen for the press activates and types nothing on lift.
+              if (accessibilityFocusInterpreter != null) {
+                accessibilityFocusInterpreter.dropLiftActivation();
+              }
+              return Unit.INSTANCE;
+            });
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {
@@ -4165,6 +4255,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             textEventFilter,
             FeatureFlagReader.cacheAndDropFrequentEvents(this),
             FeatureFlagReader.readLineWhenMoveToAdjacentLineByUpDownKey(this));
+    textEventInterpreter.setMoveEventObserver(TextMoveNotes.observer);
     // Event-interpreters are chained: textEventInterpreter -> hintEventInterpreter
     textEventInterpreter.addListener(hintEventInterpreter);
     hintEventInterpreter.setTypoHintOn(globalVariables::isTypoHintOn);
@@ -4173,6 +4264,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     addEventListener(processorEventQueue);
     addEventListener(processorPhoneticLetters);
     addEventListener(new ProcessorEmojiTraversal(this, pipeline.getFeedbackReturner()));
+    addEventListener(new EventSoundsMonitor(this));
     listReader = new ListReader(this, pipeline.getFeedbackReturner());
     addEventListener(listReader);
 
@@ -5416,6 +5508,10 @@ public class SandFlyService extends AccessibilityServiceCompat
             R.string.pref_speak_while_scrolling_key, R.bool.pref_speak_while_scrolling_default));
     AccessibilityNodeInfoUtils.setFocusTextInsideItems(
         TextInsideItemsSetting.toNodeChoice(TextInsideItemsSetting.read(prefs)));
+    AccessibilityNodeInfoUtils.setFocusUnlabeledButtonsInsideItems(
+        getBooleanPref(
+            R.string.pref_focus_unlabeled_buttons_inside_items_key,
+            R.bool.pref_focus_unlabeled_buttons_inside_items_default));
 
     // If performance statistics changing enabled setting... clear collected stats.
     boolean performanceEnabled =
@@ -5467,6 +5563,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     accessibilityFocusInterpreter.setHoldKeysDown(
         getBooleanPref(
             R.string.pref_typing_hold_keys_down_key, R.bool.pref_typing_hold_keys_down_default));
+    accessibilityFocusInterpreter.setPinPadTyping(
+        SharedPreferencesUtils.getIntFromStringPref(
+            prefs, res, R.string.pref_pin_pad_typing_key, R.string.pref_pin_pad_typing_default));
     TwoFingerRotationTracker.setStepDegrees(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
@@ -5623,18 +5722,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     speechController.setCapLetterFeedback(capLetterFeedback);
     globalVariables.setGlobalSayCapital(capLetterFeedback == CAPITAL_LETTERS_TYPE_SPEAK_CAP);
     globalVariables.setCapitalLetterFeedback(capLetterFeedback);
-    @Nullable VoiceProfile voiceProfile = VoiceProfiles.readActive(prefs);
-    pipeline.setSpeechPitch(
-        (voiceProfile != null)
-            ? voiceProfile.pitch()
-            : SharedPreferencesUtils.getFloatFromStringPref(
-                prefs, res, R.string.pref_speech_pitch_key, R.string.pref_speech_pitch_default));
-    float speechRate =
-        (voiceProfile != null)
-            ? voiceProfile.rate()
-            : SharedPreferencesUtils.getFloatFromStringPref(
-                prefs, res, R.string.pref_speech_rate_key, R.string.pref_speech_rate_default);
-    pipeline.setSpeechRate(speechRate);
+    applySpeechRateAndPitch();
     for (TypingInput input : TypingInput.values()) {
       textEventInterpreter.setKeyboardEcho(input, KeyboardEchoSettings.read(prefs, res, input));
     }
@@ -5726,6 +5814,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     ThemeFeedback soundTheme = SoundThemes.feedback(this, prefs);
     Map<String, String> customSounds = soundTheme.getSoundPaths();
     feedbackController.setCustomSounds(customSounds);
+    EventSounds.update(customSounds, auditoryEnabled);
     if (volumeChangeFeedback != null) {
       volumeChangeFeedback.setCustomSound(customSounds.get(SoundThemes.VOLUME_CHANGE));
     }
@@ -6481,6 +6570,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       // pipeline can be null if a Boot Complete event arrives in between invocations of onCreated
       // and onServiceConnected.
       pipeline.onBoot(/* quiet= */ false);
+      // The usual rate, pitch and volume replace the ones set for before the first unlock.
+      applySpeechRateAndPitch();
+      pipeline.setSpeechVolume(userSpeechVolume());
     }
 
     if (labelManager != null) {
@@ -7319,6 +7411,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
       ScreenGrid.onAppWindowShown(frontApp);
       RecentApps.onAppShown(this, frontApp);
+      if (!frontAppIsOverlay) {
+        LeftTaskRemover.onAppShown(this, frontApp, /* ownScreen= */ true);
+      }
     }
   }
 

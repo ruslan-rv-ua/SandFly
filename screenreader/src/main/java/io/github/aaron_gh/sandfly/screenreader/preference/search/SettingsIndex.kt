@@ -416,7 +416,7 @@ object SettingsIndex {
     // AutomaticDescriptionsFragment: watch builds have no Tesseract.
     hideIf(
       !TesseractRecognizer.IS_AVAILABLE,
-      AutomaticDescriptionsFragment.KEY_CYRILLIC_TEXT_RECOGNITION,
+      AutomaticDescriptionsFragment.KEY_TEXT_RECOGNITION_MODELS,
     )
     // During setup.
     hideIf(!SettingsUtils.allowLinksOutOfSettings(context), R.string.pref_manage_labels_key)
@@ -482,12 +482,14 @@ object SettingsIndex {
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_speak_password_characters_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_autocorrect_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_suggestions_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_next_words_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_suggestion_pause_key)
     hideIf(
       !physicalKeyboard || wear || tv,
       R.string.pref_sandfly_keyboard_enter_types_suggestion_key,
     )
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_word_language_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_languages_key)
     hideIf(
       !physicalKeyboard || wear || tv,
       R.string.pref_sandfly_keyboard_delete_learned_words_key,
